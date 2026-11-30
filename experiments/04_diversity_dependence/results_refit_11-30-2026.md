@@ -1,6 +1,8 @@
 # Exp 04 refit: why the exponent rises with rho (11-30-2026)
 
 **Harness / model:** plain Python 3 + numpy/scipy simulation on CPU (seeded, 20 seeds x 1000 reps). No LLM judge and no API calls, so there is no model to name. Code: `refit.py`, `plot_refit.py`. Raw per-seed MSE: `results_refit_11-30-2026/raw_mse_per_seed.npz`; all fits: `refit_results.json`.
+Dated Google Doc: https://docs.google.com/document/d/1WALC5rxOXYRA7CsV_TaZcDPLsQxsHbjRvQKIYrNmhS0/edit
+
 
 ## Bottom line
 - The committed table (0.52 to 0.86, rising with rho) is **not a simulation bug**. I reproduced it to 8 digits by rerunning the April code (commit cd96e44, seed 42). It is a **mislabelled fit**: that code fits RMSE = a·K^-α + b with a free floor b, so α is the decay rate of RMSE *above the floor*.
