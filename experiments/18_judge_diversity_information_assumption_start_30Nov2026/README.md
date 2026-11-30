@@ -32,6 +32,10 @@ Metrics in every table: TVD-MI error (RMSE on the TVD-MI scale) first, then the 
 
 `predict.py` (frozen predictions), `run_exp18.py` (runs E1-E3), `results/` (csv, json, png/pdf), `results.md`, `JUDGE_DIVERSITY_INFORMATION_THEORY_11-30-2026.tex/.pdf` (theory with derivations and limits).
 
+## Result (11-30-2026)
+
+15 of 17 frozen predictions passed, 2 reported as failed; see `results.md` and the Google Doc linked there.
+
 ## Not done (stated up front)
 
 No real LLM judge matrices (JudgeBench, RewardBench 2, SummEval) are re-analysed here: the checkout holds only summary tables, not per-judge score matrices. That check is the natural Experiment 19.
