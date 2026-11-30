@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\theoremstyle{plain}\newtheorem{thm}{Theorem}\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\Var}{\mathrm{Var}}
+\title{Why more judges is not enough: a diversity and information assumption\\for TVD-MI judge scaling laws}
+\author{Experiment 18 \quad (11-30-2026)}
+\date{}
+\begin{document}\maketitle
+\paragraph{Bottom line.} The law ``error $\propto K^{-1/2}$ in the number of judges $K$'' needs two assumptions. (A1) \emph{Diversity}: the judge population's mean error field is zero. (A2) \emph{Information}: every part of the gold target is known to a positive fraction of the judges. Without A1 the error has a floor $\Phi=\|m\|^2$ that more judges cannot remove (Thm.~1). Without A2 there is a floor $d$ that \emph{no} aggregator can remove (Thm.~2). Judge strength (noise level) only changes the $1/K$ term. Agreement among judges cannot tell you whether A1 holds (Thm.~4); a small gold anchor can (Thm.~5). This is theory for the stated models only; Experiment 18 checks the formulas by simulation and does not test real LLM judges.
+
+\section{Setup and notation}
+Items $c\sim\pi$, gold TVD-MI score $\tau(c)$, $L^2=L^2(\pi)$ with $\|f\|^2=\E_c f(c)^2$. A judge is a random function $s_J(c)$, $J\sim P$; judges $J_1,\dots,J_K$ are i.i.d.\ from $P$ given the item world. Error field $e_J=s_J-\tau$. The $K$-judge score is the plain mean $\bar s_K=\frac1K\sum_j s_{J_j}$ (no gold used), and its error is $\bar e_K=\bar s_K-\tau$. Define
+\[m(c)=\E_J[e_J(c)],\quad \varepsilon_J=e_J-m,\quad \Phi=\|m\|^2,\quad v=\E\|\varepsilon_J\|^2,\quad \sigma^2=\Phi+v=\E\|e_J\|^2 .\]
+\textbf{A1 (diversity)}: $m=0$ ($\pi$-a.e.). \textbf{A3}: $v<\infty$.
+
+\section{Theorem 1: the exact two-term law}
+\begin{thm}\label{t1}For i.i.d.\ judges, $\E\|\bar e_K\|^2=\Phi+v/K$ for every $K\ge1$.\end{thm}
+\begin{proof}Write $\bar e_K=m+\bar\varepsilon_K$ with $\bar\varepsilon_K=\frac1K\sum_j\varepsilon_{J_j}$. Then $\|\bar e_K\|^2=\|m\|^2+2\langle m,\bar\varepsilon_K\rangle+\|\bar\varepsilon_K\|^2$. Since $\E\varepsilon_J=0$, the cross term has expectation $2\langle m,\E\bar\varepsilon_K\rangle=0$. For the last term, $\E\|\bar\varepsilon_K\|^2=\frac1{K^2}\sum_{j,k}\E\langle\varepsilon_{J_j},\varepsilon_{J_k}\rangle$; terms with $j\neq k$ vanish by independence and zero mean, leaving $\frac1{K^2}\cdot Kv=v/K$.\end{proof}
+\begin{cor}\label{c1}(a) Under A1 and A3, RMSE $=\sqrt{v/K}$: rate $K^{-1/2}$.\\
+(b) Two distinct judges' errors have inner product $\E\langle e_{J},e_{J'}\rangle=\|m\|^2=\Phi$, so the pairwise error correlation is $\rho=\Phi/\sigma^2$, and the effective number of independent judges is
+\[K_{\rm eff}(K)=\frac{\sigma^2}{\Phi+v/K}=\frac{K}{1+(K-1)\rho},\qquad K_{\rm eff}(K)\uparrow \frac1\rho\ (K\to\infty).\]
+(Check: $\sigma^2/(\Phi+v/K)=\sigma^2K/(K\Phi+\sigma^2-\Phi)=K/(1+(K-1)\rho)$.)\\
+(c) The local log--log slope of the RMSE is $-\tfrac12\,\frac{v/K}{\Phi+v/K}$, which tends to $0$. The ensemble is within a factor $(1+\eta)$ of its floor once $K\ge v/(\eta\Phi)$; more judges beyond that add less than $\eta\Phi$.\\
+(d) \emph{Families.} If judges come from $G$ equal families and each family has an independent bias field of variance $\beta^2$ with mean zero across families, then $\Phi=\beta^2/G$: diversity is the number of independent bias sources, not the number of judges.
+\end{cor}
+\paragraph{Factor model used in the experiment.} $e_j(c)=\sum_{f=1}^{n_f}L_{jf}u_{cf}+\sigma_e\epsilon_{jc}$, $L_{jf}=\ell(\sqrt\omega+\sqrt{1-\omega}\,z_{jf})$ with $u,\epsilon,z$ standard normal. Then $m(c)=\ell\sqrt\omega\sum_f u_{cf}$, so
+\[\Phi=\ell^2 n_f\,\omega,\qquad v=\ell^2n_f(1-\omega)+\sigma_e^2,\qquad \E\|\bar e_K\|^2=\ell^2n_f\Big(\omega+\frac{1-\omega}K\Big)+\frac{\sigma_e^2}K.\]
+$\omega=0$ is A1 (diverse), $\omega=1$ is a flock of clones. $\sigma_e$ (judge information per judge) enters $v$ only: better individual judges move the $1/K$ term, never the floor.
+
+\section{Theorem 2: the information ceiling and the coverage law}
+Model: $\tau=\sum_{m=1}^M w_m g_m$ with $g_m$ independent standard normal and $\sum_m w_m^2=1$. Judge $j$ knows a set $S_j\subseteq[M]$ and reports $X_j=\sum_{m\in S_j}w_mg_m+\xi_j$, $\xi_j$ independent noise.
+\begin{thm}\label{t2}(a) For every measurable aggregator $\hat\tau(X_{1:K})$ and any knowledge sets, $\E(\hat\tau-\tau)^2\ge\sum_{m\notin U}w_m^2$ with $U=\bigcup_jS_j$.\\
+(b) If each $m$ is known by each judge independently with probability $\pi_m$, then $\E\,\mathrm{MMSE}_K\ge\sum_mw_m^2(1-\pi_m)^K\to d:=\sum_{\pi_m=0}w_m^2$, geometrically at rate $(1-\pi_{\min})^K$ with $\pi_{\min}=\min\{\pi_m>0\}$.\\
+(c) The plain mean with optimal affine calibration has, as $K\to\infty$, relative error $1-\dfrac{(\sum_m\pi_mw_m^2)^2}{\sum_mw_m^2\ \sum_m\pi_m^2w_m^2}$, which is $\ge d$ with equality iff $\pi_m$ is constant on the non-dark components.\end{thm}
+\begin{proof}(a) Split $\tau=\tau_U+\tau_{U^c}$. $\tau_{U^c}$ is independent of $(X_{1:K},\tau_U)$, and $\E[\tau\mid X]=\E[\tau_U\mid X]+0$. So the conditional variance is at least $\mathrm{Var}(\tau_{U^c})=\sum_{m\notin U}w_m^2$. (b) $\Pr(m\notin U)=(1-\pi_m)^K$; take expectation of (a). (c) As $K\to\infty$ the law of large numbers gives $\bar X_K\to\sum_m\pi_mw_mg_m$. The best affine fit of $\tau$ on a variable has relative error $1-\mathrm{corr}^2$, and $\mathrm{corr}^2=\frac{(\sum\pi_mw_m^2)^2}{(\sum w_m^2)(\sum\pi_m^2w_m^2)}$. Cauchy--Schwarz over the non-dark components gives $(\sum\pi w^2)^2\le(\sum_{\pi_m>0}w_m^2)(\sum\pi_m^2w_m^2)$, i.e.\ $\mathrm{corr}^2\le 1-d$, with equality iff $\pi_m$ is constant there.\end{proof}
+\begin{rem}For $M$ equal-weight components, with a shared core of fraction $\kappa$ ($\pi=1$), dark fraction $d$ and the rest at $\pi=p$, the floor of the mean is $1-(\kappa+(1-\kappa-d)p)^2/(\kappa+(1-\kappa-d)p^2)$. Example $(\kappa,d,p)=(.25,.25,.3)$: $0.458$ against the unavoidable $d=0.25$. A thin tail of rarely known facts is under-weighted by a plain mean even though a learned aggregator could use it.\end{rem}
+
+\section{Theorems 4 and 5: agreement cannot verify A1; an anchor can}
+\begin{thm}\label{t4}Let $X_j=s+\sigma_e\epsilon_j$ with common score field $s$, $\Var(s)=\Var(\tau)=\sigma_\tau^2$. The joint law of the score matrix $(X_j)$ depends on the law of $s$ and on $\sigma_e$ only. For any $\rho\in[-1,1]$ there is a coupling of $(s,\tau)$ with $\mathrm{corr}(s,\tau)=\rho$, and then the floor (as $K\to\infty$) is $\Phi=2\sigma_\tau^2(1-\rho)$ uncalibrated and $\sigma_\tau^2(1-\rho^2)$ after affine calibration. These range from $0$ ($\rho=1$) to $4\sigma_\tau^2$, while every statistic of the judge scores alone (pairwise correlations, $K_{\rm eff}$ estimated from the score covariance, spread) is the same.\end{thm}
+\begin{proof}$\E(s-\tau)^2=2\sigma_\tau^2-2\rho\sigma_\tau^2$. Calibration residual $=\sigma_\tau^2(1-\rho^2)$. The score law does not involve the coupling.\end{proof}
+\begin{cor}An observed high agreement (low-looking disagreement) between judges is evidence about $v$ and about shared \emph{signal plus bias}, not about $\Phi$. A reference-free check of A1 is impossible from judge scores alone; it needs either (i) a gold anchor, (ii) an independent-by-construction family structure (Cor.~1(d)), or (iii) a known-bad control item set.\end{cor}
+\begin{thm}\label{t5}(Anchor sample size.) With $n$ independent gold items and $\hat\Phi=\frac1n\sum_i(\bar s_K(c_i)-\tau(c_i))^2-\hat v/K$, if the pooled error $\bar e_K(c)$ is $N(0,\Phi+v/K)$ then $\Var(\hat\Phi)\approx2(\Phi+v/K)^2/n$, so for $K\ge v/\Phi$ the relative standard error is about $\sqrt{2/n}$: $n\approx50$ gives about $20\%$, $n\approx200$ about $10\%$.\end{thm}
+\begin{proof}The mean of $n$ squares of $N(0,\varsigma^2)$ variables has variance $2\varsigma^4/n$.\end{proof}
+
+\section{Limits stated explicitly}
+\begin{itemize}
+\item \textbf{What scales:} the $v/K$ term, as $K^{-1}$ in squared error. Better judges (smaller $\sigma_e$, higher information per judge) shrink $v$ only.
+\item \textbf{What saturates:} $\Phi=\|m\|^2$ (shared bias) and $d$ (knowledge nobody has). $K_{\rm eff}$ stops at $1/\rho$.
+\item \textbf{When more judges add nothing:} clones ($\omega=1$ or $G=1$); judges with identical knowledge; once $K\ge v/(\eta\Phi)$; and anything inside the dark knowledge $d$ regardless of aggregator.
+\item \textbf{What does not follow:} (i) nothing here says TVD-MI measures correctness; the injection-blindness limit of the earlier experiments stays, and $\tau$ is whatever gold target is chosen. (ii) The models are Gaussian or i.i.d.\ draws, and the experiment is a simulation; real LLM judges share training data and are probably not exchangeable draws, which is exactly the $\Phi>0$ case. (iii) Theorem 2 treats knowledge as independent components; real knowledge overlaps. (iv) A1 is an assumption on the population of judges you draw from, not on the number $K$; it can be made true only by building the panel (independent families, different training data, different prompts), and it is not checkable from agreement (Thm.~4).
+\end{itemize}
+\paragraph{Suggested change to the repo's assumptions.} Replace ``judge dependence is controlled'' by A1 (mean error field zero, or a family count $G$ with $\Phi=\beta^2/G$), add A2 (coverage with $\pi_m>0$ for every part of the target) and A3 (bounded per-judge variance); state the law as $\Phi+v/K$ with $\Phi=0$ only under A1.
+\end{document}
