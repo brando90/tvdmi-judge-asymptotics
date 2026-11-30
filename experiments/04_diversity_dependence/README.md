@@ -16,7 +16,7 @@ When ρ > 0, there is an irreducible error floor of σ²ρ.
    - Generate K correlated scores S_1,...,S_K from a multivariate normal
      with mean τ(c), variance σ² = 0.1, and equicorrelation ρ.
    - Note: τ(c) = 0.5 and σ² = 0.1 ensure clipping to [0,1] has
-     negligible effect (< 0.1% of samples clipped).
+     small effect on the exponents, but NOT negligible: about 11% of scores are clipped (sigma = 0.316, bound at 0.5 = 1.58 sigma); it lowers the fitted floor (see results_refit_11-30-2026.md).
    - Use the standard equicorrelation construction:
      S_j = √ρ · Z_common + √(1−ρ) · Z_j + τ(c), where Z's are i.i.d.
      N(0, σ²).
@@ -48,3 +48,7 @@ When ρ > 0, there is an irreducible error floor of σ²ρ.
 ```bash
 python main.py
 ```
+
+
+## Update 11-30-2026
+The committed fitted-exponent table (results/, results_summary/) came from the April free-floor fit a*K^-alpha + b and is the exponent of the *reducible* part (theory: rises 0.5 to 1 with rho). Saturation is shown by the local elasticity. See `results_refit_11-30-2026.md`; code `refit.py`.
