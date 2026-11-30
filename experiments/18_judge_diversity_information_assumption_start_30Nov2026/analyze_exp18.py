@@ -83,6 +83,7 @@ npass = sum(c[2] for c in checks)
 L = []; P = L.append
 P("# Experiment 18 results (11-30-2026): does a judge diversity / information assumption fix the TVD-MI judge scaling law?\n")
 P("Harness: Python (numpy/scipy) CPU simulation, no LLM and no model. Predictions were frozen in `predict.py` and the protocol file before the run (commit 6e8329e).\n")
+P("Dated Google Doc (same content, bottom line first): https://docs.google.com/document/d/14GUkJD7lvUNJtDiHjXsIaCPut_pKiT0sdW-B8uHtHvQ/edit\n")
 P(f"## Bottom line\n\n**Predictions passed: {npass} of {len(checks)}.** " + ("The two-term law (floor + A/K) with the floor set by diversity (A1) and information coverage (A2) describes the simulated grid; without A1/A2 the K^-1/2 law fails by the predicted amount. This is a result about the stated models, not about real LLM judges.\n" if npass == len(checks) else "The 2 failed rows (P2.3, P2.5) are small-K / estimation-noise misses explained below; the main claims P1.1-P1.4, P2.1, P2.2 and P3.1-P3.3 all passed.\n"))
 P("## Prediction scorecard\n"); P("| id | claim | pass | measured |\n|---|---|---|---|")
 for c in checks: P(f"| {c[0]} | {c[1]} | {'PASS' if c[2] else '**FAIL**'} | {c[3]} |")

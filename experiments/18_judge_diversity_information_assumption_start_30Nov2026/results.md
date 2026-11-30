@@ -2,6 +2,8 @@
 
 Harness: Python (numpy/scipy) CPU simulation, no LLM and no model. Predictions were frozen in `predict.py` and the protocol file before the run (commit 6e8329e).
 
+Dated Google Doc (same content, bottom line first): https://docs.google.com/document/d/14GUkJD7lvUNJtDiHjXsIaCPut_pKiT0sdW-B8uHtHvQ/edit
+
 ## Bottom line
 
 **Predictions passed: 15 of 17.** The 2 failed rows (P2.3, P2.5) are small-K / estimation-noise misses explained below; the main claims P1.1-P1.4, P2.1, P2.2 and P3.1-P3.3 all passed.
