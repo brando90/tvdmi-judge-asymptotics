@@ -16,7 +16,7 @@ Error variance of the K-mean = ell^2*3*(omega + (1-omega)/K) + sigma_e^2/K.
 * P1.3 For every (omega, sigma_e, K) cell the measured RMSE is within 10% of the formula.
 * P1.4 For every omega > 0, RMSE^2 at K = 1024 is >= 0.9 * 0.0108 * omega (floor), and the floor does not move with sigma_e (floor estimates for the three sigma_e agree within 15%).
 * P1.5 Pairwise error correlation between two judges equals 0.0108*omega/(0.0108 + sigma_e^2) within 0.03 (K = 64, measured on the residual S - tau).
-* P1.6 (proper scores) At K = 1024, sigma_e = 0.03, test CE, RPS and TVD all increase with omega (rank correlation across the five omega values >= 0.9 for each); at omega = 0 each of them at K = 1024 is within 25% (in excess over the oracle that scores with tau itself) of its K = 256 value divided by... [simplified rule used: excess CE at K = 1024 is below 0.5 * excess CE at K = 4].
+* P1.6 (proper scores) At K = 1024, sigma_e = 0.03, the excess (over the oracle that scores with tau itself) of test CE, RPS and TVD increases with omega: Spearman rank correlation across the five omega values >= 0.9 for each. At omega = 0 the excess CE at K = 1024 is below 0.5 times the excess CE at K = 4. (Wording cleaned up before any run; the rule is the same as the earlier draft's last clause.)
 * P1.7 Spearman/Pearson are reported but no claim is made on them; the claim is only that they cannot show a floor that RPS/CE/TVD show later than they do (reported descriptively).
 
 ## Generative model (E2: knowledge coverage)
