@@ -1,0 +1,51 @@
+\section{Problem Setup and Variational Bridge to Spectral Aggregation}
+\label{sec:setup}
+
+Let $c$ denote a candidate system evaluated on paired variables $(U, V)$, where $U$ is a prompt (or peer report) and $V$ is a candidate response (or second report).
+
+\begin{definition}[Latent TVD-MI target and validity link]
+\label{def:tvdmi}
+For candidate $c$, define the variational Total Variation Distance--Mutual Information target
+\begin{equation}
+\tau(c) := \tvd(P^{(c)}_{UV}, P^{(c)}_U \otimes P^{(c)}_V) = \sup_{h \in \cH} \Delta_c(h),
+\end{equation}
+where $\cH = \{h : \cU \times \cV \to [0,1]\}$ and $\Delta_c(h) := \E_{P^{(c)}_{UV}}[h(U,V)] - \E_{P^{(c)}_U \otimes P^{(c)}_V}[h(U,V)]$.
+A \emph{monotone validity link} holds relative to an unobserved gold metric $g(c)$ if $\tau(c_1) > \tau(c_2) \Leftrightarrow g(c_1) > g(c_2)$.
+\end{definition}
+
+\begin{theorem}[Variational duality and injection blindness]
+\label{thm:injection}
+For finite-alphabet distributions $p, q$ with equal mass, $\sum_x (p(x)-q(x))h(x) \le \frac{1}{2}\sum_x |p(x)-q(x)|$ for all $h : \mathcal{A} \to [0,1]$, attained by the Scheff\'e critic $h^\star(x) = \mathbf{1}\{p(x) \ge q(x)\}$.
+Consequently, for any prompt distribution $P_X$ and any injective map $Y = f(X)$,
+\begin{equation}
+\tvd(P_{X,f(X)}, P_X \otimes P_{f(X)}) = 1 - \sum_{x \in \cU} P_X(x)^2,
+\end{equation}
+which depends solely on prompt collision entropy and rewards verbatim prompt copying ($Y=X$) over non-injective semantic maps, while global label inversion $Y = 1 - Z^\star$ leaves unconditional TVD-MI unchanged.
+\end{theorem}
+
+\begin{theorem}[Double-centering invariance and oriented peer recovery]
+\label{thm:double-center}
+For any joint law $P_{XY}$ with marginals $P_X, P_Y$, additive prompt-difficulty and response-verbosity shifts vanish inside the TVD-MI contrast: for $h(x,y) = a(x) + b(y) + \gamma\psi(x,y)$, $\Delta(h) = \gamma\Delta(\psi)$.
+When conditionally independent semantic peers $W_j$ ($W_j \perp Y_c \mid Z^\star$, accuracy $q_j$, candidate accuracy $p_c$, $\Var(Z^\star)>0$, marginal draw $\widetilde{Y}_c$) form the oriented witness $\Delta^{\mathrm{orient}}_{c,j} := \E[\mathbf{1}\{W_j=Y_c\} - \mathbf{1}\{W_j=\widetilde{Y}_c\}]$, we obtain $\Delta^{\mathrm{orient}}_{c,j} = 2(2q_j - 1)(2p_c - 1)\Var(Z^\star)$, strictly separating oracles ($p_c=1$), copiers/guessers ($p_c=1/2$, zero), and inverters ($p_c<1/2$, negative) whenever $q_j > 1/2$.
+\end{theorem}
+
+\paragraph{Unifying TVD-MI with Spectral Judge Aggregation.}
+A central conceptual bridge connects the variational TVD-MI formulation above to spectral aggregation of continuous or pairwise judge matrices $Z \in \R^{N \times K}$ (within-prompt centered, i.e., double-centered against prompt shifts).
+For any candidate latent quality vector $z \in \R^N$ ($\|z\|_2 = 1$), the empirical linear peer contrast between judge $j$ and $z$ is $\widehat{\Delta}_{\mathrm{peer}}(j, z) = \frac{1}{N}\sum_{i=1}^N Z_{ij} z_i$.
+
+\begin{theorem}[Variational equivalence of peer TVD-MI and weighted spectral aggregation (T1)]
+\label{thm:variational-bridge}
+For any centered judge score matrix $Z \in \R^{N \times K}$, judge weights $w_j \ge 0$, and candidate score vector $z \in \R^N$,
+\begin{equation}
+\label{eq:variational-bridge}
+\begin{aligned}
+\sum_{j=1}^K w_j \!\left(\sum_{i=1}^N Z_{ij} z_i\right)^{\!2}
+&= \sum_{i=1}^N \sum_{k=1}^N z_i \!\left(\sum_{j=1}^K w_j Z_{ij} Z_{kj}\right)\! z_k \\
+&= z^\top (Z W Z^\top) z \ge 0,
+\end{aligned}
+\end{equation}
+where $W = \mathrm{diag}(w_1, \dots, w_K)$.
+Thus maximizing the redundancy-balanced squared linear peer-contrast objective over $\|z\|_2 = 1$ with $w_j = d_j^2 = m_j^{-1}$ is algebraically identical to extracting the leading left singular vector of $Z^{\mathrm{bal}} = Z D$ (\texttt{RB-Spec}), and setting $w_j$ to residual-balanced precision weights yields the Fisher-scoring objective of \texttt{SRB-Spec}.
+\end{theorem}
+
+Theorem~\ref{thm:variational-bridge} unifies the paper: \texttt{RB-Spec} and \texttt{SRB-Spec} are not ad-hoc spectral heuristics bolted onto TVD-MI, but exact variational maximizers of redundancy-balanced peer TVD-MI contrasts.

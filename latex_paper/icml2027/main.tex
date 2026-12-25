@@ -1,0 +1,112 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Toggle between anonymous ICML 2027 submission (main.pdf, no-supp)
+% and named arXiv preprint (main_arxiv.pdf, with-supp).
+\newif\ifsupplementary
+\ifdefined\withsupplementary
+  \supplementarytrue
+\else
+  \supplementaryfalse
+\fi
+
+\ifsupplementary
+  \usepackage[accepted]{icml2027}
+\else
+  \usepackage{icml2027}
+\fi
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Canonical notation
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Corr}{\mathrm{Corr}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+\newcommand{\tvd}{\mathrm{TV}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+
+\icmltitlerunning{Asymptotic Consistency of Reference-Free Evaluation with TVD-MI Judge Ensembles}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Asymptotic Consistency of Reference-Free Evaluation\\with TVD-MI Judge Ensembles}
+
+% TODO(authorship): Ask Rylan Schaeffer if he wants to be an author.
+\ifsupplementary
+\begin{icmlauthorlist}
+\icmlauthor{Brando Miranda}{stanford}
+\icmlauthor{Sanmi Koyejo}{stanford}
+\end{icmlauthorlist}
+\icmlaffiliation{stanford}{Department of Computer Science, Stanford University, Stanford, CA, USA}
+\icmlcorrespondingauthor{Brando Miranda}{brando9@stanford.edu}
+\else
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author(s)}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon@example.org}
+\fi
+
+\icmlkeywords{LLM-as-a-judge, TVD-MI, reference-free evaluation, spectral aggregation, scaling laws, Lean 4}
+
+\vskip 0.25in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Reference-free evaluation with large language model (LLM) judge ensembles promises scalable assessment without gold labels, yet lacks a unified theory connecting statistical convergence to semantic validity and judge redundancy.
+We analyze ensembles of Total Variation Distance--Mutual Information (TVD-MI) critics and prove an exact variational equivalence showing that maximizing redundancy-balanced squared linear peer TVD-MI contrast coincides with weighted spectral aggregation (\texttt{RB-Spec} / \texttt{SRB-Spec}).
+Under independent critics, random-witness best-of-$K$ converges at $O_p(K^{-1/\beta})$, majority vote decays as $2e^{-2K\gamma_0^2}$, and disjoint split-sample cross-fitting eliminates selection bias with bound-balancing allocation $K^\star(B) \asymp (B/\log B)^{\beta/(\beta+2)}$.
+Crucially, we establish four failure modes and their remedies: (i)~unconditional prompt--response TVD-MI is blind to injective prompt copying ($\tvd = 1 - \sum_x P_X(x)^2$), resolved by double-centered oriented peer contrasts; (ii)~redundant judge clones hijack means, medians, naive SVD, Spectral Meta-Learner, and Factor-EM, whereas our unsupervised power-$p$ redundancy mass $m_j(p)=\sum_{j'}|\widehat{R}_{jj'}|^p$ provably recovers an $O(1/F)$ variance bound with $p K \varepsilon_R$ Lipschitz stability and honest sign recovery under arbitrary clone floods; (iii)~shared confounders and imperfect proxies ($r^2<1$) impose a $(1-r^2)c^2 v_W$ variance floor; and (iv)~an unidentifiable elite minority cannot be matched by unsupervised covariance weighting alone.
+Across five public benchmarks---including full \textsc{RewardBench~2} ($K=174$ reward models, $1{,}753$ prompts), \textsc{RewardBench~v1} ($K=52$, $2{,}985$ pairs), \textsc{JudgeBench} ($33$ \textsc{GPT-4o} and $5$ \textsc{Claude-3.5} judges), \textsc{SummEval}, and a \textsc{MT-Bench} confounder stress test---compared against $12$ baselines, \texttt{CR-SRB-Spec} is the only unsupervised estimator simultaneously strong on natural panels, $100\%$ real family-skewed panels, and clone/polarity floods, while exposing honest clean-panel and elite-minority tradeoffs.
+Seventy-seven algebraic, variational, concentration, and spectral theorems across five modules are machine-checked in Lean~4 without placeholders.
+\end{abstract}
+
+\input{sec1_intro}
+\input{sec2_setup_bridge}
+\input{sec3_scaling}
+\input{sec4_unsupervised_theory}
+\input{sec5_lean}
+\input{sec6_experiments}
+\input{sec7_related_conclusion}
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix_proofs_and_results}
+
+\ifsupplementary
+\clearpage
+\input{supplementary}
+\fi
+
+\end{document}

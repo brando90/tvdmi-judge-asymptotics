@@ -1,0 +1,83 @@
+\section{Hierarchical Dependence, Unsupervised \texttt{SRB-Spec} Theory, and Identifiability Limits}
+\label{sec:unsupervised}
+
+Real judge ecosystems mix $F$ distinct model families with highly skewed multiplicities $K_1,\dots,K_F$ (e.g., dozens of fine-tuned Llama-3 or Qwen checkpoints alongside singleton frontier models).
+
+\begin{assumption}[Hierarchical random-effects judge panel]
+\label{asm:hierarchical}
+Each judge $j \in \mathcal{G}_f$ in family $f \in \{1,\dots,F\}$ ($|\mathcal{G}_f| = K_f \ge 1$) satisfies $S_j = \mu + u_f + e_j$, with centered mutually independent family effects $\Var(u_f) = \tau_f^2$ and idiosyncratic errors $\Var(e_j) = \sigma_f^2$, uniformly bounded by $\tau_f^2 + \sigma_f^2 \le B$.
+\end{assumption}
+
+\begin{proposition}[Clone hijacking vs.\ oracle family balancing]
+\label{prop:clone-hijack}
+Under Assumption~\ref{asm:hierarchical} with $F=2$, uniform averaging gives
+$\Var(\bar S^{\mathrm{unif}}_{K_1,K_2}) = (K_1^2\tau_1^2 + K_1\sigma_1^2 + K_2^2\tau_2^2 + K_2\sigma_2^2)/(K_1+K_2)^2 \to \tau_1^2$ as $K_1 \to \infty$, strictly worsening error whenever $\tau_1^2 > \Var(\bar S^{\mathrm{unif}}_{1,K_2})$.
+Conversely, known-family weights $1/(FK_f)$ yield $\Var(\bar S^{\mathrm{bal}}) \le B/F \to 0$.
+\end{proposition}
+
+\subsection{Unsupervised Power-$p$ Recovery and Stability}
+
+In practice, family partitions $\mathcal{G}_f$ are unknown.
+We close the gap between oracle known-family $1/F$ recovery and unsupervised estimation via the power-$p$ redundancy mass $m_j(p) := \sum_{j'=1}^K |R_{jj'}|^p$.
+
+\begin{theorem}[Unsupervised power-$p$ recovery and $O(1/F)$ variance bound (T2)]
+\label{thm:unsupervised-1F}
+Let $\mathrm{fam}: \{1,\dots,K\}\to\{1,\dots,F\}$ partition judges into families of sizes $K_f \ge 1$, and let $R \in [-1,1]^{K\times K}$ satisfy $|R_{jj}|=1$, within-family residual correlation $\rho_w \le |R_{jj'}| \le 1$ ($0 \le \rho_w \le 1$), and cross-family correlation $|R_{jj'}| \le \varepsilon_b$.
+Then for every $p \in \mathbb{N}$ and $j \in \mathcal{G}_f$:
+\begin{equation}
+\label{eq:sandwich}
+1 + (K_f - 1)\rho_w^p \;\le\; m_j(p) \;\le\; K_f + (K - K_f)\varepsilon_b^p.
+\end{equation}
+Whenever $0 \le \varepsilon_b < \rho_w$, the cross-to-within ratio $(\varepsilon_b/\rho_w)^p \to 0$ exponentially as $p \to \infty$.
+Moreover, for any unsupervised redundancy masses satisfying $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$ ($0 < c_{\mathrm{lo}} \le c_{\mathrm{hi}}$), the normalized unsupervised weights $w_j = m_j^{-1} / \sum_{j'} m_{j'}^{-1}$ satisfy under Assumption~\ref{asm:hierarchical}:
+\begin{equation}
+\label{eq:unsupervised-1F}
+\Var\!\Big(\sum_{j=1}^K w_j S_j\Big)
+\;\le\; \left(\frac{c_{\mathrm{hi}}}{c_{\mathrm{lo}}}\right)^{\!2} \frac{B}{F}
+\;\xrightarrow[F \to \infty]{}\; 0.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:unsupervised-1F} explains the exact role of the exponent $p$: too small $p$ ($p=1$) lets $(K - K_f)\varepsilon_b^p$ leak cross-family mass into $m_j(p)$, whereas moderate $p \in [4,12]$ suppresses off-block noise exponentially while preserving near-unit clone mass.
+
+\begin{theorem}[Finite-sample Lipschitz stability of empirical $m_j(p)$ (T3)]
+\label{thm:lipschitz}
+For any $p \in \mathbb{N}$ and $x, y \in [-1,1]$, $||x|^p - |y|^p| \le p|x - y|$.
+Consequently, if empirical correlations satisfy $|\widehat{R}_{jj'} - R_{jj'}| \le \varepsilon_R$ for all $j'$, then $|\widehat{m}_j(p) - m_j(p)| \le p K \varepsilon_R$, and whenever $m_j, \widehat{m}_j \ge m_{\mathrm{lo}} > 0$, $|\widehat{m}_j^{-1} - m_j^{-1}| \le p K \varepsilon_R / m_{\mathrm{lo}}^2$.
+\end{theorem}
+
+\begin{theorem}[Unsupervised sign recovery under cloned adversaries (T4)]
+\label{thm:sign-recovery}
+Suppose $F_h$ honest families have loadings $a_j \ge a_h > 0$ and $F_a$ adversarial families have $a_j \ge -a_a$ ($a_a \ge 0$), with $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$.
+Whenever $F_h (a_h / c_{\mathrm{hi}}) > F_a (a_a / c_{\mathrm{lo}})$, the unsupervised orientation sum satisfies $\sum_{j=1}^K m_j^{-1} a_j > 0$ regardless of arbitrary adversarial clone multiplicities $K_f \ge 1$---even when raw adversarial headcount exceeds $50\%$.
+\end{theorem}
+
+\begin{algorithm}[t]
+\caption{\texttt{SRB-Spec} and \texttt{CR-SRB-Spec} (Train-Only)}
+\label{alg:srb-spec}
+\begin{algorithmic}[1]
+\STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, power $p=6$, $\tau_0=0.15$, $\alpha \in [0,1]$.
+\STATE \emph{(Optional \texttt{CR-SRB-Spec}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
+\STATE Standardize columns $\widetilde{C} = C_{\mathrm{tr}} / \hat\sigma$; compute correlation $\widehat{R}_0$.
+\STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; leading right singular vector $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j d_{0,j} v_{0,j})$; $z_0 = \mathrm{std}(\widetilde{C} v_0)$.
+\STATE \textbf{Stage 2 (Signal-deconfounded residual balancing):} Estimate loadings $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z_0, -0.95, 0.95)$ and residuals $E = \widetilde{C} - z_0 \hat a^\top$ with correlation $\widehat{R}_{\mathrm{res}}$.
+\STATE Set $m_{\mathrm{res},j} = \max(1, \sum_{j'}|\widehat{R}_{\mathrm{res},jj'}|^p, \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\})$.
+\STATE Set $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot m_{\mathrm{res},j}^{-1}$, orient by $\mathrm{sign}((\widetilde{C} v)^\top z_0)$, return $w = v / \hat\sigma$.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Why Two-Stage Signal Deconfounding Matters, Confounders, and Elite Minorities}
+
+Marginal correlation $\Cov(S_j, S_k) = a_j a_k + \mathbf{1}\{\mathrm{fam}(j)=\mathrm{fam}(k)\}\tau^2$ mixes shared quality alignment $a_j a_k$ with family cloning.
+Vanilla \texttt{RB-Spec} (Stage~1 alone) therefore over-penalizes strong independent judges on clean panels; Stage~2 (\texttt{SRB-Spec}, Algorithm~\ref{alg:srb-spec}) subtracts $z_0 \hat a^\top$ first so $m_{\mathrm{res}}$ isolates residual cloning, then applies tempered Cauchy--Schwarz precision weighting (optimal under uncorrelated residuals).
+
+\begin{theorem}[Confounder floor, calibration, rank-$r$ DK, and elite-minority limit (T5)]
+\label{thm:identifiability}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Imperfect proxy floor:} Under a shared cross-family confounder $cW$ ($\Var(W)=v_W$), OLS residualization on a proxy with correlation $r$ to $W$ leaves confounder variance $(1-r^2)c^2 v_W$ plus the $B/F$ family budget.
+\item \textbf{Affine calibration:} Nonzero mean bias strictly forces $\mathrm{ICC(A,1)} < \mathrm{ICC(C,1)}$; $m$ anchor items reduce offset excess MSE at rate $O(1/m)$.
+\item \textbf{Multi-factor Davis--Kahan:} Under rank-$r$ eigengap $g = \lambda_r - \lambda_{r+1} > 0$ and operator perturbation $\varepsilon$, subspace leakage obeys $\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon/g$.
+\item \textbf{Elite-minority identifiability (T5):} If an unidentifiable singleton elite judge achieves gold alignment $r_E > r_c$ above a majority consensus factor ($F \ge 2$), any unsupervised family-balanced aggregator assigning weight $w_E \le 1/F$ to the elite family suffers an alignment gap of at least $(1 - 1/F)(r_E - r_c) > 0$ below $r_E$ without anchors.
+\end{enumerate}
+\end{theorem}

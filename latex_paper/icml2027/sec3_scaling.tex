@@ -1,0 +1,45 @@
+\section{Asymptotic Scaling, Split-Sample Allocation, and Shared-Error Floors}
+\label{sec:scaling}
+
+We first summarize the clean independent-judge scaling regimes, finite-sample cross-fitting, and the fundamental floor imposed by shared judge error. Proofs appear in Appendix~\ref{app:proofs}.
+
+\begin{theorem}[Coverage and consensus convergence]
+\label{thm:coverage-consensus}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Random-witness best-of-$K$:} If critics $h_1,\dots,h_K \stackrel{\mathrm{i.i.d.}}{\sim} \mu$ have near-optimal mass $p_\varepsilon(c) := \mu\{h : \Delta_c(h) \ge \tau(c) - \varepsilon\}$, then $\hat\tau^{\max}_K(c) := \max_{j \le K} \Delta_c(h_j)$ satisfies $\Prob(\tau(c) - \hat\tau^{\max}_K(c) > \varepsilon) = (1 - p_\varepsilon(c))^K \le e^{-K p_\varepsilon(c)}$. Under polynomial mass $p_\varepsilon(c) \asymp \varepsilon^\beta$ ($\beta > 0$), $\tau(c) - \hat\tau^{\max}_K(c) = O_p(K^{-1/\beta})$.
+\item \textbf{Consensus majority vote:} If binary judges $b_j(z) \in \{0,1\}$ are conditionally independent given $z=(u,v)$ with competence $\Prob(b_j(z)=h^\star(z)\mid z) \ge \frac{1}{2}+\gamma(z)$, then for $M = \frac{1}{2}(P_{UV}+P_U\otimes P_V)$ and $b_K(z) = \mathbf{1}[\sum_j b_j(z) > K/2]$,
+\begin{equation}
+\begin{aligned}
+0 \le \tau(c) - \E[\Delta_c(b_K)]
+&\le 2\,\E_{Z \sim M}\!\big[e^{-2K\gamma(Z)^2}\big] \\
+&\le 2 e^{-2K\gamma_0^2}
+\end{aligned}
+\end{equation}
+whenever $\gamma(z) \ge \gamma_0 > 0$ almost surely.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-axis Hoeffding bound and split-sample allocation]
+\label{thm:split-sample}
+Suppose each judge's contrast $\widehat\Delta_c(h_j)$ is estimated from $n$ joint and $n$ independent product samples.
+Then $\Prob(|\widehat\Delta_c(h_j) - \Delta_c(h_j)| > \eta) \le 2e^{-n\eta^2}$ (sum of $2n$ bounded terms of width $1/n$, squared range $2/n$), giving the in-sample bound
+$\Prob(\tau(c) - \max_{j\le K}\widehat\Delta_c(h_j) > \varepsilon + \eta) \le e^{-Kp_\varepsilon(c)} + 2Ke^{-n\eta^2}$.
+However, in-sample maximization incurs positive winner's-curse bias at $\tau(c)=0$.
+Splitting into disjoint selection ($n_{\mathrm{sel}}$) and evaluation ($n_{\mathrm{eval}}$) samples with $\hat j_K = \arg\max_j \widehat\Delta^{\mathrm{sel}}_c(h_j)$ and $\hat\tau^{\mathrm{split}}_{K,n}(c) := \widehat\Delta^{\mathrm{eval}}_c(h_{\hat j_K})$ removes evaluation selection bias ($\E[\hat\tau^{\mathrm{split}}_{K,n} \mid H, \hat j_K] = \Delta_c(h_{\hat j_K})$) and yields
+\begin{equation}
+\begin{aligned}
+\Prob\!\big(|\hat\tau^{\mathrm{split}}_{K,n}(c) - \tau(c)| > \varepsilon + 2\eta_{\mathrm{sel}} + \eta_{\mathrm{eval}}\big) \\
+\le e^{-Kp_\varepsilon(c)} + 2Ke^{-n_{\mathrm{sel}}\eta_{\mathrm{sel}}^2} + 2e^{-n_{\mathrm{eval}}\eta_{\mathrm{eval}}^2}.
+\end{aligned}
+\end{equation}
+Under $p_\varepsilon(c) \asymp \varepsilon^\beta$ and fixed judge-call budget $B = Kn$, balancing $K^{-1/\beta}$ against $\sqrt{(\log K)/n}$ gives
+$K^\star(B) \asymp (B / \log B)^{\beta/(\beta+2)}$ and error $O_p((\log B / B)^{1/(\beta+2)})$.
+\end{theorem}
+
+\begin{proposition}[Equicorrelated floor and non-verifiability of diversity]
+\label{prop:equicorr-floor}
+For scalar scores with $\Var(S_j\mid c)=\sigma^2$ and pairwise correlation $\rho_K(c)$, $\Var(\bar S_K \mid c) = \sigma^2(\frac{1-\rho_K}{K} + \rho_K)$.
+If $\liminf_{K\to\infty}\rho_K(c) = \rho_0 > 0$, naive averaging hits an irreducible floor $\sigma\sqrt{\rho_0}$ with effective panel size $K_{\mathrm{eff}} = K / (1 + (K-1)\rho_0) \to \rho_0^{-1}$.
+Moreover, pairwise inter-judge correlation alone cannot distinguish whether shared variance comes from true gold signal ($\omega=0$) or a shared blind-spot confounder ($\omega>0$): two worlds with identical pairwise correlation ($0.687$) can differ by $0.425$ in uncalibrated relative MSE at $K=1{,}024$ (Appendix~\ref{app:exp18}), requiring anchor items to measure the floor.
+\end{proposition}

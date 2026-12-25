@@ -1,0 +1,80 @@
+\section{Experiments: 5-Benchmark $\times$ 12-Baseline Evaluation and Ablations}
+\label{sec:experiments}
+
+We validate our theory via controlled Monte Carlo checks (Appendix~\ref{app:exp12-15} and \ref{app:exp18}) and a comprehensive held-out evaluation across five public benchmarks with zero paid API calls and strictly train-only 5-fold prompt-, pair-, or question-disjoint cross-validation (\texttt{seed=42}, $2{,}000$-rep cluster-bootstrap $95\%$ CIs, paired Wilcoxon tests with Holm--Bonferroni $p_{\mathrm{Holm}}$).
+
+\subsection{Benchmarks, Natural Panels, and 12-Baseline Suite}
+
+\textbf{Benchmarks.}
+(1)~\textbf{Full \textsc{RewardBench~2}} \citep{malik2025rewardbench2}: all $K=174$ aligned open-source reward models (out of $188$ released files; $14$ excluded due to generative-judge schema) over $N=1{,}753$ deduplicated non-tie prompts ($7{,}012$ candidates). We evaluate \emph{Full Natural} ($K=174$), \emph{100\% Real Natural Family-Skew} ($K=75$, zero synthetic noise: all real checkpoints of the largest mid-tier family plus $1$ real representative per other family), \emph{Controlled WeakClone} ($K=43$), and \emph{Controlled PolarityFlood} ($K=30$).
+(2)~\textbf{Full \textsc{RewardBench~v1}} \citep{lambert2024rewardbench}: all $K=52$ aligned continuous reward models over $N=2{,}985$ pairs across Chat, Chat-Hard, Safety, and Reasoning (\emph{Full Natural}, \emph{100\% Real Natural Skew} $K=26$, and \emph{AdvFlood} $K=32$).
+(3)~\textbf{Expanded \textsc{JudgeBench}} \citep{tan2025judgebench}: all $33$ official judges on \textsc{GPT-4o} responses ($N=350$ pairs across Math, Knowledge, Reasoning, Coding; \emph{Clean}, \emph{100\% Real Natural Skew} $K=32$, \emph{WeakClone} $K=65$, \emph{AdvFlood} $K=61$) plus all $5$ official judges on \textsc{Claude-3.5-Sonnet} responses ($N=270$ pairs).
+(4)~\textbf{\textsc{SummEval}} \citep{fabbri2021summeval}: $1{,}600$ summaries ($100$ articles $\times 16$ systems) for prompt-copying falsification, $K=38$ wild / $67\%$ adversarial floods, and $m$-anchor affine calibration (Appendix~\ref{app:exp12-15}).
+(5)~\textbf{\textsc{MT-Bench} Confounder Stress Test} \citep{zheng2023judging}: $2{,}575$ decisive human pairs ($80$ questions), \emph{explicitly labeled as a single-LLM (\textsc{GPT-4}) plus $16$ handcrafted lexical/verbosity/inverted heuristic features} rather than a 17-LLM jury.
+
+\textbf{Baselines (12 unsupervised + 4 reference ceilings).}
+We compare \texttt{Uniform Z-Mean}, \texttt{Itemwise Median}, \texttt{Trimmed Mean (20\%)}, \texttt{Naive Rank-1 SVD}, \texttt{Spectral Meta-Learner (SML)} \citep{parisi2014ranking,jaffe2015estimating}, \texttt{Continuous Latent-Factor EM} / \texttt{Dawid--Skene EM} \citep{dawid1979maximum}, \texttt{Ledoit--Wolf GLS} (\texttt{LW-GLS(1)}: $\widehat\Sigma_{\mathrm{LW}}^{-1}\mathbf{1}$, and \texttt{LW-GLS($v_0$)}: $\widehat\Sigma_{\mathrm{LW}}^{-1}v_0$) \citep{ledoit2004well}, \texttt{Hierarchical Clustering Family-Balanced (HC-Bal)}, \texttt{Vanilla RB-Spec}, \texttt{SRB-Spec (Auto / $\alpha=1$)}, and length-residualized \texttt{CR-SRB-Spec}, alongside non-unsupervised reference rows (\texttt{Median/Best Single}, \texttt{Oracle-Family Bal}, and 5-fold \texttt{Supervised Ridge/Logistic}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_natural_and_flooded_showdown.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{Multi-benchmark 12-baseline showdown (5-fold CV, 95\% bootstrap CIs).} Across full \textsc{RewardBench~2} ($K=174, N=1{,}753$), \textsc{RewardBench~v1} ($K=52, N=2{,}985$), and \textsc{JudgeBench} ($K=33, N=350$), \texttt{LW-GLS} collapses on high-$K$ collinear panels, while \texttt{Uniform Mean}, \texttt{Naive SVD}, \texttt{SML}, and \texttt{Factor-EM} collapse under clone and polarity floods. \texttt{SRB-Spec} / \texttt{CR-SRB-Spec} stays robust across all regimes.}
+  \label{fig:main-showdown}
+  \vspace{-6pt}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Held-out 5-fold CV accuracy across four benchmarks and 13 regimes (Experiment~19, \texttt{seed=42}).} Bold marks the best unsupervised estimator per row; $^\star$ denotes \texttt{MT-Bench} single-LLM + heuristic confounder stress test. Full CIs, \texttt{Median/Trimmed/LW-GLS($v_0$)}, and Holm--Bonferroni $p_{\mathrm{Holm}}$ values appear in Appendix~\ref{app:exp19-tables}.}
+\label{tab:main-12baselines}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+Benchmark & Regime ($K, N$) & Unif.\ & SVD & SML & EM/DS & LW(1) & HC-Bal & Van.\ RB & \textbf{SRB (Auto/1)} & \textbf{CR-SRB} & Ref (OF / Sup) \\
+\midrule
+RB2 & Full Natural ($174, 1753$) & 0.764 & 0.766 & 0.766 & 0.735 & 0.289 & 0.744 & 0.726 & 0.765 / 0.759 & \textbf{0.778} & 0.678 / 0.901 \\
+RB2 & Natural Skew ($75, 1753$, 0\% synth) & 0.723 & 0.714 & 0.714 & 0.686 & 0.298 & 0.734 & 0.731 & 0.732 / 0.719 & \textbf{0.738} & 0.762 / 0.899 \\
+RB2 & WeakClone ($43, 1753$) & 0.072 & 0.058 & 0.058 & 0.059 & 0.444 & 0.743 & 0.732 & 0.763 / 0.762 & \textbf{0.784} & 0.762 / 0.893 \\
+RB2 & PolarityFlood ($30, 1753$) & 0.527 & 0.448 & 0.447 & 0.428 & 0.618 & 0.776 & 0.761 & 0.778 / 0.779 & \textbf{0.795} & 0.776 / 0.900 \\
+\midrule
+RB1 & Full Natural ($52, 2985$) & 0.904 & 0.916 & 0.916 & \textbf{0.932} & 0.564 & 0.828 & 0.843 & 0.883 / 0.885 & 0.907 & 0.874 / 0.970 \\
+RB1 & Natural Skew ($26, 2985$, 0\% synth) & 0.923 & 0.930 & 0.930 & \textbf{0.933} & 0.656 & 0.872 & 0.883 & 0.909 / 0.909 & 0.918 & 0.903 / 0.966 \\
+RB1 & AdvFlood ($32, 2985$) & 0.132 & 0.041 & 0.041 & 0.038 & 0.482 & 0.914 & 0.902 & 0.918 / 0.915 & \textbf{0.921} & 0.926 / 0.968 \\
+\midrule
+JB-4o & Clean ($33, 350$) & 0.703 & 0.694 & 0.694 & 0.697 & 0.671 & 0.700 & 0.689 & 0.694 / 0.686 & \textbf{0.706} & 0.674 / 0.843 \\
+JB-4o & Natural Skew ($32, 350$, 0\% synth) & 0.691 & 0.686 & 0.686 & 0.680 & 0.674 & 0.691 & 0.689 & 0.683 / 0.674 & \textbf{0.703} & 0.674 / 0.817 \\
+JB-4o & WeakClone ($65, 350$) & 0.666 & 0.640 & 0.643 & 0.674 & 0.663 & 0.700 & 0.691 & 0.691 / 0.683 & \textbf{0.709} & 0.680 / 0.820 \\
+JB-4o & AdvFlood ($61, 350$) & 0.643 & 0.640 & 0.643 & 0.677 & 0.557 & 0.700 & 0.689 & 0.691 / 0.686 & \textbf{0.714} & 0.677 / 0.826 \\
+JB-C35 & Clean ($5, 270$; best single $0.519$) & 0.611 & 0.615 & 0.611 & 0.600 & 0.596 & 0.611 & 0.615 & 0.615 / 0.611 & \textbf{0.622} & 0.596 / 0.630 \\
+\midrule
+MT$^\star$ & Confounded Stress ($17, 2575$) & 0.685 & 0.706 & 0.705 & 0.685 & 0.579 & 0.679 & 0.782 & 0.777 / \textbf{0.790} & \textbf{0.790} & 0.739 / 0.786 \\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table*}
+
+\subsection{Key Empirical Findings and Honest Tradeoffs}
+
+Figure~\ref{fig:main-showdown} and Table~\ref{tab:main-12baselines} establish five findings:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Collinear inverse-covariance (\texttt{LW-GLS}) collapses on real ecosystems:} On \textsc{RB2 Full Natural} ($K=174$) and \textsc{RB1 Full Natural} ($K=52$), both \texttt{LW-GLS(1)} and \texttt{LW-GLS($v_0$)} collapse to $0.289$ and $0.564/0.474$ ($p_{\mathrm{Holm}} \le 4.7\times 10^{-142}$ vs.\ \texttt{SRB-Spec}) because inverting near-singular covariance blocks places huge opposing weights on near-duplicate checkpoints, amplifying idiosyncratic noise.
+\item \textbf{All classical spectral/EM baselines fail under floods, while \texttt{SRB-Spec} / \texttt{CR-SRB-Spec} stays immune:} Under \textsc{RB2 WeakClone}, \textsc{RB2 PolarityFlood}, and \textsc{RB1 AdvFlood}, \texttt{Uniform Mean}, \texttt{SVD}, \texttt{SML}, and \texttt{Factor-EM} collapse to $0.038$--$0.527$, whereas \texttt{CR-SRB-Spec} achieves $0.784$, $0.795$, and $0.921$ ($p_{\mathrm{Holm}} \le 2.0\times 10^{-58}$). On $100\%$ real \textsc{RB2 Natural Skew} ($K=75$, zero synthetic noise), \texttt{CR-SRB-Spec} ($0.738$) beats \texttt{SVD/SML} ($0.714$) and \texttt{Factor-EM} ($0.686$, $p_{\mathrm{Holm}}=5.8\times 10^{-9}$). On \textsc{JudgeBench Claude-3.5} ($K=5$), every single judge is weak (best $0.519$), yet \texttt{CR-SRB-Spec} reaches $0.622$ ($+10.4$~pp over best single, near supervised $0.630$).
+\item \textbf{Honest clean-panel tradeoff on \textsc{RewardBench~v1}:} On clean \textsc{RB1 Full Natural} ($K=52$), where the largest model family is also among the strongest, \texttt{Factor-EM} ($0.932$) and \texttt{SML} ($0.916$) outperform \texttt{SRB-Spec} ($0.885$) and \texttt{CR-SRB-Spec} ($0.907$), and even beat \texttt{Oracle-Family Bal} ($0.874$). Redundancy balancing thus trades $\approx 2.5$~pp on clean quality-aligned clusters for catastrophic flood protection ($0.921$ vs.\ $0.038$ under flood).
+\item \textbf{Quantitative confirmation of the elite-minority limit (Theorem~\ref{thm:identifiability}):} On \textsc{JudgeBench GPT-4o}, \texttt{CR-SRB-Spec} is the top unsupervised method across all four regimes ($0.706$--$0.714$), yet remains below the best single judge \texttt{o1-preview} ($0.754$). Figure~\ref{fig:ablations}(C) explains why: \texttt{o1-preview} has mean correlation $0.298$ with the other $32$ judges---\emph{below} the panel mean ($0.318$) and far below \texttt{Skywork-27B} ($0.402$)---receiving only $2.06\%$ unsupervised weight share ($w_E < 1/33$).
+\item \textbf{Calibration, partial proxies, and \textsc{SummEval} (Exps.~13--15):} On \textsc{SummEval}, prompt copying ($0.485$) defeats lexical prompt--response TVD-MI ($0.328$), while \texttt{RB-Spec} reaches $+0.689$ Wild / $+0.703$ Adv-Flood item Spearman; $m=20$ anchor articles close severity bias ($-1.104 \to +0.007$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$); partial proxies obey $(1-r^2)c^2v_W$ within $0.022$ across $500$ reps; rank-$r$ leakage incurs $0/10{,}500$ violations (Appendix~\ref{app:exp12-15}).
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ablations_power_p_and_sample_n.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{Theoretical ablations and elite-minority diagnostic (Experiment~19).} \textbf{(A)} Power-$p$ tradeoff (Thm.~\ref{thm:unsupervised-1F}): $p=1$ leaks cross-family mass and collapses on \textsc{RB2 PolarityFlood} ($0.437$), while $p \in [4,12]$ forms a flat plateau. \textbf{(B)} Small-$n$ stability at $K=174$ (Thm.~\ref{thm:lipschitz}): \texttt{SRB-Spec} holds $0.746$ even at $n=25$, while \texttt{LW-GLS} collapses across all $n$. \textbf{(C)} \textsc{JudgeBench} elite-minority limit (Thm.~\ref{thm:identifiability}): \texttt{o1-preview} ($75.4\%$) has below-average panel correlation ($0.298$ vs.\ $0.318$), limiting unsupervised recovery.}
+  \label{fig:ablations}
+  \vspace{-6pt}
+\end{figure*}
+
+\subsection{Hyperparameter Sensitivity, Small-$n$ Stability, and Runtime}
+
+Figure~\ref{fig:ablations}(A--B) validates Theorems~\ref{thm:unsupervised-1F} and \ref{thm:lipschitz}: across $p \in [4,12]$, accuracy stays flat within $0.01$; across $\tau_0 \in \{0.05, 0.15, 0.30, 0.50\}$ and collinear guard $\mathrm{ON/OFF}$, \textsc{RB2} accuracy varies by $<0.006$ (Appendix~\ref{app:exp19-tables}). At $K=174$, \texttt{SRB-Spec} fits in $31.6$~ms---faster than \texttt{Factor-EM} ($54.8$~ms) and \texttt{HC-Bal} ($38.5$~ms).

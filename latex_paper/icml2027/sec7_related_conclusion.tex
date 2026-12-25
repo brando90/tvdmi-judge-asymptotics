@@ -1,0 +1,25 @@
+\section{Related Work, Limitations, and Conclusion}
+\label{sec:related}
+
+\textbf{LLM-as-a-judge juries and TVD-MI.}
+Multi-judge ensembles improve reliability over single judges \citep{zheng2023judging,dubois2023alpacafarm,verga2024replacing} and are benchmarked on \textsc{RewardBench} \citep{lambert2024rewardbench}, \textsc{RewardBench~2} \citep{malik2025rewardbench2}, \textsc{JudgeBench} \citep{tan2025judgebench}, and \textsc{SummEval} \citep{fabbri2021summeval}.
+\citet{robertson2026information} formulate reference-free evaluation via TVD-MI and \citet{robertson2025identity} study sparse identity-link IRT recovery, while \textsc{CARE} \citep{zhao2026care} models shared confounders.
+We unify TVD-MI peer contrasts with spectral aggregation (Theorem~\ref{thm:variational-bridge}), analyze $(K,n)$ cross-fitting and clone hijacking, and prove unsupervised $O(1/F)$ recovery.
+
+\textbf{Unsupervised crowdsourcing, spectral aggregation, and formal verification.}
+Classical jury theorems \citep{condorcet1785,nitzan1982optimal} assume conditionally independent voters.
+Unsupervised aggregation via EM \citep{dawid1979maximum}, Spectral Meta-Learner \citep{parisi2014ranking,jaffe2015estimating}, robust M-estimators \citep{huber1964robust}, and covariance shrinkage \citep{ledoit2004well} degrade under collinear clone floods or high-$K$ inversion noise, as our 12-baseline evaluation demonstrates.
+Our Lean~4 formalization \citep{mathlib2020} builds on Davis--Kahan perturbation theory \citep{davis1970rotation} with explicit accounting of proof scope.
+
+\textbf{Limitations.}
+(1)~When an overrepresented model family is also the highest-quality cluster (as in clean \textsc{RewardBench~v1}), redundancy downweighting trades $\approx 2.5$~pp of clean accuracy for flood immunity.
+(2)~Without anchors, imperfect proxies ($r^2<1$) retain confounder floor $(1-r^2)c^2 v_W$, and an unidentifiable elite minority (\texttt{o1-preview} on \textsc{JudgeBench}) cannot be isolated from inter-judge covariance alone.
+(3)~Our \textsc{MT-Bench} evaluation is a single-LLM plus heuristic confounder stress test rather than a 17-LLM panel, and non-convex EM IRT fixed-point rates remain open.
+
+\textbf{Conclusion.}
+Separating statistical convergence from semantic validity reveals when reference-free judge ensembles succeed: double-centered peer contrasts neutralize copying, cross-fitting removes selection bias, and unsupervised power-$p$ signal-deconfounded spectral weighting (\texttt{SRB-Spec} / \texttt{CR-SRB-Spec}) provably recovers $O(1/F)$ rates while resisting collinearity collapse and adversarial clone floods across large real-world judge ecosystems.
+
+\section*{Impact Statement}
+This work develops mathematical theory, machine-checked Lean~4 proofs, and unsupervised aggregation algorithms for evaluating AI systems with ensembles of automated judges.
+Potential positive impacts include preventing silent evaluation failures caused by correlated model clones, prompt-copying gaming, or shared stylistic confounders.
+A key risk is over-reliance on reference-free ensembles in high-stakes domains where all judges share blind spots or where an uncalibrated scale hides absolute error; our impossibility theorems (shared-error floors, partial-proxy limits, and elite-minority gaps) explicitly delineate when human anchor calibration remains mandatory.
