@@ -150,7 +150,7 @@ def build_rb2_cache() -> dict:
             if not isinstance(sc, list) or len(sc) < 2 or nc < 1 or nc >= len(sc):
                 continue
             try:
-                sc_arr = [float(x) for x in sc]
+                sc_arr = [float(x[0]) if isinstance(x, list) else float(x) for x in sc]
             except Exception:
                 ok = False
                 break
@@ -169,19 +169,16 @@ def build_rb2_cache() -> dict:
         if ref_prompts is None or len(row_map) > len(ref_prompts):
             ref_prompts = row_map
 
-    # Intersect prompt keys across all models that cover >= 95% of ref_prompts
-    ref_keys = set(ref_prompts.keys())
+    # Intersect prompt keys across all parsed models (eliminating the 10-prompt discrepancy
+    # between 1,753-prompt and 1,763-prompt model exports while keeping all ~150+ aligned models)
+    ref_keys = set.intersection(*(set(rmap.keys()) for rmap in parsed.values()))
     kept_models = []
     for m, rmap in sorted(parsed.items()):
-        if len(ref_keys.intersection(rmap.keys())) == len(ref_keys):
-            # Also verify exact candidate count per prompt
-            match_len = all(len(rmap[k][0]) == len(ref_prompts[k][0]) and rmap[k][1] == ref_prompts[k][1] for k in ref_keys)
-            if match_len:
-                kept_models.append(m)
-            else:
-                excluded[m] = "candidate_count_mismatch"
+        match_len = all(len(rmap[k][0]) == len(ref_prompts[k][0]) and rmap[k][1] == ref_prompts[k][1] for k in ref_keys)
+        if match_len:
+            kept_models.append(m)
         else:
-            excluded[m] = f"missing_prompts({len(ref_keys - set(rmap.keys()))})"
+            excluded[m] = "candidate_count_mismatch"
 
     # Order prompt keys deterministically
     ordered_keys = sorted(ref_keys)
@@ -311,7 +308,7 @@ def build_rb1_cache() -> dict:
             if not (np.isfinite(c_val) and np.isfinite(r_val)):
                 ok = False
                 break
-            diffs[int(ids[i])] = c_val - r_val
+            diffs[(int(ids[i]), str(subsets[i]))] = c_val - r_val
         if not ok or len(diffs) != 2985:
             excluded[fn] = "nonfinite_or_dup_ids"
             continue
@@ -319,7 +316,7 @@ def build_rb1_cache() -> dict:
         parsed[model_name] = diffs
         if ref_ids is None:
             ref_ids = sorted(diffs.keys())
-            id_to_idx = {int(ids[i]): i for i in range(len(ids))}
+            id_to_idx = {(int(ids[i]), str(subsets[i])): i for i in range(len(ids))}
             ref_subsets = [str(subsets[id_to_idx[pid]]) for pid in ref_ids]
             tc = d.get("text_chosen")
             tr = d.get("text_rejected")
@@ -367,7 +364,7 @@ def build_rb1_cache() -> dict:
         "families": families,
         "subsets": ref_subsets,
         "categories": cats,
-        "prompt_ids": ref_ids,
+        "prompt_ids": [f"{pid[0]}::{pid[1]}" for pid in ref_ids],
         "sha256_npz": hashlib.sha256(out_npz.read_bytes()).hexdigest(),
         "excluded_sample": dict(list(excluded.items())[:15]),
     }
