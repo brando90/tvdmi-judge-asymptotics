@@ -52,10 +52,8 @@ tvdmi-judge-asymptotics/
 
 ### LaTeX paper
 
-- The paper lives in `latex_paper/neurips/`.
-- Use the NeurIPS 2025 template (`neurips_2025.sty`).
-- The main file is `main.tex`.
-- Keep one `.bib` file: `references.bib`.
+- The active ICML 2027 submission lives in `latex_paper/icml2027/` (`icml2027.sty`, `main.tex` -> anonymous 8-page main-body `main.pdf`, `main_arxiv.tex` -> named `main_arxiv.pdf`, `references.bib`).
+- The historical NeurIPS draft is preserved in `latex_paper/neurips/` (`neurips_2025.sty`).
 
 ### Code style
 

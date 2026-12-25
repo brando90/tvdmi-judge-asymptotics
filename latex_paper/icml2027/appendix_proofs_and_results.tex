@@ -1,55 +1,70 @@
-\section{Complete Proofs of Main Theoretical Results}
+\section{Complete Proofs of All Main-Text Theoretical Results}
 \label{app:proofs}
 
-\subsection{Proof of Theorem~\ref{thm:variational-bridge} (Variational TVD-MI--to--Spectral Bridge, T1)}
-Expanding the square and exchanging finite sums over $j \in \{1,\dots,K\}$ and $i,k \in \{1,\dots,N\}$ gives
-\begin{align*}
-\sum_{j=1}^K w_j \!\left(\sum_{i=1}^N Z_{ij} z_i\right)^{\!2}
-&= \sum_{j=1}^K w_j \sum_{i=1}^N \sum_{k=1}^N Z_{ij} z_i Z_{kj} z_k \\
-&= \sum_{i=1}^N \sum_{k=1}^N z_i \!\left(\sum_{j=1}^K w_j Z_{ij} Z_{kj}\right)\! z_k = z^\top (Z W Z^\top) z.
-\end{align*}
-When $w_j \ge 0$ for all $j$, every summand $w_j(\sum_i Z_{ij} z_i)^2 \ge 0$, so $Z W Z^\top \succeq 0$. Maximizing over $\|z\|_2 = 1$ with $w_j = d_j^2$ therefore extracts the leading left singular vector of $Z D$. Formally verified in Lean~4 as \texttt{variational\_peer\_contrast\_eq\_weighted\_rayleigh} and \texttt{weighted\_peer\_gram\_nonneg}.
+\subsection{Theorem~\ref{thm:injection} (Variational Duality and Injection Blindness)}
+For equal-mass finite distributions $p, q$ ($\sum_x (p(x)-q(x))=0$), writing $|d| = 2\max(d,0) - d$ gives $\frac{1}{2}\sum_x |p(x)-q(x)| = \sum_x \max(p(x)-q(x),0)$. Every $h(x) \in [0,1]$ satisfies $(p(x)-q(x))h(x) \le \max(p(x)-q(x),0)$ with equality at $h^\star(x) = \mathbf{1}\{p(x)\ge q(x)\}$. For any injective $f:\cU\to\cV$, the induced marginal obeys $q(f(x)) = p(x)$ and $\sum_{y \neq f(x)} q(y) = 1 - p(x)$. Thus for each $x$, $\sum_y |P_{X,f(X)}(x,y) - p(x)q(y)| = (p(x) - p(x)^2) + p(x)(1-p(x)) = 2(p(x) - p(x)^2)$, and multiplying by $1/2$ and summing over $x$ yields $1 - \sum_x p(x)^2$.
 
-\subsection{Proof of Theorem~\ref{thm:unsupervised-1F} (Unsupervised Power-$p$ Recovery and $O(1/F)$ Bound, T2)}
-Fix $j \in \mathcal{G}_f$ with $|\mathcal{G}_f| = K_f \ge 1$. Splitting the sum $m_j(p) = \sum_{j' \in \mathcal{G}_f} |R_{jj'}|^p + \sum_{j' \notin \mathcal{G}_f} |R_{jj'}|^p$:
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \emph{Lower bound:} The off-family sum is non-negative. Inside $\mathcal{G}_f$, $|R_{jj}|^p = 1$ and each of the $K_f - 1$ remaining entries satisfies $|R_{jj'}|^p \ge \rho_w^p$, yielding $m_j(p) \ge 1 + (K_f - 1)\rho_w^p$.
-\item \emph{Upper bound:} Each of the $K_f$ within-family entries satisfies $|R_{jj'}|^p \le 1$, and each of the $K - K_f$ cross-family entries satisfies $|R_{jj'}|^p \le \varepsilon_b^p$, yielding $m_j(p) \le K_f + (K - K_f)\varepsilon_b^p$.
-\end{itemize}
-Now suppose $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$ for all $j \in \mathcal{G}_f$. Then for every family $f$, $\sum_{j \in \mathcal{G}_f} m_j^{-1} \in [c_{\mathrm{hi}}^{-1}, c_{\mathrm{lo}}^{-1}]$, so $Z_{\mathrm{norm}} = \sum_{j=1}^K m_j^{-1} \ge F c_{\mathrm{hi}}^{-1}$. Consequently, each family's aggregate weight satisfies $W_f := \sum_{j \in \mathcal{G}_f} w_j \le \frac{c_{\mathrm{lo}}^{-1}}{F c_{\mathrm{hi}}^{-1}} = \frac{c_{\mathrm{hi}}/c_{\mathrm{lo}}}{F}$. Since $w_j \ge 0$, $\sum_{j \in \mathcal{G}_f} w_j^2 \le W_f^2$, and therefore
-\[
-\Var\!\Big(\sum_{j=1}^K w_j S_j\Big)
-= \sum_{f=1}^F W_f^2 \tau_f^2 + \sum_{f=1}^F \!\left(\sum_{j \in \mathcal{G}_f} w_j^2\right)\!\sigma_f^2
-\le \sum_{f=1}^F W_f^2 (\tau_f^2 + \sigma_f^2)
-\le F \!\left(\frac{c_{\mathrm{hi}}/c_{\mathrm{lo}}}{F}\right)^{\!2}\! B
-= \left(\frac{c_{\mathrm{hi}}}{c_{\mathrm{lo}}}\right)^{\!2}\! \frac{B}{F}.
-\]
-Formally verified in Lean~4 as \texttt{power\_p\_redundancy\_mass\_sandwich} and \texttt{unsupervised\_rb\_spec\_variance\_bound}.
+\subsection{Theorem~\ref{thm:double-center} (Double-Centering Invariance and Oriented Peer Recovery)}
+Since $\E_{P_{XY}}[a(X)] = \E_{P_X}[a(X)] = \E_{P_X\otimes P_Y}[a(X)]$ and symmetrically for $b(Y)$, linearity gives $\Delta(a(X)+b(Y)+\gamma\psi(X,Y)) = \gamma\Delta(\psi)$. For binary $Z^\star \in \{0,1\}$ with $W_j \perp Y_c \mid Z^\star$, symmetric accuracies $q_j, p_c$, and independent marginal draw $\widetilde Y_c$, conditioning on $Z^\star$ yields $\E[W_j \mid Z^\star] = (1-q_j) + (2q_j-1)Z^\star$ and $\E[Y_c \mid Z^\star] = (1-p_c) + (2p_c-1)Z^\star$, hence $\Delta^{\mathrm{orient}}_{c,j} = 2\Cov(W_j, Y_c) = 2(2q_j-1)(2p_c-1)\Var(Z^\star)$.
 
-\subsection{Proof of Theorem~\ref{thm:lipschitz} (Finite-Sample Lipschitz Stability, T3)}
-By induction on $p \in \mathbb{N}$: the base case $p=0$ is $0 \le 0$. For $p = k+1$ with $|x|, |y| \le 1$,
-\[
-\big||x|^{k+1} - |y|^{k+1}\big|
-= \big||x|(|x|^k - |y|^k) + (|x|-|y|)|y|^k\big|
-\le 1 \cdot k|x-y| + |x-y| \cdot 1
-= (k+1)|x-y|.
-\]
-Summing over $j' \in \{1,\dots,K\}$ via the triangle inequality yields $|\widehat m_j(p) - m_j(p)| \le p K \varepsilon_R$, and $|\widehat m_j^{-1} - m_j^{-1}| = |m_j - \widehat m_j| / (\widehat m_j m_j) \le |\widehat m_j - m_j| / m_{\mathrm{lo}}^2$. Verified in Lean~4 as \texttt{abs\_pow\_lipschitz\_unit\_interval}, \texttt{empirical\_redundancy\_mass\_perturbation}, and \texttt{inv\_redundancy\_mass\_perturbation}.
+\subsection{Theorem~\ref{thm:variational-bridge} (Variational Peer-Contrast Bridge, T1)}
+Expanding the square and exchanging finite sums gives
+$\sum_{j=1}^K w_j (\sum_{i=1}^N Z_{ij} z_i)^2 = \sum_{i=1}^N \sum_{k=1}^N z_i (\sum_{j=1}^K w_j Z_{ij} Z_{kj}) z_k = z^\top (Z W Z^\top) z \ge 0$ for $w_j \ge 0$. Maximizing over $\|z\|_2=1$ with $w_j = d_j^2$ yields the leading left singular vector of $Z D$ (Stage-1 \texttt{RB-Spec}).
 
-\subsection{Proof of Theorem~\ref{thm:sign-recovery} (Cloned-Adversary Sign Orientation, T4)}
-Splitting $\sum_{j=1}^K m_j^{-1} a_j$ into honest families $f \in \mathcal{F}_h$ and adversarial families $f \in \mathcal{F}_a$: each honest family contributes at least $K_f (c_{\mathrm{hi}} K_f)^{-1} a_h = a_h / c_{\mathrm{hi}}$, while each adversarial family contributes at least $-K_f (c_{\mathrm{lo}} K_f)^{-1} a_a = -a_a / c_{\mathrm{lo}}$, independent of $K_f$. Thus $\sum_j m_j^{-1} a_j \ge F_h(a_h/c_{\mathrm{hi}}) - F_a(a_a/c_{\mathrm{lo}}) > 0$. Verified in Lean~4 as \texttt{balanced\_sign\_orientation\_recovers\_honest}.
+\subsection{Theorem~\ref{thm:coverage-consensus} (Coverage and Consensus Convergence)}
+(1) The event $\{\tau(c) - \hat\tau^{\max}_K(c) > \varepsilon\}$ equals $\{\forall j \le K, \Delta_c(h_j) < \tau(c)-\varepsilon\}$, which by i.i.d.\ draws has exact probability $(1-p_\varepsilon(c))^K \le e^{-K p_\varepsilon(c)}$ via $1-x \le e^{-x}$. Under $p_\varepsilon(c) \ge a\varepsilon^\beta$, setting $\varepsilon = M K^{-1/\beta}$ gives tail $\le e^{-a M^\beta} \to 0$ as $M \to \infty$, i.e., $O_p(K^{-1/\beta})$.
+(2) Fix $z=(u,v)$ and let $X_j = \mathbf{1}[b_j(z)=h^\star(z)] \sim \mathrm{Bernoulli}(q(z))$ with $q(z) \ge \frac{1}{2}+\gamma(z)$. By Hoeffding's inequality, $\Prob(\sum_j X_j \le K/2 \mid z) \le e^{-2K\gamma(z)^2}$. Since $h^\star, b_K \in \{0,1\}$, $\Delta_c(h^\star) - \E[\Delta_c(b_K)] \le 2\E_{Z \sim M}[\Prob(b_K(Z)\neq h^\star(Z)\mid Z)] \le 2\E_M[e^{-2K\gamma(Z)^2}] \le 2e^{-2K\gamma_0^2}$.
 
-\subsection{Proof of Theorem~\ref{thm:identifiability}(4) (Elite-Minority Gap, T5)}
-For $r_{\mathrm{ens}} = w_E r_E + (1-w_E) r_c$ with $w_E \le 1/F$ ($F \ge 2$) and $r_E > r_c$, $r_E - r_{\mathrm{ens}} = (1-w_E)(r_E - r_c) \ge (1 - 1/F)(r_E - r_c) > 0$. Verified in Lean~4 as \texttt{elite\_minority\_alignment\_gap}.
+\subsection{Theorem~\ref{thm:split-sample} (Two-Axis Hoeffding and Split-Sample Allocation)}
+For fixed $h_j \in [0,1]$, $\widehat\Delta_c(h_j) = \frac{1}{n}\sum_{i=1}^n h_j(U_i,V_i) - \frac{1}{n}\sum_{i=1}^n h_j(\widetilde U_i, \widetilde V_i)$ sums $2n$ independent variables each of range $1/n$; the sum of squared ranges is $2n(1/n)^2 = 2/n$, so Hoeffding gives $\Prob(|\widehat\Delta_c(h_j)-\Delta_c(h_j)|>\eta) \le 2\exp(-2\eta^2/(2/n)) = 2e^{-n\eta^2}$. A union bound over $K$ critics gives the in-sample bound. With disjoint splits $(n_{\mathrm{sel}}, n_{\mathrm{eval}})$, on the selection good event $|\widehat\Delta^{\mathrm{sel}}(h_j)-\Delta(h_j)|\le\eta_{\mathrm{sel}}$ for all $j$, the selected critic satisfies $\Delta(h_{\hat j_K}) \ge \hat\tau^{\max}_K - 2\eta_{\mathrm{sel}}$, and conditioning on $(H, \hat j_K)$ applies Hoeffding once on $n_{\mathrm{eval}}$ with zero evaluation selection bias. Balancing $K^{-1/\beta} \asymp \sqrt{(\log K)/(B/K)}$ solves $K^{(\beta+2)/\beta} \asymp B/\log B$, giving $K^\star(B) \asymp (B/\log B)^{\beta/(\beta+2)}$.
 
-\section{Extended Experiment~19 Tables: Full CIs, Ablations, and Diagnostics}
+\subsection{Propositions~\ref{prop:equicorr-floor} and \ref{prop:clone-hijack} (Equicorrelated Floor and Clone Hijacking)}
+By bilinearity, $\Var(\bar S_K) = \frac{1}{K^2}(K\sigma^2 + K(K-1)\rho_K\sigma^2) = \sigma^2(\frac{1-\rho_K}{K} + \rho_K) \to \sigma^2\rho_0$. Under Assumption~\ref{asm:hierarchical} with $F=2$, $\Var(\bar S^{\mathrm{unif}}_{K_1,K_2}) = (K_1^2\tau_1^2 + K_1\sigma_1^2 + K_2^2\tau_2^2 + K_2\sigma_2^2)/(K_1+K_2)^2 \to \tau_1^2$ as $K_1 \to \infty$, while weights $1/(FK_f)$ yield $\frac{1}{F^2}\sum_{f=1}^F (\tau_f^2 + \sigma_f^2/K_f) \le B/F$.
+
+\subsection{Theorem~\ref{thm:unsupervised-1F} (Unsupervised Power-$p$ Recovery and $O(1/F)$ Bound, T2)}
+Splitting $m_j(p) = \sum_{j' \in \mathcal{G}_f}|R_{jj'}|^p + \sum_{j' \notin \mathcal{G}_f}|R_{jj'}|^p$ with $|R_{jj}|=1$, $\rho_w \le |R_{jj'}| \le 1$ inside $\mathcal{G}_f$, and $|R_{jj'}| \le \varepsilon_b$ across families gives $1+(K_f-1)\rho_w^p \le m_j(p) \le K_f + (K-K_f)\varepsilon_b^p$. When $c_{\mathrm{lo}}K_f \le m_j \le c_{\mathrm{hi}}K_f$, each family satisfies $\sum_{j\in\mathcal{G}_f} m_j^{-1} \in [c_{\mathrm{hi}}^{-1}, c_{\mathrm{lo}}^{-1}]$, so $Z_{\mathrm{norm}} \ge F c_{\mathrm{hi}}^{-1}$ and $W_f := \sum_{j\in\mathcal{G}_f} w_j \le (c_{\mathrm{hi}}/c_{\mathrm{lo}})/F$. Since $w_j \ge 0$ implies $\sum_{j\in\mathcal{G}_f} w_j^2 \le W_f^2$, $\Var(\sum_j w_j S_j) \le \sum_f W_f^2(\tau_f^2 + \sigma_f^2) \le (c_{\mathrm{hi}}/c_{\mathrm{lo}})^2 B/F$.
+
+\subsection{Theorems~\ref{thm:lipschitz}, \ref{thm:sign-recovery}, and \ref{thm:identifiability} (T3, T4, Calibration, Confounders, DK, T5)}
+\textbf{T3:} Induction on $p$: $||x|^{k+1}-|y|^{k+1}| \le |x|\cdot||x|^k-|y|^k| + ||x|-|y||\cdot|y|^k \le (k+1)|x-y|$ for $|x|,|y|\le 1$; summing over $K$ entries gives $pK\varepsilon_R$, and $|\widehat m_j^{-1}-m_j^{-1}| = |m_j-\widehat m_j|/(\widehat m_j m_j) \le pK\varepsilon_R/m_{\mathrm{lo}}^2$.
+\textbf{T4:} Each honest family contributes $\ge K_f(c_{\mathrm{hi}}K_f)^{-1}a_h = a_h/c_{\mathrm{hi}}$ and each adversarial family contributes $\ge -a_a/c_{\mathrm{lo}}$, independent of $K_f$, so $\sum_j m_j^{-1} a_j \ge F_h(a_h/c_{\mathrm{hi}}) - F_a(a_a/c_{\mathrm{lo}}) > 0$.
+\textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Summing top-$r$ Rayleigh quotients under trace perturbation $r\varepsilon$ gives $(\lambda_r - \lambda_{r+1})\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
+
+\section{Extended Multi-Baseline Tables: \texttt{CR-} Parity, Full CIs, and Ablations}
 \label{app:exp19-tables}
-
-Table~\ref{tab:app-ablations} reports the complete power-$p$, $\tau_0$/collinear-guard, small-$n$, and runtime scaling measurements from Experiment~19 (\texttt{seed=42}).
 
 \begin{table}[h]
 \centering
-\caption{\textbf{Experiment~19 ablations (\texttt{seed=42}):} (Top) Power-$p$ sweep; (Middle) $\tau_0$ \& collinear-guard sensitivity on \textsc{RB2}; (Bottom) Runtime per fit (ms) across panel size $K$.}
+\caption{\textbf{Length-residualized (\texttt{CR-}) apples-to-apples baseline parity across all 13 regimes (\texttt{seed=42}).} Every method receives identical train-only OLS length orthogonalization. Bold marks the top unsupervised estimator per row.}
+\label{tab:app-cr-parity}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Bench. & Regime ($K, N$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR-HC & CR-RB & \textbf{CR-SRB} & $p_{\mathrm{Holm}}$ (vs Unif/SML) \\
+\midrule
+\tabinput{generated/table_cr_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Additional baselines (\texttt{Median}, \texttt{Trimmed 20\%}, naive \texttt{LW-GLS(1)}) and $95\%$ cluster-bootstrap CIs for \texttt{SRB-Spec} and \texttt{CR-SRB-Spec}.}}
+\label{tab:app-cis}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Bench. & Regime & Median & Trimmed & LW-GLS(1) & SRB-Spec ($\alpha=1$) [95\% CI] & CR-SRB-Spec [95\% CI] \\
+\midrule
+\tabinput{generated/table_ci_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Complete ablations (\texttt{seed=42}):} Power-$p$ sweep, $\tau_0$ \& collinear-guard sensitivity, small-$n$ stability on \textsc{RB2 Full Natural} ($K=174$, 10 reps), and runtime scaling (ms/fit).}
 \label{tab:app-ablations}
 \scriptsize
 \begin{tabular}{@{}lccccccc@{}}
@@ -57,11 +72,23 @@ Table~\ref{tab:app-ablations} reports the complete power-$p$, $\tau_0$/collinear
 Power-$p$ Regime & $p=1$ & $p=2$ & $p=4$ & $p=6$ & $p=8$ & $p=12$ & $p=16$ \\
 \midrule
 \textsc{RB2 Full Natural} ($K=174$) & 0.7633 & 0.7576 & 0.7530 & 0.7587 & 0.7638 & 0.7655 & 0.7650 \\
-\textsc{RB2 Natural Skew} ($K=75$) & 0.6999 & 0.7102 & 0.7171 & 0.7188 & 0.7148 & 0.7136 & 0.7079 \\
-\textsc{RB2 PolarityFlood} ($K=30$) & 0.4370 & 0.7929 & 0.7798 & 0.7798 & 0.7804 & 0.7867 & 0.7878 \\
+\textsc{RB2 Natural Skew} ($K=82$) & 0.8015 & 0.7998 & 0.7929 & 0.7929 & 0.7969 & 0.7981 & 0.7992 \\
+\textsc{RB2 PolarityFlood} ($K=30$) & 0.1677 & 0.6349 & 0.6726 & 0.6823 & 0.6840 & 0.6845 & 0.6845 \\
 \textsc{RB1 Full Natural} ($K=52$) & 0.9136 & 0.8961 & 0.8764 & 0.8831 & 0.8905 & 0.8998 & 0.9092 \\
-\textsc{JB GPT-4o Clean} ($K=33$) & 0.6743 & 0.6771 & 0.6857 & 0.6886 & 0.6886 & 0.6886 & 0.6886 \\
-\textsc{JB GPT-4o AdvFlood} ($K=61$) & 0.6400 & 0.6743 & 0.6829 & 0.6886 & 0.6886 & 0.6943 & 0.7000 \\
+\textsc{JB GPT-4o Clean} ($K=33$) & 0.6743 & 0.6800 & 0.6857 & 0.6886 & 0.6886 & 0.6886 & 0.6886 \\
+\textsc{JB GPT-4o AdvFlood} ($K=61$) & 0.6743 & 0.6800 & 0.6857 & 0.6886 & 0.6886 & 0.6886 & 0.6886 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+\begin{tabular}{@{}lcccc|lcccccc@{}}
+\toprule
+$\tau_0$ / Guard (\textsc{RB2}) & $\tau_0=0.05$ & $0.15$ & $0.30$ & $0.50$ & Small-$n$ (\textsc{RB2}, $K=174$) & $n=25$ & $50$ & $100$ & $250$ & $500$ & $1000$ \\
+\midrule
+Full Nat (Guard ON) & 0.7587 & 0.7587 & 0.7621 & 0.7644 & \texttt{SRB-Spec ($\alpha=1$)} & 0.746 & 0.745 & 0.761 & 0.756 & 0.762 & 0.761 \\
+Full Nat (Guard OFF) & 0.7587 & 0.7587 & 0.7621 & 0.7644 & \texttt{LW-GLS ($\hat a$)} & 0.717 & 0.703 & 0.727 & 0.717 & 0.722 & 0.725 \\
+WeakClone (Guard ON) & 0.6646 & 0.6646 & 0.6646 & 0.6731 & \texttt{LW-GLS (1)} & 0.285 & 0.248 & 0.268 & 0.254 & 0.279 & 0.288 \\
+WeakClone (Guard OFF) & 0.6629 & 0.6629 & 0.6623 & 0.6709 & \texttt{Factor-EM} & 0.737 & 0.727 & 0.726 & 0.736 & 0.735 & 0.732 \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
@@ -70,27 +97,28 @@ Power-$p$ Regime & $p=1$ & $p=2$ & $p=4$ & $p=6$ & $p=8$ & $p=12$ & $p=16$ \\
 \toprule
 Runtime (ms/fit on \textsc{RB2}) & $K=10$ & $K=25$ & $K=50$ & $K=100$ & $K=174$ \\
 \midrule
-\texttt{SRB-Spec} & 1.33 & 3.51 & 5.84 & 17.88 & 31.59 \\
-\texttt{Factor-EM} & 4.32 & 6.56 & 13.02 & 38.08 & 54.81 \\
-\texttt{HC-Bal} & 1.90 & 3.38 & 7.20 & 18.61 & 38.53 \\
-\texttt{SML (Parisi)} & 0.35 & 0.89 & 2.22 & 7.90 & 19.23 \\
-\texttt{LW-GLS} & 0.46 & 0.97 & 2.17 & 3.53 & 9.37 \\
+\texttt{SRB-Spec} & 3.22 & 4.44 & 18.58 & 74.22 & 97.40 \\
+\texttt{Factor-EM} & 11.36 & 35.52 & 59.63 & 139.89 & 184.38 \\
+\texttt{HC-Bal} & 4.21 & 12.77 & 17.98 & 27.60 & 106.95 \\
+\texttt{SML (Parisi)} & 0.37 & 3.36 & 2.38 & 11.50 & 60.05 \\
+\texttt{LW-GLS ($\hat a$)} & 1.81 & 4.77 & 9.83 & 55.63 & 75.32 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Summary of Experiments~12--15 (\textsc{SummEval}, Calibration, Partial Proxies, and Rank-$r$ DK)}
+\clearpage
+\section{Controlled Verification, \textsc{SummEval} Calibration, Partial Proxies, and Rank-$r$ DK}
 \label{app:exp12-15}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{Experiment~12 (Synthetic bugfixes, 500 reps):} Verified $\mathrm{Beta}(1,\beta)$ slopes ($1.960, 0.987, 0.491, 0.246$, $R^2\ge 0.997$), split-sample null bias ($+0.006\,[-0.006, +0.018]$, $p=0.448$, interior $K^\star=8$), local elasticity ($0.499$ at $\rho=0$ to $0.016$ at $\rho=0.8$), and asymmetric Huber median shift ($-\sqrt{\pi/2}\sigma\delta$).
-\item \textbf{Experiment~13 (\textsc{SummEval} $100\times 16$):} Prompt copying ($0.485$) outscores the best summarizer ($0.328$) under lexical prompt--response TVD-MI, while \texttt{RB-Spec} reaches $+0.689\,[0.659, 0.718]$ Wild ($K=38$) and $+0.703\,[0.673, 0.732]$ Adv-Flood ($67\%$ raw adversaries) item Spearman vs.\ Uniform Mean ($0.515 / -0.201$) and Naive SVD ($0.497 / -0.500$, $p \le 4.4\times 10^{-18}$).
-\item \textbf{Experiment~14 (Affine Calibration \& Confounders):} On \textsc{SummEval} ($200$ splits), $m=20$ anchor articles cut MAE ($1.130 \to 0.370$, $p=4.27\times 10^{-18}$ at $m=10$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$ vs.\ $\mathrm{ICC(C,1)}=0.647$). Under universal length confounders ($c=2$), \texttt{CR-RB-Spec} holds $0.577$ on \textsc{SummEval} vs.\ $0.276$ Vanilla \texttt{RB-Spec} ($p=1.72\times 10^{-12}$).
-\item \textbf{Experiment~15 (Partial Proxies \& Rank-$r$ DK):} Across $r \in [0, 1]$ ($500$ MC reps, $c=1.5$), empirical residual MSE ($2.355 \to 1.231 \to 0.086$) tracks $(1-r^2)c^2 v_W + \mathrm{Var}_{\mathrm{bal}}$ ($2.334 \to 1.231 \to 0.084$, max diff $0.022$). Rank-$r$ ($r \in \{1,2,3\}$) empirical subspace leakage on \textsc{RB2} incurs $0/10{,}500$ bound violations.
+\item \textbf{Controlled synthetic scaling ($500$ reps):} Verified $\mathrm{Beta}(1,\beta)$ power-law slopes ($1.960, 0.987, 0.491, 0.246$, $R^2\ge 0.997$), split-sample null bias ($+0.006\,[-0.006, +0.018]$, $p=0.448$, interior $K^\star=8$), local elasticity ($0.499$ at $\rho=0$ to $0.016$ at $\rho=0.8$), and asymmetric Huber median shift ($-\sqrt{\pi/2}\sigma\delta$).
+\item \textbf{\textsc{SummEval} ($100$ articles $\times 16$ systems):} Prompt copying ($0.485$) outscores the best summarizer ($0.328$) under lexical prompt--response TVD-MI, while \texttt{RB-Spec} reaches $+0.689\,[0.659, 0.718]$ Wild ($K=38$) and $+0.703\,[0.673, 0.732]$ Adv-Flood ($67\%$ raw adversaries) item Spearman vs.\ Uniform Mean ($0.515 / -0.201$) and Naive SVD ($0.497 / -0.500$, $p \le 4.4\times 10^{-18}$).
+\item \textbf{Affine calibration \& confounders:} On \textsc{SummEval} ($200$ splits), $m=20$ anchor articles cut MAE ($1.130 \to 0.370$, $p=4.27\times 10^{-18}$ at $m=10$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$ vs.\ $\mathrm{ICC(C,1)}=0.647$). Under universal length confounders ($c=2$), \texttt{CR-RB-Spec} holds $0.577$ on \textsc{SummEval} vs.\ $0.276$ Vanilla \texttt{RB-Spec} ($p=1.72\times 10^{-12}$).
+\item \textbf{Partial proxies \& rank-$r$ Davis--Kahan:} Across $r \in [0, 1]$ ($500$ MC reps, $c=1.5$), empirical residual MSE ($2.355 \to 1.231 \to 0.086$) tracks $(1-r^2)c^2 v_W + \mathrm{Var}_{\mathrm{bal}}$ ($2.334 \to 1.231 \to 0.084$, max diff $0.022$). Rank-$r$ ($r \in \{1,2,3\}$) empirical subspace leakage on \textsc{RB2} incurs $0/10{,}500$ bound violations.
 \end{itemize}
 
-\section{Shared-Error Floors and Non-Verifiability of Diversity (Experiment~18)}
+\section{Shared-Error Floors and Non-Verifiability of Diversity}
 \label{app:exp18}
 
-In controlled Gaussian worlds (Experiment~18, $15/17$ pre-registered checks passing), shared judge error $\omega \in \{0, 0.1, 0.25, 0.5, 1.0\}$ caps effective judge count at $K_{\mathrm{eff}} = 1094.1, 10.6, 4.3, 2.1, 1.1$ at $K=1{,}024$ (matching theory $1024, 10.7, 4.3, 2.2, 1.1$) and increases excess proper scores (cross-entropy, ranked probability score, TVD) monotonically.
+In controlled Gaussian judge worlds, shared judge error $\omega \in \{0, 0.1, 0.25, 0.5, 1.0\}$ caps effective judge count at $K_{\mathrm{eff}} = 1094.1, 10.6, 4.3, 2.1, 1.1$ at $K=1{,}024$ (matching theory $1024, 10.7, 4.3, 2.2, 1.1$) and increases excess proper scores (cross-entropy, ranked probability score, TVD) monotonically.
 Crucially, two worlds with identical pairwise judge correlation ($0.6874$ vs.\ $0.6867$ at $K=64$) yield $0.000$ vs.\ $0.425$ uncalibrated relative MSE ($0.379$ calibrated), demonstrating that pairwise agreement alone cannot verify diversity and $n=50$--$200$ anchor items are required to estimate the floor within $8$--$15\%$ median relative error.

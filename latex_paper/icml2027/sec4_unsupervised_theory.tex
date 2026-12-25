@@ -38,7 +38,7 @@ Moreover, for any unsupervised redundancy masses satisfying $c_{\mathrm{lo}} K_f
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:unsupervised-1F} explains the exact role of the exponent $p$: too small $p$ ($p=1$) lets $(K - K_f)\varepsilon_b^p$ leak cross-family mass into $m_j(p)$, whereas moderate $p \in [4,12]$ suppresses off-block noise exponentially while preserving near-unit clone mass.
+Theorem~\ref{thm:unsupervised-1F} explains the role of the exponent $p$: small $p$ ($p=1$) lets $(K - K_f)\varepsilon_b^p$ leak cross-family mass into $m_j(p)$, whereas for fixed $\varepsilon_b < \rho_w$, choosing $p = \Omega(\log K / \log(\rho_w/\varepsilon_b))$ (or $\varepsilon_b = 0$) keeps $c_{\mathrm{hi}} = O(1)$ as $F \to \infty$ so the inverse-mass linear estimator achieves $O(1/F)$ variance.
 
 \begin{theorem}[Finite-sample Lipschitz stability of empirical $m_j(p)$ (T3)]
 \label{thm:lipschitz}
@@ -58,8 +58,8 @@ Whenever $F_h (a_h / c_{\mathrm{hi}}) > F_a (a_a / c_{\mathrm{lo}})$, the unsupe
 \begin{algorithmic}[1]
 \STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, power $p=6$, $\tau_0=0.15$, $\alpha \in [0,1]$.
 \STATE \emph{(Optional \texttt{CR-SRB-Spec}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
-\STATE Standardize columns $\widetilde{C} = C_{\mathrm{tr}} / \hat\sigma$; compute correlation $\widehat{R}_0$.
-\STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; leading right singular vector $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j d_{0,j} v_{0,j})$; $z_0 = \mathrm{std}(\widetilde{C} v_0)$.
+\STATE Standardize columns $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute correlation $\widehat{R}_0$.
+\STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; leading right singular vector $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j v_{0,j})$ (Theorem~\ref{thm:sign-recovery}); $z_0 = \mathrm{std}(\widetilde{C} v_0)$.
 \STATE \textbf{Stage 2 (Signal-deconfounded residual balancing):} Estimate loadings $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z_0, -0.95, 0.95)$ and residuals $E = \widetilde{C} - z_0 \hat a^\top$ with correlation $\widehat{R}_{\mathrm{res}}$.
 \STATE Set $m_{\mathrm{res},j} = \max(1, \sum_{j'}|\widehat{R}_{\mathrm{res},jj'}|^p, \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\})$.
 \STATE Set $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot m_{\mathrm{res},j}^{-1}$, orient by $\mathrm{sign}((\widetilde{C} v)^\top z_0)$, return $w = v / \hat\sigma$.
@@ -78,6 +78,6 @@ Vanilla \texttt{RB-Spec} (Stage~1 alone) therefore over-penalizes strong indepen
 \item \textbf{Imperfect proxy floor:} Under a shared cross-family confounder $cW$ ($\Var(W)=v_W$), OLS residualization on a proxy with correlation $r$ to $W$ leaves confounder variance $(1-r^2)c^2 v_W$ plus the $B/F$ family budget.
 \item \textbf{Affine calibration:} Nonzero mean bias strictly forces $\mathrm{ICC(A,1)} < \mathrm{ICC(C,1)}$; $m$ anchor items reduce offset excess MSE at rate $O(1/m)$.
 \item \textbf{Multi-factor Davis--Kahan:} Under rank-$r$ eigengap $g = \lambda_r - \lambda_{r+1} > 0$ and operator perturbation $\varepsilon$, subspace leakage obeys $\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon/g$.
-\item \textbf{Elite-minority identifiability (T5):} If an unidentifiable singleton elite judge achieves gold alignment $r_E > r_c$ above a majority consensus factor ($F \ge 2$), any unsupervised family-balanced aggregator assigning weight $w_E \le 1/F$ to the elite family suffers an alignment gap of at least $(1 - 1/F)(r_E - r_c) > 0$ below $r_E$ without anchors.
+\item \textbf{Convex-weight elite-minority alignment bound (T5):} If a singleton elite judge achieves linear alignment $r_E > r_c$ above a majority consensus factor ($F \ge 2$), any convex/family-balanced linear combination assigning weight $w_E \le 1/F$ to the elite family satisfies $r_E - (w_E r_E + (1-w_E)r_c) \ge (1 - 1/F)(r_E - r_c) > 0$ (whereas nonlinear voting can still beat all single judges when all judges are weak, as on \textsc{JudgeBench Claude-3.5}).
 \end{enumerate}
 \end{theorem}

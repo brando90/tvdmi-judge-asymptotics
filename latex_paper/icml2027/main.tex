@@ -48,15 +48,17 @@
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\cU}{\mathcal{U}}
 \newcommand{\cV}{\mathcal{V}}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
 
 \icmltitlerunning{Asymptotic Consistency of Reference-Free Evaluation with TVD-MI Judge Ensembles}
 
 \begin{document}
 
 \twocolumn[
-\icmltitle{Asymptotic Consistency of Reference-Free Evaluation\\with TVD-MI Judge Ensembles}
+\icmltitle{Asymptotic Consistency of Reference-Free Evaluation \\ with TVD-MI Judge Ensembles}
 
-% TODO(authorship): Ask Rylan Schaeffer if he wants to be an author.
 \ifsupplementary
 \begin{icmlauthorlist}
 \icmlauthor{Brando Miranda}{stanford}
@@ -81,10 +83,10 @@
 
 \begin{abstract}
 Reference-free evaluation with large language model (LLM) judge ensembles promises scalable assessment without gold labels, yet lacks a unified theory connecting statistical convergence to semantic validity and judge redundancy.
-We analyze ensembles of Total Variation Distance--Mutual Information (TVD-MI) critics and prove an exact variational equivalence showing that maximizing redundancy-balanced squared linear peer TVD-MI contrast coincides with weighted spectral aggregation (\texttt{RB-Spec} / \texttt{SRB-Spec}).
+We analyze ensembles of Total Variation Distance--Mutual Information (TVD-MI) critics and prove an algebraic variational equivalence showing that maximizing redundancy-balanced squared linear peer contrast coincides with weighted spectral aggregation (\texttt{RB-Spec}), followed by a signal-deconfounded precision plug-in step (\texttt{SRB-Spec}).
 Under independent critics, random-witness best-of-$K$ converges at $O_p(K^{-1/\beta})$, majority vote decays as $2e^{-2K\gamma_0^2}$, and disjoint split-sample cross-fitting eliminates selection bias with bound-balancing allocation $K^\star(B) \asymp (B/\log B)^{\beta/(\beta+2)}$.
-Crucially, we establish four failure modes and their remedies: (i)~unconditional prompt--response TVD-MI is blind to injective prompt copying ($\tvd = 1 - \sum_x P_X(x)^2$), resolved by double-centered oriented peer contrasts; (ii)~redundant judge clones hijack means, medians, naive SVD, Spectral Meta-Learner, and Factor-EM, whereas our unsupervised power-$p$ redundancy mass $m_j(p)=\sum_{j'}|\widehat{R}_{jj'}|^p$ provably recovers an $O(1/F)$ variance bound with $p K \varepsilon_R$ Lipschitz stability and honest sign recovery under arbitrary clone floods; (iii)~shared confounders and imperfect proxies ($r^2<1$) impose a $(1-r^2)c^2 v_W$ variance floor; and (iv)~an unidentifiable elite minority cannot be matched by unsupervised covariance weighting alone.
-Across five public benchmarks---including full \textsc{RewardBench~2} ($K=174$ reward models, $1{,}753$ prompts), \textsc{RewardBench~v1} ($K=52$, $2{,}985$ pairs), \textsc{JudgeBench} ($33$ \textsc{GPT-4o} and $5$ \textsc{Claude-3.5} judges), \textsc{SummEval}, and a \textsc{MT-Bench} confounder stress test---compared against $12$ baselines, \texttt{CR-SRB-Spec} is the only unsupervised estimator simultaneously strong on natural panels, $100\%$ real family-skewed panels, and clone/polarity floods, while exposing honest clean-panel and elite-minority tradeoffs.
+Crucially, we establish four failure modes and their remedies: (i)~unconditional prompt--response TVD-MI is blind to injective prompt copying ($\tvd = 1 - \sum_x P_X(x)^2$), resolved by double-centered oriented peer contrasts; (ii)~redundant judge clones hijack means, medians, naive SVD, Spectral Meta-Learner, and Factor-EM, whereas our unsupervised power-$p$ redundancy mass $m_j(p)=\sum_{j'}|\widehat{R}_{jj'}|^p$ provably recovers an $O(1/F)$ variance bound with $p K \varepsilon_R$ Lipschitz stability and honest sign recovery under arbitrary clone floods; (iii)~shared confounders and imperfect proxies ($r^2<1$) impose a $(1-r^2)c^2 v_W$ variance floor; and (iv)~an unidentifiable elite minority incurs an alignment gap under convex family-balanced weighting.
+Across five public benchmarks---including full \textsc{RewardBench~2} ($K=174$ reward models, $1{,}753$ prompts), \textsc{RewardBench~v1} ($K=52$, $2{,}985$ pairs), \textsc{JudgeBench} ($33$ \textsc{GPT-4o} and $5$ \textsc{Claude-3.5} judges), \textsc{SummEval}, and a \textsc{MT-Bench} confounder stress test---compared against $9$ external unsupervised baselines (both raw and length-residualized), \texttt{SRB-Spec} / \texttt{CR-SRB-Spec} is the only unsupervised estimator simultaneously strong on natural panels, label-free family-skewed panels, and clone/polarity floods, while exposing honest clean-panel and elite-minority tradeoffs.
 Seventy-seven algebraic, variational, concentration, and spectral theorems across five modules are machine-checked in Lean~4 without placeholders.
 \end{abstract}
 

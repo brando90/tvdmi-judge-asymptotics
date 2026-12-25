@@ -1,9 +1,9 @@
 # Reference-Free Evaluation with Judge Ensembles: Scaling Laws, Consistency Proofs and Lean 4 (TVD-MI)
 
-> **TLDR (11-21-2026)**
+> **TLDR (12-25-2026)**
 > - **What it is:** a research repo on reference-free evaluation with judge ensembles (scoring with TVD-MI, Total Variation Distance–Mutual Information): does the aggregated score converge to a gold target as the number of judges K grows, at what rate, and when does it break (dependent, cloned, or adversarial judges, or shared confounders)?
-> - **Status:** Lean 4 formalization (`66` theorems across `Basic.lean`, `NewTheory.lean`, `SpectralCalibration.lean`, and `MultiFactorContinuous.lean`, zero `sorry`); historical scripts `01`–`11` reconciled in Experiments 12–13; real-LLM validation completed across `SummEval` (`1,600` items), `LMSYS MT-Bench` (`2,575` pairs), `RewardBench 2` (`1,753` deduplicated non-tie prompts, `27` models), and `JudgeBench` (`33` real judges across `350` pairs) in Experiments 13–15; dual NeurIPS (`main.pdf`) and arXiv (`main_arxiv.pdf`) builds maintained.
-> - **Where things are:** `experiments/` (`00` Lean 4, `01`–`15` empirical/theoretical experiments, roadmap in `experiments/README.md`), `theory/assumptions.md`, `latex_paper/neurips/main.tex` & `main_arxiv.tex`, `CLAUDE.md`, and `agents.md`.
+> - **Status:** Lean 4 formalization (`77` theorems across `Basic.lean`, `NewTheory.lean`, `SpectralCalibration.lean`, `MultiFactorContinuous.lean`, and `UnsupervisedRBSpec.lean`, zero `sorry`, standard axioms); real-LLM validation across full `RewardBench 2` (`K=174, 1,753` prompts), `RewardBench v1` (`K=52, 2,985` pairs), `JudgeBench` (`33` GPT-4o + `5` Claude-3.5 judges), `SummEval` (`1,600` items), and `MT-Bench` (`2,575` pairs) with `CR-` parity against 9 external baselines (Exp 19, Stage 2 `agy` QA `PASS`); ICML 2027 (`latex_paper/icml2027/main.pdf` & `main_arxiv.pdf`) and historical NeurIPS builds maintained.
+> - **Where things are:** `experiments/` (`00` Lean 4, `01`–`19` empirical/theoretical experiments, roadmap in `experiments/README.md`), `theory/assumptions.md`, `latex_paper/icml2027/main.tex` & `main_arxiv.tex` (and `latex_paper/neurips/`), `CLAUDE.md`, and `agents.md`.
 
 This repository studies the mathematics of reference-free evaluation with judge
 ensembles, with a focus on Total Variation Distance–Mutual Information

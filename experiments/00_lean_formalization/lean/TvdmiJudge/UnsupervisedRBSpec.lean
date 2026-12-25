@@ -1,7 +1,7 @@
 /-
   TVD-MI Judge Ensembles — Unsupervised RB-Spec / SRB-Spec Theory (12-25-2026)
 
-  Machine-verifies the Experiment 19 ICML 2027 theoretical bridges (`10` theorems, zero `sorry`):
+  Machine-verifies the Experiment 19 ICML 2027 theoretical bridges (`11` theorems, zero `sorry`):
     Section A: Variational Equivalence of Redundancy-Balanced Peer TVD-MI & Weighted Rayleigh SVD (T1)
     Section B: Unsupervised Power-p Redundancy Mass Recovery & Non-Asymptotic O(1/F) Bound (T2)
     Section C: Finite-Sample Lipschitz Stability of Empirical Power-p Redundancy Mass (T3)
