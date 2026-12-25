@@ -8,9 +8,9 @@ Date: 12-25-2026
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Bootstrap Exp 19 & `[RUN START]` email | IN PROGRESS | Synced `origin/main` (Exp 18 already landed on `main`; created Exp 19) |
-| 1. Lean 4 `UnsupervisedRBSpec.lean` (Theorems T1–T5) | PENDING | Variational bridge, unsupervised power-`p` `1/F` bound, finite-sample Lipschitz, sign orientation, elite-minority limit |
-| 2. 5-Benchmark × 12-Baseline Empirical Suite & Ablations | PENDING | Full RB2, Full RB1, JudgeBench (`gpt-4o` + `claude-3.5`), MT-Bench, SummEval; `p`/`τ_0`/`n`/runtime ablations |
+| 0. Bootstrap Exp 19 & `[RUN START]` email | DONE | Synced `origin/main` (Exp 18 already on `main`); pushed `fd67704` & sent `[RUN START]` email |
+| 1. Lean 4 `UnsupervisedRBSpec.lean` (Theorems T1–T5) | DONE | `11` new theorems (`77` total across `5` modules); `lake build` `3,291` jobs clean; `77/77` standard axioms, `0` `sorry` |
+| 2. 5-Benchmark × 12-Baseline Empirical Suite & Ablations | IN PROGRESS | Downloading & aligning full RB2 (`188`), full RB1 (`167`), JudgeBench (`33+5`), MT-Bench |
 | 3. ICML 2027 Manuscript (`latex_paper/icml2027/`) | PENDING | Anonymous 8-page main body `main.pdf` + named `main_arxiv.pdf` |
 | 4. 2-Stage `agy` QA & Post-QA Deterministic Gate | PENDING | Independent `agy` audit + verified fixes + full deterministic checks |
 | 5. Publish, `agent-sync`, Drive mirror & `[RUN DONE]` email | PENDING | Final commit on `origin/main`, `agent-sync`, honest ICML 2027 / award assessment |
