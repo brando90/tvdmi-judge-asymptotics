@@ -84,18 +84,31 @@ On the high-probability event that cross-family sample correlations obey $|\wide
 independent of total panel size $K - K_f$.
 \end{theorem}
 
+\begin{theorem}[Damped contraction, finite-sample weight stability, and cross-family leakage (T9)]
+\label{thm:contraction-rate}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Noisy damped contraction:} If the Stage-2 fixed-point map $\Phi$ is locally $L$-Lipschitz ($L < 1$) around $z^\star = \Phi(z^\star)$ and the empirical map obeys $\|\widehat\Phi(z) - \Phi(z)\|_2 \le \varepsilon_n$, then damped iteration $z^{(t)} = (1-\gamma)z^{(t-1)} + \gamma\widehat\Phi(z^{(t-1)})$ ($\gamma \in (0,1]$, $\kappa := 1 - \gamma(1-L) \in [0, 1)$) satisfies for all $T \in \mathbb{N}$:
+$\|z^{(T)} - z^\star\|_2 \le \kappa^T \|z^{(0)} - z^\star\|_2 + \frac{\varepsilon_n}{1-L}$.
+\item \textbf{Finite-sample weight \& quadratic-form stability:} Under $|\hat a_j - a_j| \le \varepsilon_a$, $|\widehat R_{jj'} - R_{jj'}| \le \varepsilon_R$, and $m_j, \widehat m_j \ge m_{\mathrm{lo}} > 0$, Stage-2 tempered power-$p$ \texttt{HBP-SRB} weights satisfy
+$|\hat v_j - v_j| \le \big(\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2}\big)\frac{\varepsilon_a}{m_{\mathrm{lo}}} + \frac{p K \varepsilon_R}{\tau_0 m_{\mathrm{lo}}^2} =: \eta_n$,
+and for any symmetric $\Sigma_E$ with row-sum norm $\le \lambda_{\max}$ and $\|\delta\|_\infty \le \eta_n$, $|\delta^\top \Sigma_E \delta| \le K \lambda_{\max} \eta_n^2 = O(p^2 K^3 \lambda_{\max}(\log K)/n)$ under sub-Gaussian residuals (i.e., $O(1/n)$ for fixed $K$).
+\item \textbf{Soft-thresholding shrinkage vs.\ power-$p$ leakage suppression:} For $0 < \lambda < 1$ and $r \in (\lambda, 1)$, $\mathcal{T}_\lambda(r) < r$ strictly (Lean-checked), while real cross-family residuals above $\lambda$ (e.g., $r=0.30, \lambda=0.15$) leak $240\times$ more mass under $\mathcal{T}_{0.15}$ ($0.176$) than $0.30^6$ ($7.3\times 10^{-4}$); power-$p$ ($p=6$) suppresses moderate cross-family leakage while $|R_0| > 0.985$ guards tight clones, recovering Theorem~\ref{thm:hbp-blue}'s BLUE structure at $\rho_f \in \{0,1\}$.
+\end{enumerate}
+\end{theorem}
+
 \begin{algorithm}[t]
-\caption{\texttt{HBP-SRB} and \texttt{CR-HBP-SRB} (Train-Only)}
+\caption{Unified \texttt{HBP-SRB} and \texttt{CR-HBP-SRB} (Train-Only)}
 \label{alg:hbp-srb}
 \begin{algorithmic}[1]
-\STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, universal defaults $p=6$, $c_{\mathrm{thr}}=2.5$, $\tau_0=0.10$, $\alpha=0.75$, $T=6$.
+\STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, universal defaults $p=6$, $\tau_0=0.10$, $\alpha=0.75$, $\gamma=0.5$, $T=5$.
 \STATE \emph{(Optional \texttt{CR-HBP-SRB}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
 \STATE Standardize $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute $\widehat{R}_0$ and collinearity guard $g_j = \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\}$.
 \STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j v_{0,j})$ (Thm.~\ref{thm:sign-recovery}); $z^{(0)} = \mathrm{std}(\widetilde{C} v_0)$, $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(0)}, -0.96, 0.96)$.
-\STATE \textbf{Stage 2 (Iterated Block-Precision BLUE):} Set $\lambda = \mathrm{clip}(c_{\mathrm{thr}}\sqrt{\log(\max(K,2))/n}, 0.15, 0.45)$. For $t = 1,\dots,T$:
-\STATE \quad Residualize $E = \widetilde{C} - z^{(t-1)}\hat a^\top$, form $\widehat{R}_{\mathrm{res}}$, and set $\widehat{m}_{\mathrm{eff},j} = \max\big(1, 1 + \sum_{j'\neq j}\mathcal{T}_\lambda(\widehat{R}_{\mathrm{res},jj'}), g_j\big)$.
-\STATE \quad Compute $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot \widehat{m}_{\mathrm{eff},j}^{-1}$, anchor sign via $(\widetilde{C} v)^\top z^{(0)} \ge 0$, damp $z^{(t)} = \mathrm{std}(\frac{1}{2}z^{(t-1)} + \frac{1}{2}\mathrm{std}(\widetilde{C}v))$, update $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(t)}, -0.96, 0.96)$.
-\STATE {\bfseries Return} $w = v / \hat\sigma$. \emph{(Note: 1-step power-$p$ \texttt{SRB-Spec} replaces $\mathcal{T}_\lambda$ with $|\widehat{R}_{\mathrm{res}}|^p$ at $T=1$.)}
+\STATE \textbf{Stage 2 (Iterated Power-$p$ Block-Precision BLUE):} For $t = 1,\dots,T$:
+\STATE \quad Residualize $E = \widetilde{C} - z^{(t-1)}\hat a^\top$, form $\widehat{R}_{\mathrm{res}}$, and set $\widehat{m}_{\mathrm{eff},j} = \max\big(1, \sum_{j'}|\widehat{R}_{\mathrm{res},jj'}|^p, g_j\big)$.
+\STATE \quad Compute $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot \widehat{m}_{\mathrm{eff},j}^{-1}$, anchor sign via $(\widetilde{C} v)^\top z^{(0)} \ge 0$, damp $z^{(t)} = \mathrm{std}((1-\gamma)z^{(t-1)} + \gamma\,\mathrm{std}(\widetilde{C}v))$, update $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(t)}, -0.96, 0.96)$.
+\STATE {\bfseries Return} $w = v / \hat\sigma$. \emph{(Note: 1-step \texttt{SRB-Spec} sets $T=1, \alpha=1$; soft-thresholded \texttt{HBP-SRB} replaces $|\widehat{R}_{\mathrm{res}}|^p$ with $\mathcal{T}_\lambda$.)}
 \end{algorithmic}
 \end{algorithm}
 

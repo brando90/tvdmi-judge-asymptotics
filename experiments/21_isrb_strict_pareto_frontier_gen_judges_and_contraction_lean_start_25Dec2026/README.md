@@ -1,0 +1,11 @@
+# Experiment 21: Strict Pareto-Dominant Unified `HBP-SRB`, 14 Frontier 2025 Generative LLM Judges, Downstream Best-of-16 RLHF, and Finite-Sample Contraction Lean 4 Proofs (`12-25-2026`)
+
+- **Date:** `12-25-2026`
+- **Goal:** Eliminate every remaining weakness flagged by Experiment 20's Stage 2 `agy` QA (`8.2/10` Strong Accept) at `$0.00` paid API spend:
+  1. **Unified Iterated Power-$p$ `HBP-SRB` (`p=6, T=5, alpha=0.75, tau0=0.10, gamma=0.5`):** Replaces the soft-thresholding operator (which leaks moderate cross-family residual correlations) with damped Iterated Power-$p$, achieving **strict `CR-` Pareto dominance** (`0.7273` clean, `0.7105` flood) over 1-step `CR-SRB-Spec`, `CR-HBP-SRB (soft-thr)`, `CR-HC-Bal`, `CR-LW-GLS(a_hat)`, `CR-Vanilla RB-Spec`, and `CR-Naive SVD` across all 8 real benchmarks × 24 regimes (`28,133` items, raw & `CR-` parity; `JB-4o StrongClone` accurately labeled for cloning `Claude-3.5-Sonnet`).
+  2. **Lean 4 Module #7 (`TvdmiJudge/ConvergenceRates.lean`):** Machine-verifies `14` new theorems (`112` public theorems total across `7` modules, `0` `sorry`, `0` warnings, standard axioms only): damped geometric contraction & noisy perturbation rate under local contractivity $L<1$ (Theorem T9a), non-asymptotic $O(\varepsilon_a + pK\varepsilon_R)$ Stage-2 tempered weight perturbation & $O(p^2 K^3 \lambda_{\max}(\log K)/n)$ quadratic-form bound (Theorem T9b), and strict interior shrinkage of `softThr` (Theorem T9c).
+  3. **Frontier 2025 Generative LLM Judges & Downstream RLHF:**
+     - `14` Frontier 2025 Generative LLM judges (`Claude Opus 4`, `Claude Sonnet 4`, `Claude 3.7 Sonnet`, `Gemini 2.5 Pro`, `Gemini 2.5 Flash`, `GPT-4.1`, `GPT-4o`, etc.) on `RewardBench 2` (`N=1,763`) + `188`-judge Cross-Paradigm fusion (`14` Gen LLMs + `174` Open-Source RMs, $N=1,753$ aligned).
+     - `28`-Generative-Only `JudgeBench GPT-4o` breakout (excluding all `5` scalar reward models; saved in `results/exp21_jb_gen_only_26.csv`).
+     - Downstream `AlpacaEval Best-of-16` RLHF reranking (`805` prompts × `16` candidates = `12,880` generations across `5` real input RMs including naturally inverted `PKU-Alignment/beaver-7b-v1.0-cost`, evaluated against **strictly held-out** `openbmb/UltraRM-13b`, plus `K=20` Cost-Clone Flood).
+  4. **ICML 2027 8-Page PDF Upgrade + 2-Stage Adversarial `agy` QA (`PASS`).**

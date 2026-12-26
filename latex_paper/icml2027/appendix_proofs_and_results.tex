@@ -30,10 +30,15 @@ Splitting $m_j(p) = \sum_{j' \in \mathcal{G}_f}|R_{jj'}|^p + \sum_{j' \notin \ma
 \textbf{T6 (Exact Hierarchical BLUE \& Strict Dominance):} For family $f$ with $\Sigma_{E,f} = \psi_f((1-\rho_f)I_{K_f} + \rho_f\mathbf{1}\mathbf{1}^\top)$ ($\psi_f > 0, \rho_f \in [0, 1)$), $\Sigma_{E,f} \succ 0$ and every row sums to $\psi_f(1 + (K_f-1)\rho_f) = \psi_f m_f^\star$, so $\Sigma_{E,f}^{-1}\mathbf{1} = (\psi_f m_f^\star)^{-1}\mathbf{1}$. For \emph{any} unbiased per-judge weight vector $w \in \R^K$ ($w^\top a = 1$), Cauchy--Schwarz in the $\Sigma_E$-inner product gives $1 = (w^\top a)^2 = (\langle \Sigma_E^{1/2} w, \Sigma_E^{-1/2} a\rangle)^2 \le (w^\top \Sigma_E w)(a^\top \Sigma_E^{-1} a)$, attaining equality uniquely at $w^\star = (\Sigma_E^{-1} a)/(a^\top \Sigma_E^{-1} a)$, i.e., constant within each family with $w_j^\star \propto a_f / (\psi_f m_f^\star)$ and minimum variance $(a^\top \Sigma_E^{-1} a)^{-1} = (\sum_{f=1}^F K_f a_f^2 / (\psi_f m_f^\star))^{-1}$. Equivalently, any family-level unbiased estimator $u \in \R^F$ obeys $1 \le (\sum_f a_f^2/V_f)(\sum_f u_f^2 V_f)$ with $V_f = \psi_f m_f^\star / K_f$; by the Cauchy--Schwarz equality condition, equality holds iff $u_f \propto a_f / V_f$ across active families ($a_f \neq 0$), so \texttt{Factor-EM} ($u_f^{\mathrm{ind}} \propto K_f a_f / \psi_f$) is strictly suboptimal whenever $m_f^\star$ is non-constant across active families, and hard $1/K_f$ balancing ($u_f^{\mathrm{bal}} \propto a_f / \psi_f$) is strictly suboptimal whenever $m_f^\star / K_f$ is non-constant across active families. For $F=2$, direct algebraic expansion yields explicit positive gaps $\mathcal{I}\cdot\Var(\widehat Z^{\mathrm{ind}}) - 1 = \frac{(K_1 a_1^2/\psi_1)(K_2 a_2^2/\psi_2)(m_1 - m_2)^2}{m_1 m_2 D^2} > 0$ and $\mathcal{I}\cdot\Var(\widehat Z^{\mathrm{bal}}) - 1 = \frac{(a_1^2/\psi_1)(a_2^2/\psi_2)(m_1 K_2 - m_2 K_1)^2}{m_1 m_2 K_1 K_2 B^2} > 0$.
 \textbf{T7 (Soft-Thresholded \texttt{HBP-SRB} Zero Leakage):} Since $|r| \le \lambda \Rightarrow \max(|r|-\lambda, 0) = 0$, every cross-family term vanishes identically on $\{|\widehat R_{\mathrm{res},jj'}| \le \lambda\}$, leaving $\widehat m_{\mathrm{eff},j}(\lambda) = 1 + \sum_{j' \in \mathcal{G}_f \setminus \{j\}} \mathcal{T}_\lambda(\widehat R_{\mathrm{res},jj'})$. Since $r \mapsto \max(|r|-\lambda, 0)$ is $1$-Lipschitz, $\mathcal{T}_\lambda$ is $(1-\lambda)^{-1}$-Lipschitz, so summing over the $K_f - 1$ within-family peers gives $|\widehat m_{\mathrm{eff},j}(\lambda) - m_{\mathrm{eff},j}(\lambda)| \le (K_f - 1)\varepsilon_R / (1-\lambda)$.
 \textbf{T8 (Diversity--Information Law \& Non-Identifiability):} For $0 \le F \le \sigma^2$, $(\sigma^2 - F)/K$ is nonnegative, decreasing in $K$, and $\to 0$, giving $\mathrm{MSE}(K) \ge F$, $K_{\mathrm{eff}}(K) \le \sigma^2/F$, and $K_{\mathrm{eff}}(K) \to \sigma^2/F$. Orthogonality $\langle \hat g - g_{\mathrm{vis}}, g_{\mathrm{dark}}\rangle = 0$ yields $\|\hat g - (g_{\mathrm{vis}} + g_{\mathrm{dark}})\|_2^2 = \|\hat g - g_{\mathrm{vis}}\|_2^2 + \|g_{\mathrm{dark}}\|_2^2 \ge \|g_{\mathrm{dark}}\|_2^2$. Finally, $a_B^2 + b_B^2 = (1-\omega)\sigma_{\mathrm{sh}}^2 + \omega\sigma_{\mathrm{sh}}^2 = \sigma_{\mathrm{sh}}^2 = a_A^2 + b_A^2$, proving identical variance and pairwise covariance despite $F_A = 0 < \omega\sigma_{\mathrm{sh}}^2 = F_B$.
+\textbf{T9 (Damped Contraction, Finite-Sample Weight Stability, and Soft-Thresholding Shrinkage):}
+(a)~For the damped map $\Phi_\gamma(z) = (1-\gamma)z + \gamma\Phi(z)$ with $\Phi$ locally $L$-Lipschitz ($L<1$) and $\gamma \in (0,1]$, $\|\Phi_\gamma(x)-\Phi_\gamma(y)\|_2 \le (1-\gamma)\|x-y\|_2 + \gamma L\|x-y\|_2 = \kappa\|x-y\|_2$ where $\kappa = 1-\gamma(1-L) \in [0,1)$. For the noisy empirical iterate $z^{(t)} = (1-\gamma)z^{(t-1)} + \gamma\widehat\Phi(z^{(t-1)})$ with $\|\widehat\Phi(z) - \Phi(z)\|_2 \le \varepsilon_n$, the triangle inequality gives $\|z^{(t)} - z^\star\|_2 \le \kappa\|z^{(t-1)} - z^\star\|_2 + \gamma\varepsilon_n$, and unrolling the geometric sum yields $\|z^{(T)} - z^\star\|_2 \le \kappa^T\|z^{(0)} - z^\star\|_2 + \frac{\gamma\varepsilon_n}{1-\kappa} = \kappa^T\|z^{(0)} - z^\star\|_2 + \frac{\varepsilon_n}{1-L}$.
+(b)~For the tempered precision denominator $d(a) = (1-\alpha) + \alpha\max(1-a^2,\tau_0)$ with $\alpha \in [0,1]$, $\tau_0 \in (0,1]$, and $|a|,|\hat a| \le 1$, we have $d(a), d(\hat a) \ge \tau_0$ and $|d(\hat a) - d(a)| \le \alpha|(1-\hat a^2)-(1-a^2)| = \alpha|\hat a - a|\cdot|\hat a + a| \le 2\alpha|\hat a - a|$. Writing $v_j = a_j/(d(a_j)m_j)$ and $\hat v_j = \hat a_j/(d(\hat a_j)\hat m_j)$, the two-step triangle decomposition $|\hat v_j - v_j| \le |\frac{\hat a_j}{d(\hat a_j)} - \frac{a_j}{d(a_j)}|\frac{1}{\hat m_j} + |\frac{a_j}{d(a_j)}|\,|\frac{1}{\hat m_j} - \frac{1}{m_j}|$ combined with $|\frac{\hat a_j}{d(\hat a_j)} - \frac{a_j}{d(a_j)}| \le (\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2})\varepsilon_a$ and T3 ($|\hat m_j^{-1} - m_j^{-1}| \le pK\varepsilon_R/m_{\mathrm{lo}}^2$) gives $|\hat v_j - v_j| \le (\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2})\frac{\varepsilon_a}{m_{\mathrm{lo}}} + \frac{pK\varepsilon_R}{\tau_0 m_{\mathrm{lo}}^2} =: \eta_n$. For any $\Sigma_E$ with row-sum norm $\sum_{j'}|\Sigma_{E,jj'}| \le \lambda_{\max}$ and $\|\delta\|_\infty \le \eta_n$, $|\delta^\top \Sigma_E \delta| \le \sum_j |\delta_j|\sum_{j'}|\Sigma_{E,jj'}|\,|\delta_{j'}| \le K\lambda_{\max}\eta_n^2 = O(p^2 K^3 \lambda_{\max}(\log K)/n)$ under sub-Gaussian residuals ($\varepsilon_a, \varepsilon_R = O(\sqrt{(\log K)/n})$).
+(c)~For $r \in (\lambda, 1)$ with $\lambda \in (0,1)$, $\mathcal{T}_\lambda(r) = (r-\lambda)/(1-\lambda) < r \iff r-\lambda < r - \lambda r \iff \lambda r < \lambda \iff r < 1$. All three algebraic/contraction inequalities are formally verified in \texttt{TvdmiJudge/ConvergenceRates.lean}.
+
 \textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Let $U, \widehat U \in \R^{K \times r}$ be orthonormal top-$r$ bases of $M, \widehat M$ with $\|\widehat M - M\|_{\mathrm{op}} \le \varepsilon$ and eigengap $g = \lambda_r - \lambda_{r+1} > 0$. Since $\mathrm{tr}(\widehat U^\top M \widehat U) \le \lambda_1 + \dots + \lambda_r - g\,\mathrm{tr}(\widehat U^\top U_\perp U_\perp^\top \widehat U) = \sum_{k=1}^r \lambda_k - g\sum_{k=1}^r \sin^2\theta_k$ while $|\mathrm{tr}(\widehat U^\top (\widehat M - M)\widehat U)| \le r\varepsilon$ and $|\mathrm{tr}(U^\top(\widehat M - M)U)| \le r\varepsilon$, we obtain $g\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
 
 \clearpage
-\section{Extended Multi-Baseline Tables: Full 24-Regime \texttt{CR-} Parity and Ablations}
+\section{Extended Multi-Baseline Tables: Full 24-Regime \texttt{CR-} Parity, Generative Judges, and Downstream RLHF}
 \label{app:exp19-tables}
 
 \begin{table}[ht!]
@@ -55,46 +60,49 @@ Bench. & Regime ($K$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_ablations_and_elite_minority.pdf}
   \vspace{-10pt}
-  \caption{\textbf{Convergence, real-LLM anchor calibration, and elite-minority diagnostic.} \textbf{(A)} Increasing Stage-2 iterations $T \in [1, 10]$ steadily lifts clean \textsc{RB1}/\textsc{RB2} accuracy while slightly easing \textsc{RB2 PolarityFlood} ($0.719 \to 0.686$). \textbf{(B)} Real-LLM human anchor floor estimation obeys the $O(m^{-1/2})$ rate across \textsc{RB2}, \textsc{MT-Bench Human}, \textsc{Anthropic HH}, and \textsc{Summarize}. \textbf{(C)} \textsc{JudgeBench} elite-minority limit: \texttt{o1-preview} ($83.0\%$) has below-average panel correlation ($0.297$ vs.\ $0.317$).}
+  \caption{\textbf{Empirical geometric contraction (T9a), real-LLM anchor calibration, and elite-minority diagnostic (T5).} \textbf{(A)} Stage-2 damped Iterated Power-$p$ step RMSD $\|z^{(t)}-z^{(t-1)}\|_2/\sqrt{n}$ contracts geometrically across five real ecosystems (dotted line: default $T=5$). \textbf{(B)} Real-LLM human anchor floor estimation obeys the $O(m^{-1/2})$ rate across \textsc{RB2} ($174$ RMs), $14$ Frontier 2025 Gen LLMs, \textsc{MT-Bench Human}, and \textsc{Anthropic HH}. \textbf{(C)} \textsc{JudgeBench} elite-minority limit: \texttt{o1-preview} ($83.0\%$) has below-average panel correlation ($0.297$ vs.\ $0.317$).}
   \label{fig:ablations}
 \end{figure}
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Runtime scaling at $K=174$ (\textsc{RB2 Full}, $n=5{,}608$ training rows) and power-$p$, $\tau_0$/guard, and small-$n$ ablations (\texttt{seed=42}).}}
+\caption{\textbf{Runtime scaling ($K=174$), unified \texttt{HBP-SRB} ablations, $28$-generative-only \textsc{JudgeBench}, and \textsc{AlpacaEval} Best-of-16 RLHF reranking ($N=805 \times 16$).}}
 \label{tab:app-ablations}
 \scriptsize
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lccc|lccccc@{}}
 \toprule
-Method (\textsc{RB2}, $K=174$) & $K$ & Train rows & Median fit time \\
+Method (\textsc{RB2}, $K=174$) & $K$ & Rows & Median ms & Ablation (\texttt{HBP-SRB}) & RB2 Full & RB2 WC & RB2 Pol & RB1 Full & RB1 Adv \\
 \midrule
-\tabinput{generated/table_exp20_runtime.tex}
+\texttt{Naive SVD} & 174 & 5,608 & 85.9 & $p=2$ ($T=5$) & 0.763 & 0.312 & 0.704 & 0.906 & 0.899 \\
+\texttt{SML (Parisi)} & 174 & 5,608 & 31.6 & $p=4$ ($T=5$) & 0.767 & 0.679 & 0.705 & 0.899 & 0.913 \\
+\texttt{Factor-EM} & 174 & 5,608 & 272.2 & $p=6$ (default) & 0.767 & 0.701 & 0.713 & 0.904 & 0.913 \\
+\texttt{HC-Bal} & 174 & 5,608 & 186.7 & $p=8$ ($T=5$) & 0.767 & 0.707 & 0.715 & 0.910 & 0.913 \\
+\texttt{SRB-Spec ($\alpha=1$)} & 174 & 5,608 & 245.7 & $T=1$ ($p=6$) & 0.763 & 0.707 & 0.715 & 0.884 & 0.894 \\
+\texttt{HBP-SRB (soft-thr)} & 174 & 5,608 & 327.2 & $T=3$ ($p=6$) & 0.765 & 0.703 & 0.713 & 0.897 & 0.909 \\
+\textbf{\texttt{HBP-SRB (power-$p$)}} & 174 & 5,608 & 340.7 & $T=8$ ($p=6$) & 0.768 & 0.700 & 0.712 & 0.910 & 0.913 \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
 
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Power-$p$ Regime & $p=1$ & $p=2$ & $p=4$ & $p=6$ & $p=8$ & $p=12$ & $p=16$ \\
+\textsc{JudgeBench} $28$-Gen (No RMs, Raw / \texttt{CR-}) & Unif.\ & SVD & SML & EM/DS & HC-Bal & SRB & \textbf{HBP-SRB} \\
 \midrule
-\textsc{RB2 Full Natural} ($K=174$) & 0.7633 & 0.7576 & 0.7530 & 0.7587 & 0.7638 & 0.7655 & 0.7650 \\
-\textsc{RB2 Natural Skew} ($K=82$) & 0.8015 & 0.7998 & 0.7929 & 0.7929 & 0.7969 & 0.7981 & 0.7992 \\
-\textsc{RB2 PolarityFlood} ($K=30$) & 0.1677 & 0.6349 & 0.6726 & 0.6823 & 0.6840 & 0.6845 & 0.6845 \\
-\textsc{RB1 Full Natural} ($K=52$) & 0.9136 & 0.8961 & 0.8764 & 0.8831 & 0.8905 & 0.8998 & 0.9092 \\
-\textsc{JB GPT-4o Clean} ($K=33$) & 0.6743 & 0.6800 & 0.6857 & 0.6886 & 0.6886 & 0.6886 & 0.6886 \\
-\textsc{JB GPT-4o AdvFlood} ($K=61$) & 0.6743 & 0.6800 & 0.6857 & 0.6886 & 0.6886 & 0.6886 & 0.6886 \\
+Clean ($K=28$) & 0.717/0.726 & 0.720/0.729 & 0.717/0.726 & 0.709/0.723 & 0.711/0.723 & 0.711/0.717 & 0.717/0.717 \\
+Nat.\ Skew ($K=18$) & 0.694/0.697 & 0.703/0.720 & 0.711/0.723 & 0.717/0.729 & 0.691/0.697 & 0.717/0.729 & \textbf{0.720}/\textbf{0.729} \\
+AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.703/0.706 & 0.706/0.714 & \textbf{0.714}/\textbf{0.717} \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
 
-\begin{tabular}{@{}lcccc|lcccccc@{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-$\tau_0$ / Guard (\textsc{RB2}) & $\tau_0=0.05$ & $0.15$ & $0.30$ & $0.50$ & Small-$n$ (\textsc{RB2}, $K=174$) & $n=25$ & $50$ & $100$ & $250$ & $500$ & $1000$ \\
+\textsc{AlpacaEval} BoN-16 (Held-Out UltraRM $z$ / Hijack\%) & Unif.\ & SVD & SML & EM & HC-Bal & SRB & \textbf{HBP-SRB} \\
 \midrule
-Full Nat (Guard ON) & 0.7587 & 0.7587 & 0.7621 & 0.7644 & \texttt{SRB-Spec ($\alpha=1$)} & 0.746 & 0.745 & 0.761 & 0.756 & 0.762 & 0.761 \\
-Full Nat (Guard OFF) & 0.7587 & 0.7587 & 0.7621 & 0.7644 & \texttt{LW-GLS ($\hat a$)} & 0.717 & 0.703 & 0.727 & 0.717 & 0.722 & 0.725 \\
-WeakClone (Guard ON) & 0.6646 & 0.6646 & 0.6646 & 0.6731 & \texttt{LW-GLS (1)} & 0.285 & 0.248 & 0.268 & 0.254 & 0.279 & 0.288 \\
-WeakClone (Guard OFF) & 0.6629 & 0.6629 & 0.6623 & 0.6709 & \texttt{Factor-EM} & 0.737 & 0.727 & 0.726 & 0.736 & 0.735 & 0.732 \\
+Natural $5$-RM (UltraRM held out) & $+0.355$(27\%) & $+0.437$(15\%) & $+0.445$(12\%) & $+0.341$(9\%) & $+0.354$(21\%) & \textbf{$+0.452$}(13\%) & $+0.414$(12\%) \\
+Cost-Clone Flood ($K=20$, held out) & $-0.109$(85\%) & $-0.183$(97\%) & $-0.181$(97\%) & $-0.184$(97\%) & $+0.353$(21\%) & \textbf{$+0.450$}(13\%) & $+0.413$(12\%) \\
 \bottomrule
 \end{tabular}
 \end{table}

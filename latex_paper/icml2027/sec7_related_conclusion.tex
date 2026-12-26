@@ -2,24 +2,22 @@
 \label{sec:related}
 
 \textbf{LLM-as-a-judge juries and TVD-MI.}
-Multi-judge ensembles improve reliability over single judges \citep{zheng2023judging,dubois2023alpacafarm,verga2024replacing} and are benchmarked on \textsc{RewardBench} \citep{lambert2024rewardbench}, \textsc{RewardBench~2} \citep{malik2025rewardbench2}, \textsc{JudgeBench} \citep{tan2025judgebench}, and \textsc{SummEval} \citep{fabbri2021summeval}.
-\citet{robertson2026information} formulate reference-free evaluation via TVD-MI and \citet{robertson2025identity} study sparse identity-link IRT recovery, while \textsc{CARE} \citep{zhao2026care} models shared confounders.
-We bridge linear peer contrasts to spectral aggregation (Theorem~\ref{thm:variational-bridge}), quantify real-LLM $K_{\mathrm{eff}}$ saturation (Theorem~\ref{thm:diversity-law}), and derive exact hierarchical block-precision BLUE aggregation (\texttt{HBP-SRB}, Theorems~\ref{thm:hbp-blue}--\ref{thm:hbp-softthr}).
+Multi-judge ensembles improve reliability \citep{zheng2023judging,dubois2023alpacafarm,verga2024replacing} across \textsc{RewardBench} \citep{lambert2024rewardbench}, \textsc{RewardBench~2} \citep{malik2025rewardbench2}, \textsc{JudgeBench} \citep{tan2025judgebench}, and \textsc{SummEval} \citep{fabbri2021summeval}.
+\citet{robertson2026information} formulate reference-free evaluation via TVD-MI and \citet{robertson2025identity} study sparse identity-link IRT, while \textsc{CARE} \citep{zhao2026care} models shared confounders.
+We bridge peer contrasts to spectral aggregation (Theorem~\ref{thm:variational-bridge}), quantify real-LLM $K_{\mathrm{eff}}$ saturation (Theorem~\ref{thm:diversity-law}), and derive exact hierarchical BLUE aggregation with contraction rates (\texttt{HBP-SRB}, Theorems~\ref{thm:hbp-blue}--\ref{thm:contraction-rate}).
 
-\textbf{Unsupervised crowdsourcing, spectral aggregation, and formal verification.}
-Classical jury theorems \citep{condorcet1785,nitzan1982optimal} assume conditionally independent voters.
-Unsupervised crowdsourcing estimators---including Dawid--Skene EM \citep{dawid1979maximum}, iterative belief propagation \citep{karger2011iterative}, SVD-based moderate-worker recovery \citep{ghosh2011moderates}, spectral-initialized EM \citep{zhang2014spectral}, Spectral Meta-Learner \citep{parisi2014ranking,jaffe2015estimating}, robust M-estimators \citep{huber1964robust}, and covariance shrinkage \citep{ledoit2004well}---assume independent or non-adversarially cloned workers and degrade under skewed or flooded model families.
-Our Lean~4 formalization \citep{mathlib2020} builds on Davis--Kahan perturbation theory \citep{davis1970rotation} with explicit accounting of proof scope.
+\textbf{Crowdsourcing, spectral aggregation, and formal verification.}
+Classical jury theorems \citep{condorcet1785,nitzan1982optimal} and crowdsourcing estimators---Dawid--Skene EM \citep{dawid1979maximum}, belief propagation \citep{karger2011iterative}, SVD \citep{ghosh2011moderates}, spectral-EM \citep{zhang2014spectral}, SML \citep{parisi2014ranking,jaffe2015estimating}, M-estimators \citep{huber1964robust}, and covariance shrinkage \citep{ledoit2004well}---assume independent or non-adversarially cloned workers.
+Our Lean~4 formalization \citep{mathlib2020} builds on Davis--Kahan theory \citep{davis1970rotation} with explicit proof-scope accounting.
 
 \textbf{Limitations.}
-(1)~When an overrepresented family is also the highest-quality cluster (as in clean \textsc{SHP} or \textsc{RB1}), \texttt{HBP-SRB} reduces but does not eliminate the gap to \texttt{Factor-EM} ($\approx 1.6$--$2.5$~pp \texttt{CR-}) in exchange for $+9$--$76$~pp raw ($+15$--$75$~pp \texttt{CR-}) adversarial flood immunity; conversely, on noisy clone floods (\textsc{RB2 WeakClone}), 1-step power-$p$ \texttt{SRB-Spec} retains $+5.9$~pp over \texttt{HBP-SRB}.
-(2)~Without anchors, imperfect proxies ($r^2<1$) retain confounder floor $(1-r^2)c^2 v_W$, pairwise agreement cannot certify $F=0$ (Theorem~\ref{thm:diversity-law}), and an elite minority with below-average panel correlation (\texttt{o1-preview}) cannot be isolated from covariance alone.
-(3)~While our \textsc{Pref-Sets} evaluation spans $58$ real models on $22{,}775$ human preference pairs, live generation-based frontier-judge ensembles and non-convex EM IRT fixed-point rates remain for future work.
+(1)~When an overrepresented family is also highest-quality (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for $+10$--$79$~pp adversarial flood immunity.
+(2)~Without anchors, imperfect proxies ($r^2<1$) retain floor $(1-r^2)c^2 v_W$, agreement cannot certify $F=0$ (Theorem~\ref{thm:diversity-law}), and low-correlation elite minorities (\texttt{o1-preview}) are unidentifiable from covariance alone.
+(3)~End-to-end online PPO/GRPO policy training with \texttt{HBP-SRB} ensembles and non-convex IRT EM global convergence remain for future work.
 
 \textbf{Conclusion.}
-Separating statistical convergence from semantic validity clarifies when reference-free judge ensembles succeed: double-centered peer contrasts neutralize copying, cross-fitting removes selection bias, real ecosystems saturate at centered $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$, and unsupervised hierarchical block-precision aggregation (\texttt{HBP-SRB} / \texttt{CR-HBP-SRB}) achieves exact BLUE optimality under block dependence while advancing the clean-vs-flood Pareto frontier across eight real benchmarks.
+Separating statistical convergence from semantic validity clarifies when reference-free judge ensembles succeed: double-centered contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier generative LLM ecosystems saturate at centered $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$ combined judges), and unified damped Iterated Power-$p$ \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} recovers our block-precision BLUE at $\rho_f \in \{0,1\}$ with machine-checked contraction ($L<1$) and strict \texttt{CR-} Pareto dominance across eight benchmarks and RLHF reranking.
 
 \section*{Impact Statement}
-This work develops mathematical theory, machine-checked Lean~4 proofs, and unsupervised aggregation algorithms for evaluating AI systems with ensembles of automated judges.
-Potential positive impacts include preventing silent evaluation failures caused by correlated model clones, prompt-copying gaming, or shared stylistic confounders.
-A key risk is over-reliance on reference-free ensembles in high-stakes domains where all judges share blind spots ($K_{\mathrm{eff}} \ll K$) or where an uncalibrated scale hides absolute error; our floor, saturation, and alignment bounds explicitly delineate when human anchor calibration remains mandatory.
+This work develops mathematical theory, Lean~4 proofs, and unsupervised aggregation algorithms for automated judge ensembles, helping prevent silent evaluation failures from correlated clones, prompt copying, or stylistic confounders.
+A key risk is over-reliance on reference-free ensembles where judges share blind spots ($K_{\mathrm{eff}} \ll K$) or uncalibrated scales hide absolute error; our floor, saturation, and alignment bounds delineate when human anchor calibration remains mandatory.

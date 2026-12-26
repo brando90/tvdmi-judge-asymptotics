@@ -4,3 +4,4 @@ import TvdmiJudge.SpectralCalibration
 import TvdmiJudge.MultiFactorContinuous
 import TvdmiJudge.UnsupervisedRBSpec
 import TvdmiJudge.HierarchicalBlue
+import TvdmiJudge.ConvergenceRates
