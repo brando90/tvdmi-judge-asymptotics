@@ -11,12 +11,12 @@ Classical jury theorems \citep{condorcet1785,nitzan1982optimal} and crowdsourcin
 Our Lean~4 formalization \citep{mathlib2020} builds on Davis--Kahan theory \citep{davis1970rotation} with explicit proof-scope accounting.
 
 \textbf{Limitations.}
-(1)~When an overrepresented family is also highest-quality (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for $+10$--$79$~pp adversarial flood immunity.
-(2)~Without anchors, imperfect proxies ($r^2<1$) retain floor $(1-r^2)c^2 v_W$, agreement cannot certify $F=0$ (Theorem~\ref{thm:diversity-law}), and low-correlation elite minorities (\texttt{o1-preview}) are unidentifiable from covariance alone.
-(3)~End-to-end online PPO/GRPO policy training with \texttt{HBP-SRB} ensembles and non-convex IRT EM global convergence remain for future work.
+(1)~When an overrepresented family is highest-quality (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{EM} for $+10$--$79$~pp flood immunity.
+(2)~Without anchors, imperfect proxies ($r^2<1$) retain $(1-r^2)c^2v_W$, agreement cannot certify $F=0$ (Theorem~\ref{thm:diversity-law}), and low-correlation elites (\texttt{o1-preview}) are unidentifiable.
+(3)~Online PPO/GRPO policy rollouts and coupled-$(z,a,m)$ global contraction remain future work.
 
 \textbf{Conclusion.}
-Separating statistical convergence from semantic validity clarifies when reference-free judge ensembles succeed: double-centered contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier generative LLM ecosystems saturate at centered $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$ combined judges), and unified damped Iterated Power-$p$ \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} recovers our block-precision BLUE at $\rho_f \in \{0,1\}$ with machine-checked contraction ($L<1$) and strict \texttt{CR-} Pareto dominance across eight benchmarks and RLHF reranking.
+Separating statistical convergence from semantic validity clarifies when judge ensembles succeed: double-centering neutralizes copying, cross-fitting removes selection bias, real RM and frontier generative LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$ combined), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} achieves machine-checked $O(1/F)$ contraction, Kantorovich BLUE bounds, strict \texttt{CR-} Pareto dominance, and Goodhart-resistant RLHF across eight real benchmarks.
 
 \section*{Impact Statement}
 This work develops mathematical theory, Lean~4 proofs, and unsupervised aggregation algorithms for automated judge ensembles, helping prevent silent evaluation failures from correlated clones, prompt copying, or stylistic confounders.

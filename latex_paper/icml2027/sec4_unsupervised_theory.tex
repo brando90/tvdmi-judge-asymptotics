@@ -84,16 +84,13 @@ On the high-probability event that cross-family sample correlations obey $|\wide
 independent of total panel size $K - K_f$.
 \end{theorem}
 
-\begin{theorem}[Damped contraction, finite-sample weight stability, and cross-family leakage (T9)]
+\begin{theorem}[Primitive $O(1/F)$ contraction, normalized BLUE excess variance, and Kantorovich ratio (T9--T10)]
 \label{thm:contraction-rate}
 \leavevmode
-\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \textbf{Noisy damped contraction:} If the Stage-2 fixed-point map $\Phi$ is locally $L$-Lipschitz ($L < 1$) around $z^\star = \Phi(z^\star)$ and the empirical map obeys $\|\widehat\Phi(z) - \Phi(z)\|_2 \le \varepsilon_n$, then damped iteration $z^{(t)} = (1-\gamma)z^{(t-1)} + \gamma\widehat\Phi(z^{(t-1)})$ ($\gamma \in (0,1]$, $\kappa := 1 - \gamma(1-L) \in [0, 1)$) satisfies for all $T \in \mathbb{N}$:
-$\|z^{(T)} - z^\star\|_2 \le \kappa^T \|z^{(0)} - z^\star\|_2 + \frac{\varepsilon_n}{1-L}$.
-\item \textbf{Finite-sample weight \& quadratic-form stability:} Under $|\hat a_j - a_j| \le \varepsilon_a$, $|\widehat R_{jj'} - R_{jj'}| \le \varepsilon_R$, and $m_j, \widehat m_j \ge m_{\mathrm{lo}} > 0$, Stage-2 tempered power-$p$ \texttt{HBP-SRB} weights satisfy
-$|\hat v_j - v_j| \le \big(\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2}\big)\frac{\varepsilon_a}{m_{\mathrm{lo}}} + \frac{p K \varepsilon_R}{\tau_0 m_{\mathrm{lo}}^2} =: \eta_n$,
-and for any symmetric $\Sigma_E$ with row-sum norm $\le \lambda_{\max}$ and $\|\delta\|_\infty \le \eta_n$, $|\delta^\top \Sigma_E \delta| \le K \lambda_{\max} \eta_n^2 = O(p^2 K^3 \lambda_{\max}(\log K)/n)$ under sub-Gaussian residuals (i.e., $O(1/n)$ for fixed $K$).
-\item \textbf{Soft-thresholding shrinkage vs.\ power-$p$ leakage suppression:} For $0 < \lambda < 1$ and $r \in (\lambda, 1)$, $\mathcal{T}_\lambda(r) < r$ strictly (Lean-checked), while real cross-family residuals above $\lambda$ (e.g., $r=0.30, \lambda=0.15$) leak $240\times$ more mass under $\mathcal{T}_{0.15}$ ($0.176$) than $0.30^6$ ($7.3\times 10^{-4}$); power-$p$ ($p=6$) suppresses moderate cross-family leakage while $|R_0| > 0.985$ guards tight clones, recovering Theorem~\ref{thm:hbp-blue}'s BLUE structure at $\rho_f \in \{0,1\}$.
+\begin{enumerate}[leftmargin=*,itemsep=0.5pt,topsep=1pt]
+\item \textbf{Primitive $O(1/F)$ local contraction (T10b):} Under the 1-factor + block-residual model with fixed $m_j$, $|a_k|\le 1$, $|r_k(u)|\le B_r$, trust region $S(u)\ge c_S F>0$, $N(u)^2\le c_N F$, $|S(u)-S(u')|\le L_S F\delta$, $|N(u)^2-N(u')^2|\le L_N F\delta$, and clone-invariant $|r_k(u)-r_k(u')|\le L_r\delta$ (since $m_f^\star/K_f\le 1$), $\Phi_{\mathrm{load}}(u)_k=(S(u)a_k+r_k(u))/\sqrt{S(u)^2+N(u)^2}$ obeys $|\Phi_{\mathrm{load}}(u)_k-\Phi_{\mathrm{load}}(u')_k|\le(C_{\mathrm{prim}}/F)\delta$ with closed-form $C_{\mathrm{prim}}$ independent of $K_f$. Thus $L_{\mathrm{prim}}=C_{\mathrm{prim}}/F<1$ for $F>C_{\mathrm{prim}}$, and noisy damped iteration ($\gamma\in(0,1]$, $\kappa=1-\gamma(1-L_{\mathrm{prim}})$) satisfies $\|z^{(T)}-z^\star\|\le\kappa^T\|z^{(0)}-z^\star\|+\varepsilon_n/(1-L_{\mathrm{prim}})$.
+\item \textbf{Normalized BLUE zero-first-order excess variance (T10a):} For any unbiased $\hat w=w^\star+\Delta$ ($\Delta^\top a=0$), $\Delta^\top\Sigma_E w^\star=0$ yields $\Var(\hat w^\top S)-\Var(w^{\star\top} S)=\Delta^\top\Sigma_E\Delta\ge 0$; with $|\hat v_j-v_j|\le\eta_n=(\frac{1}{\tau_0}+\frac{2\alpha}{\tau_0^2})\frac{\varepsilon_a}{m_{\mathrm{lo}}}+\frac{pK\varepsilon_R}{\tau_0 m_{\mathrm{lo}}^2}$ and normalized $|\Delta_{f,j}|\le C_\Delta\eta_n/F$, $\Delta^\top\Sigma_E\Delta\le(\psi_{\max}K_{\max}^2 C_\Delta^2/F)\,\eta_n^2$.
+\item \textbf{Kantorovich interior-$\rho_f$ ratio \& leakage (T10c):} For $u_f=\gamma_f(a_f/V_f)$ ($0<r_{\min}\le\gamma_f\le r_{\max}$), $\Var(\hat Z^{\mathrm{approx}})\le\frac{(r_{\max}+r_{\min})^2}{4r_{\min}r_{\max}}\Var(\hat Z^{\mathrm{BLUE}})$ (exact $1$ at $\rho_f\in\{0,1\}$ or equal ratios). For $\lambda\in(0,1)$, $\mathcal{T}_\lambda(r)<r$ on $(\lambda,1)$, while real cross-family residuals above $\lambda$ (e.g., $r=0.30,\lambda=0.15$) leak $240\times$ more mass under $\mathcal{T}_{0.15}$ ($0.176$) than $0.30^6$ ($7.3\times 10^{-4}$).
 \end{enumerate}
 \end{theorem}
 

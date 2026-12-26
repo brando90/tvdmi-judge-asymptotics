@@ -35,6 +35,11 @@ Splitting $m_j(p) = \sum_{j' \in \mathcal{G}_f}|R_{jj'}|^p + \sum_{j' \notin \ma
 (b)~For the tempered precision denominator $d(a) = (1-\alpha) + \alpha\max(1-a^2,\tau_0)$ with $\alpha \in [0,1]$, $\tau_0 \in (0,1]$, and $|a|,|\hat a| \le 1$, we have $d(a), d(\hat a) \ge \tau_0$ and $|d(\hat a) - d(a)| \le \alpha|(1-\hat a^2)-(1-a^2)| = \alpha|\hat a - a|\cdot|\hat a + a| \le 2\alpha|\hat a - a|$. Writing $v_j = a_j/(d(a_j)m_j)$ and $\hat v_j = \hat a_j/(d(\hat a_j)\hat m_j)$, the two-step triangle decomposition $|\hat v_j - v_j| \le |\frac{\hat a_j}{d(\hat a_j)} - \frac{a_j}{d(a_j)}|\frac{1}{\hat m_j} + |\frac{a_j}{d(a_j)}|\,|\frac{1}{\hat m_j} - \frac{1}{m_j}|$ combined with $|\frac{\hat a_j}{d(\hat a_j)} - \frac{a_j}{d(a_j)}| \le (\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2})\varepsilon_a$ and T3 ($|\hat m_j^{-1} - m_j^{-1}| \le pK\varepsilon_R/m_{\mathrm{lo}}^2$) gives $|\hat v_j - v_j| \le (\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2})\frac{\varepsilon_a}{m_{\mathrm{lo}}} + \frac{pK\varepsilon_R}{\tau_0 m_{\mathrm{lo}}^2} =: \eta_n$. For any $\Sigma_E$ with row-sum norm $\sum_{j'}|\Sigma_{E,jj'}| \le \lambda_{\max}$ and $\|\delta\|_\infty \le \eta_n$, $|\delta^\top \Sigma_E \delta| \le \sum_j |\delta_j|\sum_{j'}|\Sigma_{E,jj'}|\,|\delta_{j'}| \le K\lambda_{\max}\eta_n^2 = O(p^2 K^3 \lambda_{\max}(\log K)/n)$ under sub-Gaussian residuals ($\varepsilon_a, \varepsilon_R = O(\sqrt{(\log K)/n})$).
 (c)~For $r \in (\lambda, 1)$ with $\lambda \in (0,1)$, $\mathcal{T}_\lambda(r) = (r-\lambda)/(1-\lambda) < r \iff r-\lambda < r - \lambda r \iff \lambda r < \lambda \iff r < 1$. All three algebraic/contraction inequalities are formally verified in \texttt{TvdmiJudge/ConvergenceRates.lean}.
 
+\textbf{T10 (Normalized BLUE Excess Variance, Primitive $O(1/F)$ Contraction, and Kantorovich Ratio):}
+(a)~For block-diagonal equicorrelated $\Sigma_{E,f} = \psi_f((1-\rho_f)I_{K_f} + \rho_f\mathbf{1}\mathbf{1}^\top)$, every row sums to $\psi_f m_f^\star$, so for $w^\star_{f,j} = a_f/(\mathcal{I}\psi_f m_f^\star)$ and any zero-signal perturbation $\Delta$ ($\sum_f a_f\sum_j\Delta_{f,j}=0$), $\Delta^\top \Sigma_E w^\star = \frac{1}{\mathcal{I}}\sum_f a_f\sum_j\Delta_{f,j} = 0$, giving the exact Pythagorean identity $\hat w^\top\Sigma_E\hat w - w^{\star\top}\Sigma_E w^\star = \Delta^\top\Sigma_E\Delta \ge 0$. Summing the per-block bound $\Delta_f^\top\Sigma_{E,f}\Delta_f \le K_f\psi_f m_f^\star \|\Delta_f\|_\infty^2$ with normalized $|\Delta_{f,j}| \le C_\Delta \eta_n/F$ yields $\Delta^\top\Sigma_E\Delta \le (\psi_{\max}K_{\max}^2 C_\Delta^2/F)\eta_n^2$.
+(b)~Writing $\Phi_{\mathrm{load}}(u)_k = \frac{S(u)}{\sqrt{S(u)^2+N(u)^2}}a_k + \frac{r_k(u)}{\sqrt{S(u)^2+N(u)^2}}$, pure algebraic rationalization of $\sqrt{A}-\sqrt{B}$ yields $|\frac{s_1}{\sqrt{s_1^2+q_1}} - \frac{s_2}{\sqrt{s_2^2+q_2}}| \le \frac{Q_{\max}}{S_{\min}^3}|s_1-s_2| + \frac{1}{2S_{\min}^2}|q_1-q_2|$ and $|\sqrt{s_1^2+q_1}-\sqrt{s_2^2+q_2}| \le |s_1-s_2| + \frac{|q_1-q_2|}{2S_{\min}}$. Because $m_f^\star/K_f \le 1$, family-deweighted residual updates obey $|r_k(u)-r_k(u')| \le (\psi_{\max}C_v/c_{\mathrm{lo}})\delta$ independently of $K_f$; substituting $S_{\min}=c_S F, Q_{\max}=c_N F$ yields $|\Phi_{\mathrm{load}}(u)_k - \Phi_{\mathrm{load}}(u')_k| \le (C_{\mathrm{prim}}/F)\delta$ with closed-form $C_{\mathrm{prim}} = \frac{c_N L_S}{c_S^3} + \frac{L_N}{2c_S^2} + \frac{L_r}{c_S} + \frac{B_r}{c_S^2}(L_S + \frac{L_N}{2c_S})$, so $L_{\mathrm{prim}} = C_{\mathrm{prim}}/F < 1$ for all $F > C_{\mathrm{prim}}$.
+(c)~For $0 < r_{\min} \le \gamma_f \le r_{\max}$, $(\gamma_f - r_{\min})(r_{\max}-\gamma_f)\ge 0$ implies $\sum c_f\gamma_f^2 + r_{\min}r_{\max}\sum c_f \le (r_{\min}+r_{\max})\sum c_f\gamma_f$; applying AM--GM ($4xy \le (x+y)^2$) yields the Kantorovich ratio $\Var(\hat Z^{\mathrm{approx}}) \le \frac{(r_{\max}+r_{\min})^2}{4r_{\min}r_{\max}}\Var(\hat Z^{\mathrm{BLUE}})$. All $15$ theorems are formally verified in \texttt{TvdmiJudge/PrimitiveContraction.lean}.
+
 \textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Let $U, \widehat U \in \R^{K \times r}$ be orthonormal top-$r$ bases of $M, \widehat M$ with $\|\widehat M - M\|_{\mathrm{op}} \le \varepsilon$ and eigengap $g = \lambda_r - \lambda_{r+1} > 0$. Since $\mathrm{tr}(\widehat U^\top M \widehat U) \le \lambda_1 + \dots + \lambda_r - g\,\mathrm{tr}(\widehat U^\top U_\perp U_\perp^\top \widehat U) = \sum_{k=1}^r \lambda_k - g\sum_{k=1}^r \sin^2\theta_k$ while $|\mathrm{tr}(\widehat U^\top (\widehat M - M)\widehat U)| \le r\varepsilon$ and $|\mathrm{tr}(U^\top(\widehat M - M)U)| \le r\varepsilon$, we obtain $g\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
 
 \clearpage
@@ -66,7 +71,7 @@ Bench. & Regime ($K$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Runtime scaling ($K=174$), unified \texttt{HBP-SRB} ablations, $28$-generative-only \textsc{JudgeBench}, and \textsc{AlpacaEval} Best-of-16 RLHF reranking ($N=805 \times 16$).}}
+\caption{\textbf{Runtime scaling ($K=174$), unified \texttt{HBP-SRB} ablations, $28$-generative-only \textsc{JudgeBench}, and $4$-suite Best-of-16 RLHF ($28{,}320$ generations, strictly held-out \texttt{UltraRM-13B}).}}
 \label{tab:app-ablations}
 \scriptsize
 \begin{tabular}{@{}lccc|lccccc@{}}
@@ -96,16 +101,28 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
 \end{tabular}
 \vspace{4pt}
 
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textsc{AlpacaEval} BoN-16 (Held-Out UltraRM $z$ / Hijack\%) & Unif.\ & SVD & SML & EM & HC-Bal & SRB & \textbf{HBP-SRB} \\
+4-Suite Best-of-16 (Held-Out UltraRM $z$, Nat / Flood) & Unif.\ & SVD & SML & EM & HC-Bal & SRB & \textbf{HBP-SRB} \\
 \midrule
-Natural $5$-RM (UltraRM held out) & $+0.355$(27\%) & $+0.437$(15\%) & $+0.445$(12\%) & $+0.341$(9\%) & $+0.354$(21\%) & \textbf{$+0.452$}(13\%) & $+0.414$(12\%) \\
-Cost-Clone Flood ($K=20$, held out) & $-0.109$(85\%) & $-0.183$(97\%) & $-0.181$(97\%) & $-0.184$(97\%) & $+0.353$(21\%) & \textbf{$+0.450$}(13\%) & $+0.413$(12\%) \\
+\textsc{AlpacaEval / Tulu-13B} ($N=805$) & $+0.355/-0.109$ & $+0.437/-0.183$ & $+0.445/-0.181$ & $+0.341/-0.184$ & $+0.354/+0.353$ & \textbf{$+0.452/+0.450$} & $+0.414/+0.413$ \\
+\textsc{AlpacaEval / Zephyr-7B} ($N=805$) & $+0.111/-0.111$ & $-0.043/-0.180$ & $-0.014/-0.180$ & $-0.002/-0.166$ & $-0.297/-0.291$ & $-0.013/-0.033$ & $+0.013/-0.021$ \\
+\textsc{MT-Bench / Tulu-13B} ($N=80$) & $-0.037/+0.058$ & \textbf{$+0.217$}$/+0.006$ & $+0.180/+0.006$ & $+0.098/-0.003$ & $+0.211/$\textbf{$+0.231$} & $+0.153/+0.099$ & $+0.111/+0.031$ \\
+\textsc{MT-Bench / Zephyr-7B} ($N=80$) & $-0.046/-0.298$ & $+0.102/-0.269$ & $+0.123/-0.269$ & $-0.197/-0.269$ & \textbf{$+0.202/+0.202$} & $+0.035/-0.023$ & $-0.085/-0.064$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_rlhf_goodhart_and_primitive_contraction.pdf}
+  \vspace{-10pt}
+  \caption{\textbf{Exact Jacobian $O(1/F)$ contraction (Theorem T10b) and KL-regularized RLHF Goodhart curves.} \textbf{(A)} Exact Stage-2 Jacobian spectral radius $\rho(J)$ decays as $O(1/F)$ ($0.592 \to 0.043$ for $M=1$) and stays $\le 0.295 < 1$ under $50\times$ noisy clones ($\rho=0.6$). \textbf{(B)} Real gold-label RLHF Goodhart curve on \textsc{RB2 PolarityFlood} ($7{,}012$ gens, zero RM proxy): \texttt{HBP-SRB} climbs monotonically to $0.710$ while \texttt{SVD}/\texttt{Factor-EM} plunge to $0.185$--$0.194$. \textbf{(C)} Strictly held-out \textsc{AlpacaEval / Tulu-13B} RLHF Goodhart curve ($12{,}880$ gens, Cost-Clone Flood $K=20$): \texttt{SRB-Spec} ($+0.450\,z$) and \texttt{HBP-SRB} ($+0.413\,z$) stay high while \texttt{SVD}/\texttt{EM} plunge to $-0.180\,z$. Raw $5$-seed CV (\texttt{42--46}) std is $\le 0.0012$; on DPO-aligned \textsc{Zephyr-7B} and small-$N$ \textsc{MT-Bench} ($K=5$, Table~\ref{tab:app-ablations}), \texttt{HC-Bal} leads on \textsc{MT-Bench} while misaligned older RMs degrade spectral methods on \textsc{AlpacaEval / Zephyr-7B}, reinforcing Theorem~\ref{thm:diversity-law}'s anchor warning.}
+  \label{fig:rlhf-goodhart}
+\end{figure}
 
 \clearpage
 \section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}

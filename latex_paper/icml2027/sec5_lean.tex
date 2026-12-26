@@ -1,16 +1,17 @@
 \section{Machine-Checked Lean~4 Verification}
 \label{sec:lean}
 
-All $112$ formal statements across seven modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}293$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and depend strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
-To avoid overclaiming formal coverage, Table~\ref{tab:lean-honest} explicitly distinguishes theorems proved end-to-end from Mathlib primitives from algebraic/perturbation implications proved under structured hypotheses (such as Hoeffding concentration or local Lipschitz contraction).
+All $127$ formal statements across eight modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}294$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and depend strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+To avoid overclaiming formal coverage, Table~\ref{tab:lean-honest} explicitly distinguishes theorems proved end-to-end from Mathlib primitives from algebraic/perturbation implications proved under structured hypotheses.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($112$ theorems, $0$ \texttt{sorry}).} We separate end-to-end Mathlib proofs from structured-hypothesis algebraic skeletons.}
+\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($127$ theorems, $0$ \texttt{sorry}).} We separate end-to-end Mathlib proofs from structured-hypothesis algebraic skeletons.}
 \label{tab:lean-honest}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}lclp{3.35cm}@{}}
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lclp{3.4cm}@{}}
 \toprule
 Module & \# & Scope Type & Key Verified Results \\
 \midrule
@@ -19,8 +20,9 @@ Module & \# & Scope Type & Key Verified Results \\
 \texttt{SpectralCal.} & 11 & Structured hyp. & $\mathrm{ICC(A,1)}<\mathrm{ICC(C,1)}$, $O(1/m)$ anchor, confounder floor, rank-1 Rayleigh DK \\
 \texttt{MultiFactor} & 12 & Mixed finite/meas. & Shrinkage dominance, $(1-r^2)c^2v_W$, rank-$r$ trace DK, Hahn-event \& partition TVD \\
 \texttt{Unsup.RBSpec} & 11 & End-to-end finite & Variational bridge (T1), power-$p$ $O(1/F)$ (T2), $pK\varepsilon_R$ Lipschitz (T3), sign (T4), elite gap (T5) \\
-\texttt{Hier.Blue} & 21 & End-to-end finite & Sherman--Morrison family BLUE \& $F{=}2$ strict dom.\ (T6), soft-thr.\ zero leakage (T7), $F{+}A/K$, $K_{\mathrm{eff}}$ \& shared-bias equiv.\ (T8) \\
-\texttt{Conv.Rates} & 14 & Structured hyp. & Damped geometric contraction \& noisy floor, Stage-2 $O(\varepsilon_a{+}pK\varepsilon_R)$ weight \& quadratic excess-var.\ rate (T9), soft-thr.\ bias \\
+\texttt{Hier.Blue} & 21 & End-to-end finite & Sherman--Morrison BLUE \& $F{=}2$ dom.\ (T6), soft-thr.\ zero leakage (T7), $F{+}A/K$, $K_{\mathrm{eff}}$ (T8) \\
+\texttt{Conv.Rates} & 14 & Structured hyp. & Damped geometric contraction \& noisy floor, Stage-2 weight \& quad.\ bound (T9), soft-thr.\ bias \\
+\texttt{Prim.Contr.} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE \& $O(1/F)$ excess var.\ (T10a), primitive $L_{\mathrm{prim}}{=}C/F{<}1$ (T10b), Kantorovich (T10c) \\
 \bottomrule
 \end{tabular}
 \vspace{-6pt}
