@@ -45,7 +45,7 @@ For any centered judge score matrix $Z \in \R^{N \times K}$, judge weights $w_j 
 \end{aligned}
 \end{equation}
 where $W = \mathrm{diag}(w_1, \dots, w_K)$.
-Thus maximizing the redundancy-balanced squared linear peer-contrast objective over $\|z\|_2 = 1$ with $w_j = d_j^2 = m_j^{-1}$ is algebraically identical to extracting the leading left singular vector of $Z^{\mathrm{bal}} = Z D$ (Stage-1 \texttt{RB-Spec}); Stage-2 \texttt{SRB-Spec} then applies a closed-form signal-deconfounded precision plug-in step around this pilot.
+Thus maximizing the redundancy-balanced squared linear peer-contrast objective over $\|z\|_2 = 1$ with $w_j = d_j^2 = m_j^{-1}$ is algebraically identical to extracting the leading left singular vector of $Z^{\mathrm{bal}} = Z D$ (Stage-1 \texttt{RB-Spec}); Stage-2 \texttt{SRB-Spec} / \texttt{HBP-SRB} then applies residualized block-precision refinement around this pilot.
 \end{theorem}
 
-Theorem~\ref{thm:variational-bridge} connects the two halves of the paper: Stage-1 \texttt{RB-Spec} directly maximizes the linear peer-contrast Rayleigh quotient, while Stage-2 \texttt{SRB-Spec} refines it via residualized Cauchy--Schwarz precision weighting.
+Theorem~\ref{thm:variational-bridge} connects the two halves of the paper: Stage-1 \texttt{RB-Spec} directly maximizes the linear peer-contrast Rayleigh quotient, while Stage-2 \texttt{SRB-Spec} and \texttt{HBP-SRB} refine it via signal-deconfounded precision weighting.

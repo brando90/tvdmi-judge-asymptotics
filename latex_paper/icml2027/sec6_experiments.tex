@@ -1,66 +1,81 @@
-\section{Experiments: Five-Benchmark Multi-Baseline Evaluation and Ablations}
+\section{Experiments: Real-LLM Diversity Floors and Eight-Benchmark Multi-Baseline Evaluation}
 \label{sec:experiments}
 
-We validate our theory via controlled Monte Carlo checks (Appendices~\ref{app:exp12-15} and \ref{app:exp18}) and a held-out evaluation across five public benchmarks with zero paid API calls and strictly train-only 5-fold prompt-, pair-, or question-disjoint cross-validation (\texttt{seed=42}, $2{,}000$-rep cluster-bootstrap $95\%$ CIs, paired Wilcoxon tests with Holm--Bonferroni $p_{\mathrm{Holm}}$). Pairwise evaluations score exact ties ($0$) at $0.5$ so discrete-vote baselines such as \texttt{Itemwise Median} are not unfairly penalized.
+We validate our theory via controlled Monte Carlo checks (Appendices~\ref{app:exp12-15}--\ref{app:exp18}) and a held-out evaluation across \textbf{eight real multi-model benchmarks ($24$ regimes, $28{,}133$ items)} with zero paid API calls and strictly train-only 5-fold prompt- or pair-disjoint cross-validation (\texttt{seed=42}, $2{,}000$-rep bootstrap $95\%$ CIs, half-tie $0.5$ scoring, Holm--Bonferroni $p_{\mathrm{Holm}}$, and identical \texttt{CR-} length-residualized parity across all major baselines).
 
-\subsection{Benchmarks, Label-Free Natural Panels, and Baseline Suite}
+\subsection{Real-LLM Diversity--Information Scaling and $K_{\mathrm{eff}}^{\mathrm{var}}$ Saturation}
 
-\textbf{Benchmarks.}
-(1)~\textbf{Full \textsc{RewardBench~2}} \citep{malik2025rewardbench2}: all $K=174$ aligned open-source reward models (out of $188$ released files; $14$ excluded due to generative-judge schema) over $N=1{,}753$ deduplicated non-tie prompts ($7{,}012$ candidates). We evaluate \emph{Full Natural} ($K=174$), \emph{Label-Free Natural Family-Skew} ($K=82$, zero synthetic noise and zero gold-label selection: all real checkpoints of the largest family by count plus the alphabetically first real checkpoint from every other family), \emph{Controlled WeakClone} ($K=43$, adding $32$ weak \textsc{OpenAssistant} clones), and \emph{Controlled PolarityFlood} ($K=30$, adding inverted \textsc{PKU-Beaver} copies).
-(2)~\textbf{Full \textsc{RewardBench~v1}} \citep{lambert2024rewardbench}: all $K=52$ aligned continuous reward models over $N=2{,}985$ pairs across Chat, Chat-Hard, Safety, and Reasoning (\emph{Full Natural}, \emph{Label-Free Natural Skew} $K=26$, and \emph{AdvFlood} $K=32$).
-(3)~\textbf{Expanded \textsc{JudgeBench}} \citep{tan2025judgebench}: all $33$ official judges on \textsc{GPT-4o} responses ($N=350$ pairs across Math, Knowledge, Reasoning, Coding; \emph{Clean}, \emph{Label-Free Natural Skew} $K=20$, \emph{WeakClone} $K=65$, \emph{AdvFlood} $K=61$) plus all $5$ official judges on \textsc{Claude-3.5-Sonnet} responses ($N=270$ pairs).
-(4)~\textbf{\textsc{SummEval}} \citep{fabbri2021summeval}: $1{,}600$ summaries ($100$ articles $\times 16$ systems) for prompt-copying falsification, wild/adversarial floods, and $m$-anchor affine calibration (Appendix~\ref{app:exp12-15}).
-(5)~\textbf{\textsc{MT-Bench} Confounder Stress Test} \citep{zheng2023judging}: $2{,}575$ decisive human pairs ($80$ questions), \emph{explicitly labeled as a single-LLM (\textsc{GPT-4}) plus $16$ handcrafted lexical/verbosity/inverted heuristic features} rather than a 17-LLM jury.
-
-\textbf{Baselines (9 external unsupervised + 3 proposed + \texttt{CR-} parity + 2 references).}
-We compare \texttt{Uniform Z-Mean}, \texttt{Itemwise Median}, \texttt{Trimmed Mean (20\%)}, \texttt{Naive Rank-1 SVD}, \texttt{Spectral Meta-Learner (SML)} \citep{parisi2014ranking,jaffe2015estimating}, \texttt{Continuous Latent-Factor EM} / \texttt{Dawid--Skene EM} \citep{dawid1979maximum}, \texttt{Ledoit--Wolf GLS} (\texttt{LW-GLS(1)}: $\widehat\Sigma_{\mathrm{LW}}^{-1}\mathbf{1}$, and factor-targeted \texttt{LW-GLS($\hat a$)}: $\widehat\Sigma_{\mathrm{LW}}^{-1}\hat a$, using the Stage-1 \texttt{RB-Spec} pilot to estimate $\hat a$) \citep{ledoit2004well}, and \texttt{Hierarchical Clustering Balanced (HC-Bal)} (which also uses the Stage-1 \texttt{RB-Spec} pilot for residualization and sign orientation) against \texttt{Vanilla RB-Spec} and \texttt{SRB-Spec (Auto / $\alpha=1$)}.
-Crucially, to ensure strict apples-to-apples comparison, we evaluate \textbf{length-residualized (\texttt{CR-}) counterparts of all eight major methods} (Table~\ref{tab:app-cr-parity} in Appendix~\ref{app:exp19-tables}), alongside non-unsupervised references (\texttt{Oracle-Family Bal} and 5-fold \texttt{Supervised Ridge/Logistic}).
+Directly testing Theorem~\ref{thm:diversity-law} on real judge ecosystems---all $K=174$ reward models on \textsc{RewardBench~2} ($N=1{,}753$), $K=52$ on \textsc{RewardBench~v1} ($N=2{,}985$), $K=33$ on \textsc{JudgeBench GPT-4o} ($N=350$), and $K=58$ real reward/DPO models aligned across four genuine human-preference benchmarks from \textsc{RewardBench Pref-Sets} \citep{lambert2024rewardbench} (\textsc{MT-Bench Human} $N=3{,}355$, \textsc{Anthropic HH-RLHF} $N=8{,}679$, \textsc{OpenAI Summarize} $N=9{,}000$, \textsc{Stanford SHP} $N=1{,}741$)---reveals sharp saturation (Figure~\ref{fig:diversity-pareto}(A--B), Table~\ref{tab:diversity-floor}).
+To avoid the trivial $1/p$ ceiling of uncentered binary error means, we report the \textbf{centered variance effective panel size} $K_{\mathrm{eff}}^{\mathrm{var}}(K) := \overline{\Var(E_j)} / \Var(\bar E_K)$ (for which statistically independent judges achieve $K_{\mathrm{eff}}^{\mathrm{var}} = K$):
+(i)~on \textsc{RewardBench~2}, random panel sampling tracks the exact two-term law $F + A/K$ ($F = 0.194$), yet scaling to $K=174$ real reward models yields only $K_{\mathrm{eff}}^{\mathrm{var}} = \mathbf{2.88}$ (a $60\times$ collapse from raw $K$);
+(ii)~across all seven ecosystems ($K=33$ to $174$), $K_{\mathrm{eff}}^{\mathrm{var}}$ saturates at only $\mathbf{2.88}$--$\mathbf{11.95}$ (\textsc{RB1} $4.63$, \textsc{JB-GPT4o} $3.46$, \textsc{MT-Bench Human} $4.62$, \textsc{Anthropic HH} $8.21$, \textsc{SHP} $10.57$, \textsc{Summarize} $11.95$);
+(iii)~within-family centered error correlation $\rho_{\mathrm{in}}$ exceeds cross-family $\rho_{\mathrm{out}}$ by up to $3.1\times$ (\textsc{SHP}: $0.228$ vs.\ $0.073$; \textsc{Summarize}: $0.144$ vs.\ $0.061$; \textsc{Anthropic HH}: $0.196$ vs.\ $0.100$; \textsc{RB2}: $0.417$ vs.\ $0.303$);
+(iv)~interestingly, on \textsc{RB2} (Figure~\ref{fig:diversity-pareto}(A)), sampling the largest family (\textsc{Skywork}) first yields lower initial MSE ($0.163$ at $K=64$) than cross-family round-robin ($0.211$) because \textsc{Skywork} has substantially higher single-judge accuracy than smaller families---illustrating the real-world quality-vs-diversity tradeoff under heterogeneous families; and
+(v)~real human anchor calibration (Appendix Figure~\ref{fig:ablations}(B)) monotonically reduces floor-estimation median relative error from $30.6\%$ ($m=10$) to $5.6\%$ ($m=200$) on \textsc{RB2}, $23.8\% \to 5.3\%$ on \textsc{MT-Bench Human}, and $16.0\% \to 3.1\%$ on \textsc{Anthropic HH}.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_natural_and_flooded_showdown.pdf}
+  \includegraphics[width=\textwidth]{figures/fig2_real_diversity_floor_keff_pareto.pdf}
   \vspace{-14pt}
-  \caption{\textbf{Multi-benchmark unsupervised baseline showdown (5-fold CV, 95\% bootstrap CIs).} Across full \textsc{RewardBench~2} ($K=174, N=1{,}753$), \textsc{RewardBench~v1} ($K=52, N=2{,}985$), and \textsc{JudgeBench} ($K=33, N=350$), \texttt{Uniform Mean}, \texttt{Naive SVD}, \texttt{SML}, and \texttt{Factor-EM} collapse under clone and polarity floods, while \texttt{SRB-Spec} maintains high accuracy across both natural and flooded regimes.}
+  \caption{\textbf{Real-LLM diversity floor, centered $K_{\mathrm{eff}}^{\mathrm{var}}$ saturation, and apples-to-apples \texttt{CR-} Pareto frontier.} \textbf{(A)} On full \textsc{RewardBench~2} ($K=174$), random panel sampling matches the exact two-term law $F + A/K$ ($F=0.194$); sampling the strongest/largest (\textsc{Skywork}) family first lowers initial MSE before rising back to the panel floor. \textbf{(B)} Across seven real ecosystems ($K=33$--$174$), centered effective panel size $K_{\mathrm{eff}}^{\mathrm{var}}$ saturates at $2.9$--$11.9$ (vs.\ $K_{\mathrm{eff}}^{\mathrm{var}}=K$ for independent judges). \textbf{(C)} Apples-to-apples \texttt{CR-} clean-vs-flood Pareto frontier across all $8$ clean benchmarks vs.\ $9$ flood regimes: \texttt{CR-HBP-SRB} ($0.726, 0.690$) and \texttt{CR-SRB-Spec} ($0.719, 0.706$) anchor the upper-right Pareto corner, matching \texttt{CR-SVD}/\texttt{CR-Factor-EM} on clean panels ($0.727$--$0.728$) while gaining $+31.3$--$33.3$~pp on floods ($0.373$--$0.377$).}
+  \label{fig:diversity-pareto}
+  \vspace{-6pt}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Real-LLM Diversity--Information floor decomposition (Theorem~\ref{thm:diversity-law}).} Centered $K_{\mathrm{eff}}^{\mathrm{var}}$ saturates at $2.9$--$11.9$; $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ on $6/7$ ecosystems quantifies within-family redundancy; Dark reports items answered correctly by $0\%$ / $<10\%$ of judges (missed by $100\%$ / $>90\%$).}
+\label{tab:diversity-floor}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Ecosystem & $K$ & $N$ & Fam & $F$ & $K_{\mathrm{eff}}^{\mathrm{var}}$ & $\rho_{\mathrm{in}}$ & $\rho_{\mathrm{out}}$ & Dark (0/$<$10\%) \\
+\midrule
+\tabinput{generated/table_exp20_diversity_floor.tex}
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\subsection{Eight-Benchmark Multi-Baseline Evaluation (Raw \& \texttt{CR-} Parity)}
+
+We compare $9$ external unsupervised baselines (\texttt{Uniform Z-Mean}, \texttt{Itemwise Median}, \texttt{Trimmed Mean 20\%}, \texttt{Naive SVD}, \texttt{SML} \citep{parisi2014ranking}, \texttt{Factor-EM}/\texttt{Dawid--Skene EM} \citep{dawid1979maximum}, \texttt{LW-GLS(1)}, factor-targeted \texttt{LW-GLS($\hat a$)} \citep{ledoit2004well}, and \texttt{HC-Bal}) against \texttt{Vanilla RB-Spec}, \texttt{SRB-Spec ($\alpha=1$)}, and our universal parameter-free \texttt{HBP-SRB} ($c_{\mathrm{thr}}=2.5, \tau_0=0.10, \alpha=0.75, T=6$, fixed before running), plus full \texttt{CR-} length-residualized parity across all $24$ regimes (Appendix~\ref{app:exp19-tables}, Table~\ref{tab:app-cr-parity}), and references (\texttt{Oracle-Family Bal}, 5-fold \texttt{Supervised Ridge/Logistic}).
+Every \emph{Label-Free Natural Skew} panel uses zero gold labels and zero synthetic noise (all real checkpoints of the largest family by count plus the alphabetically first checkpoint from each other family).
+Note that \textsc{MT-Bench Real Human} ($K=58$ real models, $N=3{,}355$) directly replaces the single-LLM heuristic \textsc{MT-Bench} stress test (retained in Appendix~\ref{app:exp12-15}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_hbp_srb_showdown.pdf}
+  \vspace{-14pt}
+  \caption{\textbf{Eight-benchmark unsupervised baseline showdown (5-fold CV, 95\% bootstrap CIs).} Across \textsc{RewardBench~2}, \textsc{RewardBench~v1}, \textsc{JudgeBench}, and four real human-preference benchmarks (\textsc{MT-Bench Human}, \textsc{Anthropic HH}, \textsc{OpenAI Summarize}, \textsc{Stanford SHP}), \texttt{Uniform}, \texttt{SVD}, \texttt{SML}, and \texttt{Factor-EM} collapse under floods, while \texttt{HBP-SRB} improves over 1-step \texttt{SRB-Spec} on clean/natural panels while retaining strong flood immunity.}
   \label{fig:main-showdown}
   \vspace{-6pt}
 \end{figure*}
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Held-out 5-fold CV accuracy (raw scores, no length residualization) across four benchmarks and 13 regimes (\texttt{seed=42}).} Bold marks the best shown unsupervised estimator per row; $^\star$ denotes \texttt{MT-Bench} single-LLM + heuristic confounder stress test. Full \texttt{CR-} length-residualized parity across all baselines, 95\% CIs, \texttt{Median/Trimmed/LW-GLS(1)}, and Holm--Bonferroni $p_{\mathrm{Holm}}$ values appear in Appendix~\ref{app:exp19-tables}.}
-\label{tab:main-12baselines}
+\caption{\textbf{Held-out 5-fold CV accuracy (raw scores) across eight real multi-model benchmarks and $24$ regimes (\texttt{seed=42}).} Top block: \textsc{RewardBench~2/v1} and \textsc{JudgeBench}; bottom block: four real human-preference benchmarks from \textsc{Pref-Sets} ($K=58$ real models). Bold marks the best shown unsupervised estimator per row (ties by 3-decimal display). Full \texttt{CR-} parity, $p_{\mathrm{Holm}}$, and ablations appear in Appendix~\ref{app:exp19-tables}.}
+\label{tab:main-24regimes}
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}llccccccccc@{}}
 \toprule
-Bench. & Regime ($K, N$) & Unif.\ & SVD & SML & EM/DS & LW($\hat a$) & HC-Bal & Van.\ RB & \textbf{SRB (Auto/1)} & Ref (OF / Sup) \\
+Bench. & Regime ($K, N$) & Unif.\ & SVD & SML & EM/DS & LW($\hat a$) & HC-Bal & SRB & \textbf{HBP-SRB} & Ref (OF / Sup) \\
 \midrule
-\tabinput{generated/table_raw_rows.tex}
+\tabinput{generated/table_exp20_raw_rows.tex}
+\midrule
+\tabinput{generated/table_exp20_prefsets_rows.tex}
 \bottomrule
 \end{tabular}
 \vspace{-6pt}
 \end{table*}
 
-\subsection{Key Empirical Findings and Honest Tradeoffs}
-
-Figure~\ref{fig:main-showdown}, Table~\ref{tab:main-12baselines}, and the \texttt{CR-} parity table (Appendix~\ref{app:exp19-tables}, Table~\ref{tab:app-cr-parity}) establish five findings:
+\textbf{Five key empirical findings} (Figures~\ref{fig:diversity-pareto}--\ref{fig:main-showdown}, Tables~\ref{tab:main-24regimes} and \ref{tab:app-cr-parity}, Appendix Figure~\ref{fig:ablations}):
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \textbf{Naive \texttt{LW-GLS(1)} collapses, while factor-targeted \texttt{LW-GLS($\hat a$)} algebraically tracks \texttt{Vanilla RB-Spec} and trails \texttt{SRB-Spec}:} Naive $\widehat\Sigma_{\mathrm{LW}}^{-1}\mathbf{1}$ collapses to $0.289$ on \textsc{RB2 Full Natural} ($p_{\mathrm{Holm}}=5.2\times 10^{-142}$ vs.\ \texttt{SRB-Spec}) and $0.564$ on \textsc{RB1 Full Natural} ($p_{\mathrm{Holm}}=1.4\times 10^{-158}$). Because $\widehat\Sigma_{\mathrm{sample}}^{-1}(\frac{1}{n}\widetilde{C}^\top z_0) \propto v_0$ up to scalar scaling and clipping, plug-in \texttt{LW-GLS($\hat a$)} closely tracks \texttt{Vanilla RB-Spec} up to shrinkage ($0.726$ on \textsc{RB2 Full}, $0.641$ on \textsc{RB2 WeakClone}, $0.843$ on \textsc{RB1 Full}), and Stage-2 \texttt{SRB-Spec ($\alpha=1$)} significantly outperforms both ($0.759$, $p_{\mathrm{Holm}}=5.5\times 10^{-6}$; $0.665$, $p_{\mathrm{Holm}}=6.8\times 10^{-4}$; $0.883$, $p_{\mathrm{Holm}}=6.2\times 10^{-20}$).
-\item \textbf{Classical spectral/EM baselines fail under floods (both raw and \texttt{CR-}), while \texttt{SRB-Spec} / \texttt{CR-SRB-Spec} stays immune:} Under \textsc{RB2 WeakClone}, \textsc{RB2 PolarityFlood}, and \textsc{RB1 AdvFlood}, raw \texttt{Uniform}, \texttt{SVD}, \texttt{SML}, and \texttt{Factor-EM} drop to $0.166$--$0.721$, whereas \texttt{SRB-Spec ($\alpha=1$)} achieves $0.665$, $0.682$, and $0.894$ ($p_{\mathrm{Holm}} \le 1.5\times 10^{-64}$ vs.\ all four). Under full \texttt{CR-} length-residualized parity (Table~\ref{tab:app-cr-parity}), \texttt{CR-SRB-Spec} again leads every flood regime ($0.708$, $0.725$, $0.905$; $p_{\mathrm{Holm}} \le 6.9\times 10^{-85}$ vs.\ \texttt{CR-Uniform/SVD/SML/EM}, and beats \texttt{CR-HC-Bal} on \textsc{RB2} floods, $p_{\mathrm{Holm}} \le 3.9\times 10^{-3}$).
-\item \textbf{Honest robustness-vs-efficiency tradeoff on clean/natural panels:} On \textsc{RB2 Full Natural} ($K=174$) and label-free \textsc{RB2 Natural Skew} ($K=82$), \texttt{SRB-Spec (Auto)} ($0.765 / 0.791$) and \texttt{CR-SRB-Spec} ($0.778 / 0.799$) sit within $0.1$--$0.9$~pp of \texttt{SVD/SML} ($0.766 / 0.794$ raw; $0.786 / 0.800$ \texttt{CR-}). On clean \textsc{RB1 Full Natural} ($K=52$), where the largest model family is also among the strongest, \texttt{Factor-EM} ($0.932$ raw, $0.930$ \texttt{CR-}) and \texttt{SML} ($0.917$) beat \texttt{SRB-Spec} ($0.883$ raw, $0.907$ \texttt{CR-}) and \texttt{Oracle-Family Bal} ($0.874$), trading $\approx 2$--$3$~pp on quality-aligned clean clusters for $+37$--$43$~pp flood protection.
-\item \textbf{Elite-minority diagnostic on \textsc{JudgeBench}:} On \textsc{JudgeBench GPT-4o}, \texttt{SRB-Spec} and \texttt{HC-Bal} remain flat at $0.689$--$0.709$ across clean and flooded regimes (while \texttt{SVD/SML} drop to $0.346$ raw [$p_{\mathrm{Holm}}=4.7\times 10^{-11}$] and $0.320$ \texttt{CR-} [$p_{\mathrm{Holm}} \le 7.9\times 10^{-14}$] under \textsc{AdvFlood}), yet trail the singleton elite \texttt{o1-preview} ($0.830$ half-tie / $0.754$ strict decisive). Figure~\ref{fig:ablations}(C) explains why: \texttt{o1-preview} has mean correlation $0.297$ with the other $32$ judges---\emph{below} the panel mean ($0.317$) and far below \texttt{Skywork-27B} ($0.402$). Conversely, on \textsc{JudgeBench Claude-3.5} ($K=5$), where all single judges are weak (best $0.615$ half-tie / $0.519$ strict), \texttt{SRB-Spec ($\alpha=1$)} reaches $0.626$, exceeding every single judge and 5-fold \texttt{Supervised Logistic} ($0.600$).
-\item \textbf{Calibration, partial proxies, and \textsc{SummEval}:} On \textsc{SummEval}, prompt copying ($0.485$) defeats lexical prompt--response TVD-MI ($0.328$), while \texttt{RB-Spec} reaches $+0.689$ Wild / $+0.703$ Adv-Flood item Spearman; $m=20$ anchor articles close severity bias ($-1.104 \to +0.007$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$); partial proxies obey $(1-r^2)c^2v_W$ within $0.022$ across $500$ reps; rank-$r$ leakage incurs $0/10{,}500$ violations (Appendix~\ref{app:exp12-15}).
+\item \textbf{Zero-synthetic wins on real human-preference Natural Skew and \textsc{Summarize}:} Without any synthetic flood injection, \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} significantly outperforms both \texttt{SVD} and \texttt{Factor-EM} on real human label-free family-skew panels: \textsc{Anthropic HH Natural Skew} ($N=8{,}679$: raw $0.635$ vs.\ \texttt{SVD} $0.623$ [$p_{\mathrm{Holm}}=4.6\times 10^{-6}$] and \texttt{EM} $0.595$ [$1.7\times 10^{-26}$]; \texttt{CR-} $0.648$ vs.\ $0.622$ [$5.2\times 10^{-17}$] and $0.611$ [$1.9\times 10^{-22}$]), \textsc{OpenAI Summarize Natural Skew} ($N=9{,}000$: length confounding depresses all raw spectral methods---raw \texttt{HBP-SRB} $0.558$ vs.\ \texttt{Uniform} $0.639$---whereas \texttt{CR-HBP-SRB} jumps $+8.0$~pp to $0.638$, beating \texttt{CR-SVD} $0.610$ [$1.0\times 10^{-14}$] and \texttt{CR-EM} $0.627$ [$7.9\times 10^{-8}$] while trailing \texttt{CR-Uniform} $0.649$), \textsc{OpenAI Summarize Full} (\texttt{CR-} $0.693$ vs.\ \texttt{CR-SVD} $0.685$ and \texttt{CR-EM} $0.687$, $p_{\mathrm{Holm}}=0.023$), \textsc{MT-Bench Human Natural Skew} ($0.712$ vs.\ $0.703$, $p_{\mathrm{Holm}}\le 0.049$), \textsc{JB-GPT4o Natural Skew} (\texttt{CR-} $0.734$ vs.\ $0.711$, $p_{\mathrm{Holm}}=0.046$), and \textsc{RB2 Full} ($0.762$ vs.\ \texttt{EM} $0.735$, $p_{\mathrm{Holm}}=7.1\times 10^{-5}$).
+\item \textbf{\texttt{HBP-SRB} vs.\ 1-step \texttt{SRB-Spec} on the Pareto frontier (Theorem~\ref{thm:hbp-blue}):} Averaged across all $8$ clean/natural benchmarks, \texttt{HBP-SRB} lifts 1-step \texttt{SRB-Spec} from $0.712$ to $0.718$ (raw) and $0.719$ to $0.726$ (\texttt{CR-}), matching \texttt{CR-SVD} ($0.727$) and \texttt{CR-EM} ($0.728$) within $0.1$--$0.2$~pp while beating \texttt{CR-HC-Bal} ($0.706$) by $+2.0$~pp (Figure~\ref{fig:diversity-pareto}(C)). On clean \textsc{RB1 Full}, \texttt{HBP-SRB} jumps $+1.7$~pp over \texttt{SRB-Spec} ($0.883 \to 0.901$ raw; $0.907 \to 0.913$ \texttt{CR-}). Conversely, across the $9$ flood regimes, 1-step \texttt{SRB-Spec} edges out \texttt{HBP-SRB} by $1.3$--$1.6$~pp mean flood accuracy (\texttt{CR-} $0.706$ vs.\ $0.690$, including $0.698$ vs.\ $0.639$ on \textsc{RB2 WeakClone}) because soft-thresholding shrinks moderate clone correlations ($\mathcal{T}_\lambda(\rho) < \rho$). Thus \texttt{SRB-Spec} and \texttt{HBP-SRB} jointly trace the upper-right Pareto frontier.
+\item \textbf{Catastrophic flood immunity across all ecosystems (raw \& \texttt{CR-}):} Under \textsc{RB2 WeakClone/PolarityFlood}, \textsc{RB1 AdvFlood}, \textsc{JB-GPT4o AdvFlood}, and all four \textsc{Pref-Sets AdvFlood} regimes, \texttt{SVD}, \texttt{SML}, and \texttt{Factor-EM} collapse to $0.119$--$0.477$, whereas \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} holds $0.565$--$0.893$ ($p_{\mathrm{Holm}} \le 3.9\times 10^{-19}$ raw and $\le 5.8\times 10^{-18}$ \texttt{CR-} vs.\ \texttt{SVD}/\texttt{EM} on every adversarial flood). On \textsc{JB-GPT4o WeakClone}, cloning judge~0 (\textsc{Claude-3.5-Sonnet}, a strong judge) naturally lifts \texttt{SVD}/\texttt{EM} ($0.763/0.749$), whereas inverting it (\textsc{AdvFlood}) drops \texttt{SVD}/\texttt{EM} to $0.234/0.246$ vs.\ \texttt{CR-HBP-SRB} $0.689$ ($p_{\mathrm{Holm}} \le 5.8\times 10^{-18}$).
+\item \textbf{Elite-minority diagnostic on \textsc{JudgeBench} (Theorem~\ref{thm:identifiability}(4)):} On \textsc{JB-GPT4o}, \texttt{o1-preview} ($0.830$ half-tie / $0.754$ strict) has below-average panel correlation ($0.297$ vs.\ panel mean $0.317$, Appendix Figure~\ref{fig:ablations}(C)), making it unidentifiable from covariance alone; conversely, on \textsc{JB-Claude35} ($K=5$), \texttt{SRB-Spec} ($0.626$) and \texttt{CR-HBP-SRB} ($0.619$) exceed the best single judge ($0.615$) and 5-fold \texttt{Supervised Logistic} ($0.600$).
+\item \textbf{Iteration tradeoff, threshold floor, speed, and \textsc{SummEval}:} Appendix Figure~\ref{fig:ablations}(A) shows that increasing $T \in \{1,2,4,6,10\}$ steadily lifts clean \textsc{RB1 Full} ($0.873 \to 0.906$) and \textsc{RB2 Full} ($0.751 \to 0.764$) while slightly easing \textsc{RB2 PolarityFlood} ($0.719 \to 0.686$), making $T=6$ a balanced operating point. Across the $20$ large-$n$ regimes, $c_{\mathrm{thr}}\sqrt{(\log K)/n}$ lies below $0.15$ so the $0.15$ floor governs $\lambda$ (whereas the universal scaling activates on small-$n$ \textsc{JudgeBench}). At $K=174$, \texttt{HBP-SRB} fits in $209.1$~ms---$2\times$ faster than \texttt{Factor-EM} ($416.9$~ms) and faster than \texttt{HC-Bal} ($223.9$~ms). \textsc{SummEval} prompt copying, $m$-anchor calibration ($\mathrm{ICC(A,1)}: 0.334 \to 0.644$), partial-proxy checks, and rank-$r$ DK ($0/10{,}500$ violations) appear in Appendix~\ref{app:exp12-15}.
 \end{enumerate}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig2_ablations_power_p_and_sample_n.pdf}
-  \vspace{-14pt}
-  \caption{\textbf{Ablations and elite-minority diagnostic.} \textbf{(A)} Power-$p$ tradeoff (Thm.~\ref{thm:unsupervised-1F}): $p=1$ leaks cross-family mass and collapses on \textsc{RB2 PolarityFlood} ($0.168$), while $p \in [4,12]$ stays stable. \textbf{(B)} Empirical small-$n$ stability at $K=174$: \texttt{SRB-Spec} holds $0.746$ at $n=25$, outperforming \texttt{LW-GLS($\hat a$)} ($0.717$) and \texttt{LW-GLS(1)} ($0.285$). \textbf{(C)} \textsc{JudgeBench} elite-minority diagnostic: \texttt{o1-preview} ($83.0\%$ half-tie / $75.4\%$ strict) has below-average panel correlation ($0.297$ vs.\ $0.317$).}
-  \label{fig:ablations}
-  \vspace{-6pt}
-\end{figure*}
-
-\subsection{Hyperparameter Sensitivity, Small-$n$ Stability, and Runtime}
-
-Figure~\ref{fig:ablations}(A--B) and Appendix~\ref{app:exp19-tables} show: across $p \in [4,12]$, accuracy varies by $0.0125$ on \textsc{RB2 Full Natural} ($0.7530$--$0.7655$), $0.0234$ on \textsc{RB1 Full Natural} ($0.8764$--$0.8998$), and $<0.003$ on \textsc{JB-GPT4o}; across $\tau_0 \in \{0.05, 0.15, 0.30, 0.50\}$ and collinear guard $\mathrm{ON/OFF}$, \textsc{RB2 Full Natural} varies by $<0.006$. At $K=174$, \texttt{SRB-Spec} fits in $97.4$~ms (vs.\ \texttt{Factor-EM} $184.4$~ms, \texttt{HC-Bal} $106.95$~ms).

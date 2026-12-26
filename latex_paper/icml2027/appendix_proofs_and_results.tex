@@ -18,55 +18,61 @@ $\sum_{j=1}^K w_j (\sum_{i=1}^N Z_{ij} z_i)^2 = \sum_{i=1}^N \sum_{k=1}^N z_i (\
 \subsection{Theorem~\ref{thm:split-sample} (Two-Axis Hoeffding and Split-Sample Allocation)}
 For fixed $h_j \in [0,1]$, $\widehat\Delta_c(h_j) = \frac{1}{n}\sum_{i=1}^n h_j(U_i,V_i) - \frac{1}{n}\sum_{i=1}^n h_j(\widetilde U_i, \widetilde V_i)$ sums $2n$ independent variables each of range $1/n$; the sum of squared ranges is $2n(1/n)^2 = 2/n$, so Hoeffding gives $\Prob(|\widehat\Delta_c(h_j)-\Delta_c(h_j)|>\eta) \le 2\exp(-2\eta^2/(2/n)) = 2e^{-n\eta^2}$. A union bound over $K$ critics gives the in-sample bound. With disjoint splits $(n_{\mathrm{sel}}, n_{\mathrm{eval}})$, on the selection good event $|\widehat\Delta^{\mathrm{sel}}(h_j)-\Delta(h_j)|\le\eta_{\mathrm{sel}}$ for all $j$, the selected critic satisfies $\Delta(h_{\hat j_K}) \ge \hat\tau^{\max}_K - 2\eta_{\mathrm{sel}}$, and conditioning on $(H, \hat j_K)$ applies Hoeffding once on $n_{\mathrm{eval}}$ with zero evaluation selection bias. Balancing $K^{-1/\beta} \asymp \sqrt{(\log K)/(B/K)}$ solves $K^{(\beta+2)/\beta} \asymp B/\log B$, giving $K^\star(B) \asymp (B/\log B)^{\beta/(\beta+2)}$.
 
-\subsection{Propositions~\ref{prop:equicorr-floor} and \ref{prop:clone-hijack} (Equicorrelated Floor and Clone Hijacking)}
-By bilinearity, $\Var(\bar S_K) = \frac{1}{K^2}(K\sigma^2 + K(K-1)\rho_K\sigma^2) = \sigma^2(\frac{1-\rho_K}{K} + \rho_K) \to \sigma^2\rho_0$. Under Assumption~\ref{asm:hierarchical} with $F=2$, $\Var(\bar S^{\mathrm{unif}}_{K_1,K_2}) = (K_1^2\tau_1^2 + K_1\sigma_1^2 + K_2^2\tau_2^2 + K_2\sigma_2^2)/(K_1+K_2)^2 \to \tau_1^2$ as $K_1 \to \infty$, while weights $1/(FK_f)$ yield $\frac{1}{F^2}\sum_{f=1}^F (\tau_f^2 + \sigma_f^2/K_f) \le B/F$.
+\subsection{Proposition~\ref{prop:clone-hijack} (Clone Hijacking vs.\ Oracle Family Balancing)}
+Under Assumption~\ref{asm:hierarchical} with $a_f \equiv 1$ and $F=2$, $\Var(\bar S^{\mathrm{unif}}_{K_1,K_2}) = (K_1^2\tau_1^2 + K_1\sigma_1^2 + K_2^2\tau_2^2 + K_2\sigma_2^2)/(K_1+K_2)^2 \to \tau_1^2$ as $K_1 \to \infty$, while weights $1/(FK_f)$ yield $\frac{1}{F^2}\sum_{f=1}^F (\tau_f^2 + \sigma_f^2/K_f) \le B/F$.
 
 \subsection{Theorem~\ref{thm:unsupervised-1F} (Unsupervised Power-$p$ Recovery and $O(1/F)$ Bound, T2)}
 Splitting $m_j(p) = \sum_{j' \in \mathcal{G}_f}|R_{jj'}|^p + \sum_{j' \notin \mathcal{G}_f}|R_{jj'}|^p$ with $|R_{jj}|=1$, $\rho_w \le |R_{jj'}| \le 1$ inside $\mathcal{G}_f$, and $|R_{jj'}| \le \varepsilon_b$ across families gives $1+(K_f-1)\rho_w^p \le m_j(p) \le K_f + (K-K_f)\varepsilon_b^p$. When $c_{\mathrm{lo}}K_f \le m_j \le c_{\mathrm{hi}}K_f$, each family satisfies $\sum_{j\in\mathcal{G}_f} m_j^{-1} \in [c_{\mathrm{hi}}^{-1}, c_{\mathrm{lo}}^{-1}]$, so $Z_{\mathrm{norm}} \ge F c_{\mathrm{hi}}^{-1}$ and $W_f := \sum_{j\in\mathcal{G}_f} w_j \le (c_{\mathrm{hi}}/c_{\mathrm{lo}})/F$. Since $w_j \ge 0$ implies $\sum_{j\in\mathcal{G}_f} w_j^2 \le W_f^2$, $\Var(\sum_j w_j S_j) \le \sum_f W_f^2(\tau_f^2 + \sigma_f^2) \le (c_{\mathrm{hi}}/c_{\mathrm{lo}})^2 B/F$.
 
-\subsection{Theorems~\ref{thm:lipschitz}, \ref{thm:sign-recovery}, and \ref{thm:identifiability} (T3, T4, Calibration, Confounders, DK, T5)}
+\subsection{Theorems~\ref{thm:lipschitz}, \ref{thm:hbp-blue}, \ref{thm:hbp-softthr}, \ref{thm:diversity-law}, and \ref{thm:identifiability} (T3--T8)}
 \textbf{T3:} Induction on $p$: $||x|^{k+1}-|y|^{k+1}| \le |x|\cdot||x|^k-|y|^k| + ||x|-|y||\cdot|y|^k \le (k+1)|x-y|$ for $|x|,|y|\le 1$; summing over $K$ entries gives $pK\varepsilon_R$, and $|\widehat m_j^{-1}-m_j^{-1}| = |m_j-\widehat m_j|/(\widehat m_j m_j) \le pK\varepsilon_R/m_{\mathrm{lo}}^2$.
 \textbf{T4:} Each honest family contributes $\ge K_f(c_{\mathrm{hi}}K_f)^{-1}a_h = a_h/c_{\mathrm{hi}}$ and each adversarial family contributes $\ge -a_a/c_{\mathrm{lo}}$, independent of $K_f$, so $\sum_j m_j^{-1} a_j \ge F_h(a_h/c_{\mathrm{hi}}) - F_a(a_a/c_{\mathrm{lo}}) > 0$.
-\textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Summing top-$r$ Rayleigh quotients under trace perturbation $r\varepsilon$ gives $(\lambda_r - \lambda_{r+1})\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
+\textbf{T6 (Exact Hierarchical BLUE \& Strict Dominance):} For family $f$ with $\Sigma_{E,f} = \psi_f((1-\rho_f)I_{K_f} + \rho_f\mathbf{1}\mathbf{1}^\top)$ ($\psi_f > 0, \rho_f \in [0, 1)$), $\Sigma_{E,f} \succ 0$ and every row sums to $\psi_f(1 + (K_f-1)\rho_f) = \psi_f m_f^\star$, so $\Sigma_{E,f}^{-1}\mathbf{1} = (\psi_f m_f^\star)^{-1}\mathbf{1}$. For \emph{any} unbiased per-judge weight vector $w \in \R^K$ ($w^\top a = 1$), Cauchy--Schwarz in the $\Sigma_E$-inner product gives $1 = (w^\top a)^2 = (\langle \Sigma_E^{1/2} w, \Sigma_E^{-1/2} a\rangle)^2 \le (w^\top \Sigma_E w)(a^\top \Sigma_E^{-1} a)$, attaining equality uniquely at $w^\star = (\Sigma_E^{-1} a)/(a^\top \Sigma_E^{-1} a)$, i.e., constant within each family with $w_j^\star \propto a_f / (\psi_f m_f^\star)$ and minimum variance $(a^\top \Sigma_E^{-1} a)^{-1} = (\sum_{f=1}^F K_f a_f^2 / (\psi_f m_f^\star))^{-1}$. Equivalently, any family-level unbiased estimator $u \in \R^F$ obeys $1 \le (\sum_f a_f^2/V_f)(\sum_f u_f^2 V_f)$ with $V_f = \psi_f m_f^\star / K_f$; by the Cauchy--Schwarz equality condition, equality holds iff $u_f \propto a_f / V_f$ across active families ($a_f \neq 0$), so \texttt{Factor-EM} ($u_f^{\mathrm{ind}} \propto K_f a_f / \psi_f$) is strictly suboptimal whenever $m_f^\star$ is non-constant across active families, and hard $1/K_f$ balancing ($u_f^{\mathrm{bal}} \propto a_f / \psi_f$) is strictly suboptimal whenever $m_f^\star / K_f$ is non-constant across active families. For $F=2$, direct algebraic expansion yields explicit positive gaps $\mathcal{I}\cdot\Var(\widehat Z^{\mathrm{ind}}) - 1 = \frac{(K_1 a_1^2/\psi_1)(K_2 a_2^2/\psi_2)(m_1 - m_2)^2}{m_1 m_2 D^2} > 0$ and $\mathcal{I}\cdot\Var(\widehat Z^{\mathrm{bal}}) - 1 = \frac{(a_1^2/\psi_1)(a_2^2/\psi_2)(m_1 K_2 - m_2 K_1)^2}{m_1 m_2 K_1 K_2 B^2} > 0$.
+\textbf{T7 (Soft-Thresholded \texttt{HBP-SRB} Zero Leakage):} Since $|r| \le \lambda \Rightarrow \max(|r|-\lambda, 0) = 0$, every cross-family term vanishes identically on $\{|\widehat R_{\mathrm{res},jj'}| \le \lambda\}$, leaving $\widehat m_{\mathrm{eff},j}(\lambda) = 1 + \sum_{j' \in \mathcal{G}_f \setminus \{j\}} \mathcal{T}_\lambda(\widehat R_{\mathrm{res},jj'})$. Since $r \mapsto \max(|r|-\lambda, 0)$ is $1$-Lipschitz, $\mathcal{T}_\lambda$ is $(1-\lambda)^{-1}$-Lipschitz, so summing over the $K_f - 1$ within-family peers gives $|\widehat m_{\mathrm{eff},j}(\lambda) - m_{\mathrm{eff},j}(\lambda)| \le (K_f - 1)\varepsilon_R / (1-\lambda)$.
+\textbf{T8 (Diversity--Information Law \& Non-Identifiability):} For $0 \le F \le \sigma^2$, $(\sigma^2 - F)/K$ is nonnegative, decreasing in $K$, and $\to 0$, giving $\mathrm{MSE}(K) \ge F$, $K_{\mathrm{eff}}(K) \le \sigma^2/F$, and $K_{\mathrm{eff}}(K) \to \sigma^2/F$. Orthogonality $\langle \hat g - g_{\mathrm{vis}}, g_{\mathrm{dark}}\rangle = 0$ yields $\|\hat g - (g_{\mathrm{vis}} + g_{\mathrm{dark}})\|_2^2 = \|\hat g - g_{\mathrm{vis}}\|_2^2 + \|g_{\mathrm{dark}}\|_2^2 \ge \|g_{\mathrm{dark}}\|_2^2$. Finally, $a_B^2 + b_B^2 = (1-\omega)\sigma_{\mathrm{sh}}^2 + \omega\sigma_{\mathrm{sh}}^2 = \sigma_{\mathrm{sh}}^2 = a_A^2 + b_A^2$, proving identical variance and pairwise covariance despite $F_A = 0 < \omega\sigma_{\mathrm{sh}}^2 = F_B$.
+\textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Let $U, \widehat U \in \R^{K \times r}$ be orthonormal top-$r$ bases of $M, \widehat M$ with $\|\widehat M - M\|_{\mathrm{op}} \le \varepsilon$ and eigengap $g = \lambda_r - \lambda_{r+1} > 0$. Since $\mathrm{tr}(\widehat U^\top M \widehat U) \le \lambda_1 + \dots + \lambda_r - g\,\mathrm{tr}(\widehat U^\top U_\perp U_\perp^\top \widehat U) = \sum_{k=1}^r \lambda_k - g\sum_{k=1}^r \sin^2\theta_k$ while $|\mathrm{tr}(\widehat U^\top (\widehat M - M)\widehat U)| \le r\varepsilon$ and $|\mathrm{tr}(U^\top(\widehat M - M)U)| \le r\varepsilon$, we obtain $g\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
 
-\section{Extended Multi-Baseline Tables: \texttt{CR-} Parity, Full CIs, and Ablations}
+\clearpage
+\section{Extended Multi-Baseline Tables: Full 24-Regime \texttt{CR-} Parity and Ablations}
 \label{app:exp19-tables}
-
-\begin{table}[h]
-\centering
-\caption{\textbf{Length-residualized (\texttt{CR-}) apples-to-apples baseline parity across all 13 regimes (\texttt{seed=42}).} Every method receives identical train-only OLS length orthogonalization. Bold marks the top unsupervised estimator per row.}
-\label{tab:app-cr-parity}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}llccccccccc@{}}
-\toprule
-Bench. & Regime ($K, N$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR-HC & CR-RB & \textbf{CR-SRB} & $p_{\mathrm{Holm}}$ (vs Unif/SML) \\
-\midrule
-\tabinput{generated/table_cr_rows.tex}
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{\textbf{Additional baselines (\texttt{Median}, \texttt{Trimmed 20\%}, naive \texttt{LW-GLS(1)}) and $95\%$ cluster-bootstrap CIs for \texttt{SRB-Spec} and \texttt{CR-SRB-Spec}.}}
-\label{tab:app-cis}
-\scriptsize
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{@{}llccccc@{}}
-\toprule
-Bench. & Regime & Median & Trimmed & LW-GLS(1) & SRB-Spec ($\alpha=1$) [95\% CI] & CR-SRB-Spec [95\% CI] \\
-\midrule
-\tabinput{generated/table_ci_rows.tex}
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Complete ablations (\texttt{seed=42}):} Power-$p$ sweep, $\tau_0$ \& collinear-guard sensitivity, small-$n$ stability on \textsc{RB2 Full Natural} ($K=174$, 10 reps), and runtime scaling (ms/fit).}
+\caption{\textbf{Length-residualized (\texttt{CR-}) apples-to-apples baseline parity across all 24 regimes (\texttt{seed=42}).} Every method receives identical train-only OLS length orthogonalization. Bold marks the top unsupervised estimator per row (ties by 3-decimal display); $p_{\mathrm{Holm}}$ compares \texttt{CR-HBP-SRB} against \texttt{CR-SVD} / \texttt{CR-EM} ($^\dagger$ indicates the baseline significantly exceeded \texttt{CR-HBP-SRB}).}
+\label{tab:app-cr-parity}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llccccccccc@{}}
+\toprule
+Bench. & Regime ($K$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR-HC & CR-SRB & \textbf{CR-HBP} & $p_{\mathrm{Holm}}$ (vs SVD/EM) \\
+\midrule
+\tabinput{generated/table_exp20_cr_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_ablations_and_elite_minority.pdf}
+  \vspace{-10pt}
+  \caption{\textbf{Convergence, real-LLM anchor calibration, and elite-minority diagnostic.} \textbf{(A)} Increasing Stage-2 iterations $T \in [1, 10]$ steadily lifts clean \textsc{RB1}/\textsc{RB2} accuracy while slightly easing \textsc{RB2 PolarityFlood} ($0.719 \to 0.686$). \textbf{(B)} Real-LLM human anchor floor estimation obeys the $O(m^{-1/2})$ rate across \textsc{RB2}, \textsc{MT-Bench Human}, \textsc{Anthropic HH}, and \textsc{Summarize}. \textbf{(C)} \textsc{JudgeBench} elite-minority limit: \texttt{o1-preview} ($83.0\%$) has below-average panel correlation ($0.297$ vs.\ $0.317$).}
+  \label{fig:ablations}
+\end{figure}
+
+\begin{table}[ht!]
+\centering
+\caption{\textbf{Runtime scaling at $K=174$ (\textsc{RB2 Full}, $n=5{,}608$ training rows) and power-$p$, $\tau_0$/guard, and small-$n$ ablations (\texttt{seed=42}).}}
 \label{tab:app-ablations}
 \scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method (\textsc{RB2}, $K=174$) & $K$ & Train rows & Median fit time \\
+\midrule
+\tabinput{generated/table_exp20_runtime.tex}
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Power-$p$ Regime & $p=1$ & $p=2$ & $p=4$ & $p=6$ & $p=8$ & $p=12$ & $p=16$ \\
@@ -91,26 +97,14 @@ WeakClone (Guard ON) & 0.6646 & 0.6646 & 0.6646 & 0.6731 & \texttt{LW-GLS (1)} &
 WeakClone (Guard OFF) & 0.6629 & 0.6629 & 0.6623 & 0.6709 & \texttt{Factor-EM} & 0.737 & 0.727 & 0.726 & 0.736 & 0.735 & 0.732 \\
 \bottomrule
 \end{tabular}
-\vspace{4pt}
-
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Runtime (ms/fit on \textsc{RB2}) & $K=10$ & $K=25$ & $K=50$ & $K=100$ & $K=174$ \\
-\midrule
-\texttt{SRB-Spec} & 3.22 & 4.44 & 18.58 & 74.22 & 97.40 \\
-\texttt{Factor-EM} & 11.36 & 35.52 & 59.63 & 139.89 & 184.38 \\
-\texttt{HC-Bal} & 4.21 & 12.77 & 17.98 & 27.60 & 106.95 \\
-\texttt{SML (Parisi)} & 0.37 & 3.36 & 2.38 & 11.50 & 60.05 \\
-\texttt{LW-GLS ($\hat a$)} & 1.81 & 4.77 & 9.83 & 55.63 & 75.32 \\
-\bottomrule
-\end{tabular}
 \end{table}
 
 \clearpage
-\section{Controlled Verification, \textsc{SummEval} Calibration, Partial Proxies, and Rank-$r$ DK}
+\section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}
 \label{app:exp12-15}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Single-LLM \textsc{MT-Bench} Heuristic Confounder Stress Test ($K=17$, $N=2{,}575$, $80$ questions):} Explicitly distinct from our $58$-model \textsc{MT-Bench Real Human} evaluation above, pairing \textsc{GPT-4} with $16$ handcrafted verbosity/lexical/inverted heuristic features tests extreme feature-confounder resilience: \texttt{SRB-Spec} reaches $0.777$ raw / $0.750$ \texttt{CR-} vs.\ \texttt{Uniform} ($0.682/0.539$) and \texttt{Naive SVD} ($0.707/0.623$, $p_{\mathrm{Holm}} \le 1.2\times 10^{-7}$).
 \item \textbf{Controlled synthetic scaling ($500$ reps):} Verified $\mathrm{Beta}(1,\beta)$ power-law slopes ($1.960, 0.987, 0.491, 0.246$, $R^2\ge 0.997$), split-sample null bias ($+0.006\,[-0.006, +0.018]$, $p=0.448$, interior $K^\star=8$), local elasticity ($0.499$ at $\rho=0$ to $0.016$ at $\rho=0.8$), and asymmetric Huber median shift ($-\sqrt{\pi/2}\sigma\delta$).
 \item \textbf{\textsc{SummEval} ($100$ articles $\times 16$ systems):} Prompt copying ($0.485$) outscores the best summarizer ($0.328$) under lexical prompt--response TVD-MI, while \texttt{RB-Spec} reaches $+0.689\,[0.659, 0.718]$ Wild ($K=38$) and $+0.703\,[0.673, 0.732]$ Adv-Flood ($67\%$ raw adversaries) item Spearman vs.\ Uniform Mean ($0.515 / -0.201$) and Naive SVD ($0.497 / -0.500$, $p \le 4.4\times 10^{-18}$).
 \item \textbf{Affine calibration \& confounders:} On \textsc{SummEval} ($200$ splits), $m=20$ anchor articles cut MAE ($1.130 \to 0.370$, $p=4.27\times 10^{-18}$ at $m=10$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$ vs.\ $\mathrm{ICC(C,1)}=0.647$). Under universal length confounders ($c=2$), \texttt{CR-RB-Spec} holds $0.577$ on \textsc{SummEval} vs.\ $0.276$ Vanilla \texttt{RB-Spec} ($p=1.72\times 10^{-12}$).

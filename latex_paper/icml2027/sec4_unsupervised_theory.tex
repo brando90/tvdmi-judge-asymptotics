@@ -1,35 +1,35 @@
-\section{Hierarchical Dependence, Unsupervised \texttt{SRB-Spec} Theory, and Identifiability Limits}
+\section{Hierarchical Dependence, Exact \texttt{HBP-SRB} BLUE Theory, and Identifiability Limits}
 \label{sec:unsupervised}
 
-Real judge ecosystems mix $F$ distinct model families with highly skewed multiplicities $K_1,\dots,K_F$ (e.g., dozens of fine-tuned Llama-3 or Qwen checkpoints alongside singleton frontier models).
+Real judge ecosystems mix $F$ distinct model families with highly skewed multiplicities $K_1,\dots,K_F$ (e.g., dozens of fine-tuned Llama-3, Qwen, or Skywork checkpoints alongside singleton frontier models).
 
-\begin{assumption}[Hierarchical random-effects judge panel]
+\begin{assumption}[Hierarchical random-effects factor panel]
 \label{asm:hierarchical}
-Each judge $j \in \mathcal{G}_f$ in family $f \in \{1,\dots,F\}$ ($|\mathcal{G}_f| = K_f \ge 1$) satisfies $S_j = \mu + u_f + e_j$, with centered mutually independent family effects $\Var(u_f) = \tau_f^2$ and idiosyncratic errors $\Var(e_j) = \sigma_f^2$, uniformly bounded by $\tau_f^2 + \sigma_f^2 \le B$.
+Each judge $j \in \mathcal{G}_f$ in family $f \in \{1,\dots,F\}$ ($|\mathcal{G}_f| = K_f \ge 1$) satisfies $S_j = a_f Z + u_f + e_j$ (or $S_j = \mu + u_f + e_j$ when $a_f \equiv 1$), with centered mutually independent family effects $\Var(u_f) = \tau_f^2$, idiosyncratic errors $\Var(e_j) = \sigma_f^2$, residual variance $\psi_f := \tau_f^2 + \sigma_f^2 \le B$, and within-family residual correlation $\rho_f := \tau_f^2 / \psi_f \in [0, 1)$.
 \end{assumption}
 
 \begin{proposition}[Clone hijacking vs.\ oracle family balancing]
 \label{prop:clone-hijack}
-Under Assumption~\ref{asm:hierarchical} with $F=2$, uniform averaging gives
+Under Assumption~\ref{asm:hierarchical} with $a_f \equiv 1$ and $F=2$, uniform averaging gives
 $\Var(\bar S^{\mathrm{unif}}_{K_1,K_2}) = (K_1^2\tau_1^2 + K_1\sigma_1^2 + K_2^2\tau_2^2 + K_2\sigma_2^2)/(K_1+K_2)^2 \to \tau_1^2$ as $K_1 \to \infty$, strictly worsening error whenever $\tau_1^2 > \Var(\bar S^{\mathrm{unif}}_{1,K_2})$.
 Conversely, known-family weights $1/(FK_f)$ yield $\Var(\bar S^{\mathrm{bal}}) \le B/F \to 0$.
 \end{proposition}
 
-\subsection{Unsupervised Power-$p$ Recovery and Stability}
+\subsection{Stage~1: Unsupervised Power-$p$ Recovery, Stability, and Flood-Safe Sign Orientation}
 
 In practice, family partitions $\mathcal{G}_f$ are unknown.
-We close the gap between oracle known-family $1/F$ recovery and unsupervised estimation via the power-$p$ redundancy mass $m_j(p) := \sum_{j'=1}^K |R_{jj'}|^p$.
+Stage~1 (\texttt{RB-Spec}) isolates family multiplicities via the unsupervised power-$p$ redundancy mass $m_j(p) := \sum_{j'=1}^K |R_{jj'}|^p$.
 
 \begin{theorem}[Unsupervised power-$p$ recovery and $O(1/F)$ variance bound (T2)]
 \label{thm:unsupervised-1F}
-Let $\mathrm{fam}: \{1,\dots,K\}\to\{1,\dots,F\}$ partition judges into families of sizes $K_f \ge 1$, and let $R \in [-1,1]^{K\times K}$ satisfy $|R_{jj}|=1$, within-family residual correlation $\rho_w \le |R_{jj'}| \le 1$ ($0 \le \rho_w \le 1$), and cross-family correlation $|R_{jj'}| \le \varepsilon_b$.
+Let $\mathrm{fam}: \{1,\dots,K\}\to\{1,\dots,F\}$ partition judges into families of sizes $K_f \ge 1$, and let $R \in [-1,1]^{K\times K}$ satisfy $|R_{jj}|=1$, within-family correlation $\rho_w \le |R_{jj'}| \le 1$, and cross-family correlation $|R_{jj'}| \le \varepsilon_b$.
 Then for every $p \in \mathbb{N}$ and $j \in \mathcal{G}_f$:
 \begin{equation}
 \label{eq:sandwich}
 1 + (K_f - 1)\rho_w^p \;\le\; m_j(p) \;\le\; K_f + (K - K_f)\varepsilon_b^p.
 \end{equation}
-Whenever $0 \le \varepsilon_b < \rho_w$, the cross-to-within ratio $(\varepsilon_b/\rho_w)^p \to 0$ exponentially as $p \to \infty$.
-Moreover, for any unsupervised redundancy masses satisfying $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$ ($0 < c_{\mathrm{lo}} \le c_{\mathrm{hi}}$), the normalized unsupervised weights $w_j = m_j^{-1} / \sum_{j'} m_{j'}^{-1}$ satisfy under Assumption~\ref{asm:hierarchical}:
+Whenever $0 \le \varepsilon_b < \rho_w$, $(\varepsilon_b/\rho_w)^p \to 0$ exponentially as $p \to \infty$.
+Moreover, for any unsupervised masses obeying $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$ ($0 < c_{\mathrm{lo}} \le c_{\mathrm{hi}}$), normalized weights $w_j = m_j^{-1} / \sum_{j'} m_{j'}^{-1}$ satisfy
 \begin{equation}
 \label{eq:unsupervised-1F}
 \Var\!\Big(\sum_{j=1}^K w_j S_j\Big)
@@ -38,38 +38,66 @@ Moreover, for any unsupervised redundancy masses satisfying $c_{\mathrm{lo}} K_f
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:unsupervised-1F} explains the role of the exponent $p$: small $p$ ($p=1$) lets $(K - K_f)\varepsilon_b^p$ leak cross-family mass into $m_j(p)$, whereas for fixed $\varepsilon_b < \rho_w$, choosing $p = \Omega(\log K / \log(\rho_w/\varepsilon_b))$ (or $\varepsilon_b = 0$) keeps $c_{\mathrm{hi}} = O(1)$ as $F \to \infty$ so the inverse-mass linear estimator achieves $O(1/F)$ variance.
-
-\begin{theorem}[Finite-sample Lipschitz stability of empirical $m_j(p)$ (T3)]
+\begin{theorem}[Finite-sample Lipschitz stability (T3) and flood-safe sign recovery (T4)]
 \label{thm:lipschitz}
-For any $p \in \mathbb{N}$ and $x, y \in [-1,1]$, $||x|^p - |y|^p| \le p|x - y|$.
-Consequently, if empirical correlations satisfy $|\widehat{R}_{jj'} - R_{jj'}| \le \varepsilon_R$ for all $j'$, then $|\widehat{m}_j(p) - m_j(p)| \le p K \varepsilon_R$, and whenever $m_j, \widehat{m}_j \ge m_{\mathrm{lo}} > 0$, $|\widehat{m}_j^{-1} - m_j^{-1}| \le p K \varepsilon_R / m_{\mathrm{lo}}^2$.
+\label{thm:sign-recovery}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Power-$p$ stability (T3):} For $p \in \mathbb{N}$ and $x, y \in [-1,1]$, $||x|^p - |y|^p| \le p|x - y|$. If $|\widehat{R}_{jj'} - R_{jj'}| \le \varepsilon_R$ for all $j'$, then $|\widehat{m}_j(p) - m_j(p)| \le p K \varepsilon_R$ and $|\widehat{m}_j^{-1} - m_j^{-1}| \le p K \varepsilon_R / m_{\mathrm{lo}}^2$ for $m_j,\widehat{m}_j \ge m_{\mathrm{lo}} > 0$.
+\item \textbf{Cloned-adversary sign recovery (T4):} If $F_h$ honest families satisfy $a_j \ge a_h > 0$, $F_a$ adversarial families satisfy $a_j \ge -a_a$ ($a_a \ge 0$), and $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$ with $F_h (a_h / c_{\mathrm{hi}}) > F_a (a_a / c_{\mathrm{lo}})$, then $\sum_{j=1}^K m_j^{-1} a_j > 0$ regardless of arbitrary adversarial clone counts $K_f \ge 1$---even when raw adversarial headcount exceeds $50\%$.
+\end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Unsupervised sign recovery under cloned adversaries (T4)]
-\label{thm:sign-recovery}
-Suppose $F_h$ honest families have loadings $a_j \ge a_h > 0$ and $F_a$ adversarial families have $a_j \ge -a_a$ ($a_a \ge 0$), with $c_{\mathrm{lo}} K_f \le m_j \le c_{\mathrm{hi}} K_f$.
-Whenever $F_h (a_h / c_{\mathrm{hi}}) > F_a (a_a / c_{\mathrm{lo}})$, the unsupervised orientation sum satisfies $\sum_{j=1}^K m_j^{-1} a_j > 0$ regardless of arbitrary adversarial clone multiplicities $K_f \ge 1$---even when raw adversarial headcount exceeds $50\%$.
+\subsection{Stage~2: Exact Hierarchical Block-Precision BLUE (\texttt{HBP-SRB}) and Strict Dominance}
+
+Vanilla \texttt{RB-Spec} (Stage~1) and hard $1/K_f$ balancing over-penalize clean families whose checkpoints are only partially correlated ($\rho_f < 1$), whereas independent-residual \texttt{Factor-EM} / \texttt{SML} assumes $\rho_f = 0$ and collapses under clones.
+We resolve this tradeoff exactly via Sherman--Morrison block inversion.
+
+\begin{theorem}[Exact Hierarchical Block-Equicorrelated BLUE and strict dominance (T6)]
+\label{thm:hbp-blue}
+Under Assumption~\ref{asm:hierarchical} with residual covariance $\Sigma_E = \mathrm{diag}(\Sigma_{E,1}, \dots, \Sigma_{E,F})$ where $\Sigma_{E,f} = \psi_f((1-\rho_f)I_{K_f} + \rho_f \mathbf{1}\mathbf{1}^\top)$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \textbf{Exact BLUE weights:} Each family average has effective variance $V_f = \psi_f m_f^\star / K_f$ with \emph{exact effective redundancy mass} $m_f^\star := 1 + (K_f - 1)\rho_f$. Among all unbiased linear estimators ($\sum_j w_j a_j = 1$), the unique Gauss--Markov minimum-variance estimator is
+\begin{equation}
+\label{eq:blue-weights}
+\begin{aligned}
+w_j^\star &\propto \frac{a_f}{\psi_f \big(1 + (K_f - 1)\rho_f\big)}, \\
+\Var(\widehat{Z}^\star) &= \Big(\sum_{f=1}^F \frac{K_f a_f^2}{\psi_f m_f^\star}\Big)^{\!-1}.
+\end{aligned}
+\end{equation}
+\item \textbf{Exact regime interpolation \& strict dominance:} At $\rho_f = 0$, $m_f^\star = 1$ recovers independent \texttt{Factor-EM} ($w_j^{\mathrm{ind}} \propto a_f/\psi_f$); at $\rho_f \to 1$, $m_f^\star \to K_f$ recovers $1/K_f$ clone-flood immunity ($w_j^{\mathrm{bal}} \propto a_f/(\psi_f K_f)$). Across any panel, $\Var(\widehat{Z}^\star) \le \min\{\Var(\widehat{Z}^{\mathrm{ind}}), \Var(\widehat{Z}^{\mathrm{bal}})\}$, with \emph{strict} inequality over \texttt{Factor-EM} whenever $m_f^\star$ varies across active families and \emph{strict} inequality over hard $1/K_f$ balancing whenever $m_f^\star / K_f$ varies across active families.
+\end{enumerate}
+\end{theorem}
+
+To estimate $m_f^\star = 1 + (K_f - 1)\rho_f$ unsupervised without cross-family noise leakage (which scales with $K - K_f$), we apply normalized Bickel--Levina soft-thresholding $\mathcal{T}_\lambda(r) := \max(|r| - \lambda, 0)/(1 - \lambda)$ ($\lambda \in [0, 1)$) to the residual correlation matrix $\widehat{R}_{\mathrm{res}}$ after removing $\hat a z^\top$, initialized from the flood-safe Stage-1 \texttt{RB-Spec} pilot.
+
+\begin{theorem}[Zero cross-family leakage and local-family stability of \texttt{HBP-SRB} (T7)]
+\label{thm:hbp-softthr}
+For $\lambda \in [0, 1)$, $\mathcal{T}_\lambda$ satisfies $\mathcal{T}_\lambda(r) = 0$ for $|r| \le \lambda$, $\mathcal{T}_\lambda(\pm 1) = 1$, and $|\mathcal{T}_\lambda(x) - \mathcal{T}_\lambda(y)| \le |x - y|/(1 - \lambda)$.
+Define $\widehat{m}_{\mathrm{eff},j}(\lambda) := 1 + \sum_{j'\neq j}\mathcal{T}_\lambda(\widehat{R}_{\mathrm{res},jj'})$.
+On the high-probability event that cross-family sample correlations obey $|\widehat{R}_{\mathrm{res},jj'}| \le \lambda$ (achieved by $\lambda \asymp \sqrt{(\log K)/n}$ under sub-Gaussian residuals) and within-family errors obey $|\widehat{R}_{\mathrm{res},jj'} - R_{\mathrm{res},jj'}| \le \varepsilon_R$, $\widehat{m}_{\mathrm{eff},j}(\lambda)$ incurs \emph{zero cross-family leakage} and obeys the local-family perturbation bound
+\begin{equation}
+\label{eq:hbp-local-stab}
+\big|\widehat{m}_{\mathrm{eff},j}(\lambda) - m_{\mathrm{eff},j}(\lambda)\big|
+\;\le\; \frac{(K_f - 1)\,\varepsilon_R}{1 - \lambda},
+\end{equation}
+independent of total panel size $K - K_f$.
 \end{theorem}
 
 \begin{algorithm}[t]
-\caption{\texttt{SRB-Spec} and \texttt{CR-SRB-Spec} (Train-Only)}
-\label{alg:srb-spec}
+\caption{\texttt{HBP-SRB} and \texttt{CR-HBP-SRB} (Train-Only)}
+\label{alg:hbp-srb}
 \begin{algorithmic}[1]
-\STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, power $p=6$, $\tau_0=0.15$, $\alpha \in [0,1]$.
-\STATE \emph{(Optional \texttt{CR-SRB-Spec}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
-\STATE Standardize columns $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute correlation $\widehat{R}_0$.
-\STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; leading right singular vector $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j v_{0,j})$ (Theorem~\ref{thm:sign-recovery}); $z_0 = \mathrm{std}(\widetilde{C} v_0)$.
-\STATE \textbf{Stage 2 (Signal-deconfounded residual balancing):} Estimate loadings $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z_0, -0.95, 0.95)$ and residuals $E = \widetilde{C} - z_0 \hat a^\top$ with correlation $\widehat{R}_{\mathrm{res}}$.
-\STATE Set $m_{\mathrm{res},j} = \max(1, \sum_{j'}|\widehat{R}_{\mathrm{res},jj'}|^p, \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\})$.
-\STATE Set $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot m_{\mathrm{res},j}^{-1}$, orient by $\mathrm{sign}((\widetilde{C} v)^\top z_0)$, return $w = v / \hat\sigma$.
+\STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, universal defaults $p=6$, $c_{\mathrm{thr}}=2.5$, $\tau_0=0.10$, $\alpha=0.75$, $T=6$.
+\STATE \emph{(Optional \texttt{CR-HBP-SRB}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
+\STATE Standardize $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute $\widehat{R}_0$ and collinearity guard $g_j = \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\}$.
+\STATE \textbf{Stage 1 (Flood-safe pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j v_{0,j})$ (Thm.~\ref{thm:sign-recovery}); $z^{(0)} = \mathrm{std}(\widetilde{C} v_0)$, $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(0)}, -0.96, 0.96)$.
+\STATE \textbf{Stage 2 (Iterated Block-Precision BLUE):} Set $\lambda = \mathrm{clip}(c_{\mathrm{thr}}\sqrt{\log(\max(K,2))/n}, 0.15, 0.45)$. For $t = 1,\dots,T$:
+\STATE \quad Residualize $E = \widetilde{C} - z^{(t-1)}\hat a^\top$, form $\widehat{R}_{\mathrm{res}}$, and set $\widehat{m}_{\mathrm{eff},j} = \max\big(1, 1 + \sum_{j'\neq j}\mathcal{T}_\lambda(\widehat{R}_{\mathrm{res},jj'}), g_j\big)$.
+\STATE \quad Compute $v_j = \frac{\hat a_j}{(1-\alpha) + \alpha\max(1-\hat a_j^2, \tau_0)} \cdot \widehat{m}_{\mathrm{eff},j}^{-1}$, anchor sign via $(\widetilde{C} v)^\top z^{(0)} \ge 0$, damp $z^{(t)} = \mathrm{std}(\frac{1}{2}z^{(t-1)} + \frac{1}{2}\mathrm{std}(\widetilde{C}v))$, update $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(t)}, -0.96, 0.96)$.
+\STATE {\bfseries Return} $w = v / \hat\sigma$. \emph{(Note: 1-step power-$p$ \texttt{SRB-Spec} replaces $\mathcal{T}_\lambda$ with $|\widehat{R}_{\mathrm{res}}|^p$ at $T=1$.)}
 \end{algorithmic}
 \end{algorithm}
-
-\subsection{Why Two-Stage Signal Deconfounding Matters, Confounders, and Elite Minorities}
-
-Marginal correlation $\Cov(S_j, S_k) = a_j a_k + \mathbf{1}\{\mathrm{fam}(j)=\mathrm{fam}(k)\}\tau^2$ mixes shared quality alignment $a_j a_k$ with family cloning.
-Vanilla \texttt{RB-Spec} (Stage~1 alone) therefore over-penalizes strong independent judges on clean panels; Stage~2 (\texttt{SRB-Spec}, Algorithm~\ref{alg:srb-spec}) subtracts $z_0 \hat a^\top$ first so $m_{\mathrm{res}}$ isolates residual cloning, then applies tempered Cauchy--Schwarz precision weighting (optimal under uncorrelated residuals).
 
 \begin{theorem}[Confounder floor, calibration, rank-$r$ DK, and elite-minority limit (T5)]
 \label{thm:identifiability}
@@ -78,6 +106,6 @@ Vanilla \texttt{RB-Spec} (Stage~1 alone) therefore over-penalizes strong indepen
 \item \textbf{Imperfect proxy floor:} Under a shared cross-family confounder $cW$ ($\Var(W)=v_W$), OLS residualization on a proxy with correlation $r$ to $W$ leaves confounder variance $(1-r^2)c^2 v_W$ plus the $B/F$ family budget.
 \item \textbf{Affine calibration:} Nonzero mean bias strictly forces $\mathrm{ICC(A,1)} < \mathrm{ICC(C,1)}$; $m$ anchor items reduce offset excess MSE at rate $O(1/m)$.
 \item \textbf{Multi-factor Davis--Kahan:} Under rank-$r$ eigengap $g = \lambda_r - \lambda_{r+1} > 0$ and operator perturbation $\varepsilon$, subspace leakage obeys $\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon/g$.
-\item \textbf{Convex-weight elite-minority alignment bound (T5):} If a singleton elite judge achieves linear alignment $r_E > r_c$ above a majority consensus factor ($F \ge 2$), any convex/family-balanced linear combination assigning weight $w_E \le 1/F$ to the elite family satisfies $r_E - (w_E r_E + (1-w_E)r_c) \ge (1 - 1/F)(r_E - r_c) > 0$ (whereas nonlinear voting can still beat all single judges when all judges are weak, as on \textsc{JudgeBench Claude-3.5}).
+\item \textbf{Convex-weight elite-minority alignment bound (T5):} If a singleton elite judge achieves linear alignment $r_E > r_c$ above a majority consensus factor ($F \ge 2$), any convex/family-balanced linear combination assigning weight $w_E \le 1/F$ to the elite family satisfies $r_E - (w_E r_E + (1-w_E)r_c) \ge (1 - 1/F)(r_E - r_c) > 0$.
 \end{enumerate}
 \end{theorem}
