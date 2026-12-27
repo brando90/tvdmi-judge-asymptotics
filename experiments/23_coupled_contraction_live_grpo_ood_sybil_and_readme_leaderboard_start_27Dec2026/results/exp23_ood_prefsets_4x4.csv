@@ -1,0 +1,225 @@
+regime,train_bench,test_bench,is_ood,method,acc
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,Uniform Z-Mean,0.7150521609538003
+Clean (K=58),MT-Bench Human,Anthropic HH,True,Uniform Z-Mean,0.6459269501094597
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,Uniform Z-Mean,0.6764444444444444
+Clean (K=58),MT-Bench Human,Stanford SHP,True,Uniform Z-Mean,0.7489948305571511
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,Naive SVD,0.7120715350223547
+Clean (K=58),MT-Bench Human,Anthropic HH,True,Naive SVD,0.6334831201751354
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,Naive SVD,0.6562222222222223
+Clean (K=58),MT-Bench Human,Stanford SHP,True,Naive SVD,0.7576105686387133
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,SML (Parisi),0.7123695976154992
+Clean (K=58),MT-Bench Human,Anthropic HH,True,SML (Parisi),0.6342896647079157
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,SML (Parisi),0.6566666666666666
+Clean (K=58),MT-Bench Human,Stanford SHP,True,SML (Parisi),0.7581849511774842
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,Factor-EM,0.7016393442622951
+Clean (K=58),MT-Bench Human,Anthropic HH,True,Factor-EM,0.6641318124207858
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,Factor-EM,0.6463333333333333
+Clean (K=58),MT-Bench Human,Stanford SHP,True,Factor-EM,0.8018380241240666
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,HC-Bal,0.7049180327868853
+Clean (K=58),MT-Bench Human,Anthropic HH,True,HC-Bal,0.6397050351422975
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,HC-Bal,0.7036666666666667
+Clean (K=58),MT-Bench Human,Stanford SHP,True,HC-Bal,0.7535898908673176
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,SRB-Spec (a=1.0),0.7076005961251863
+Clean (K=58),MT-Bench Human,Anthropic HH,True,SRB-Spec (a=1.0),0.6360179744210163
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,SRB-Spec (a=1.0),0.656
+Clean (K=58),MT-Bench Human,Stanford SHP,True,SRB-Spec (a=1.0),0.752441125789776
+Clean (K=58),MT-Bench Human,MT-Bench Human,False,HBP-SRB,0.7076005961251863
+Clean (K=58),MT-Bench Human,Anthropic HH,True,HBP-SRB,0.6453508468717594
+Clean (K=58),MT-Bench Human,OpenAI Summarize,True,HBP-SRB,0.6555555555555556
+Clean (K=58),MT-Bench Human,Stanford SHP,True,HBP-SRB,0.7581849511774842
+Clean (K=58),Anthropic HH,MT-Bench Human,True,Uniform Z-Mean,0.7171385991058122
+Clean (K=58),Anthropic HH,Anthropic HH,False,Uniform Z-Mean,0.6501901140684411
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,Uniform Z-Mean,0.6823333333333333
+Clean (K=58),Anthropic HH,Stanford SHP,True,Uniform Z-Mean,0.7673750717978174
+Clean (K=58),Anthropic HH,MT-Bench Human,True,Naive SVD,0.7144560357675112
+Clean (K=58),Anthropic HH,Anthropic HH,False,Naive SVD,0.6583707800437838
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,Naive SVD,0.6778888888888889
+Clean (K=58),Anthropic HH,Stanford SHP,True,Naive SVD,0.7874784606547961
+Clean (K=58),Anthropic HH,MT-Bench Human,True,SML (Parisi),0.7141579731743666
+Clean (K=58),Anthropic HH,Anthropic HH,False,SML (Parisi),0.6577946768060836
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,SML (Parisi),0.6777777777777778
+Clean (K=58),Anthropic HH,Stanford SHP,True,SML (Parisi),0.7851809304997128
+Clean (K=58),Anthropic HH,MT-Bench Human,True,Factor-EM,0.7096870342771983
+Clean (K=58),Anthropic HH,Anthropic HH,False,Factor-EM,0.6679340937896071
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,Factor-EM,0.6303333333333333
+Clean (K=58),Anthropic HH,Stanford SHP,True,Factor-EM,0.80413555427915
+Clean (K=58),Anthropic HH,MT-Bench Human,True,HC-Bal,0.7120715350223547
+Clean (K=58),Anthropic HH,Anthropic HH,False,HC-Bal,0.6564120290356031
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,HC-Bal,0.7217777777777777
+Clean (K=58),Anthropic HH,Stanford SHP,True,HC-Bal,0.7495692130959218
+Clean (K=58),Anthropic HH,MT-Bench Human,True,SRB-Spec (a=1.0),0.7150521609538003
+Clean (K=58),Anthropic HH,Anthropic HH,False,SRB-Spec (a=1.0),0.6506509966586013
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,SRB-Spec (a=1.0),0.6776666666666666
+Clean (K=58),Anthropic HH,Stanford SHP,True,SRB-Spec (a=1.0),0.7777139574956922
+Clean (K=58),Anthropic HH,MT-Bench Human,True,HBP-SRB,0.7135618479880775
+Clean (K=58),Anthropic HH,Anthropic HH,False,HBP-SRB,0.6628643852978454
+Clean (K=58),Anthropic HH,OpenAI Summarize,True,HBP-SRB,0.6718888888888889
+Clean (K=58),Anthropic HH,Stanford SHP,True,HBP-SRB,0.7983917288914417
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,Uniform Z-Mean,0.7192250372578242
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,Uniform Z-Mean,0.6501901140684411
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,Uniform Z-Mean,0.6636666666666666
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,Uniform Z-Mean,0.7668006892590465
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,Naive SVD,0.7096870342771983
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,Naive SVD,0.6526097476667819
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,Naive SVD,0.6681111111111111
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,Naive SVD,0.7151062607696727
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,SML (Parisi),0.7102831594634873
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,SML (Parisi),0.6519184237815416
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,SML (Parisi),0.6682222222222223
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,SML (Parisi),0.7082136703044227
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,Factor-EM,0.706408345752608
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,Factor-EM,0.6289895149210739
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,Factor-EM,0.652
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,Factor-EM,0.6065479609419874
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,HC-Bal,0.7028315946348733
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,HC-Bal,0.6337135614702155
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,HC-Bal,0.6488888888888888
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,HC-Bal,0.6226306720275704
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,SRB-Spec (a=1.0),0.7052160953800298
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,SRB-Spec (a=1.0),0.6259937780850329
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,SRB-Spec (a=1.0),0.6503333333333333
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,SRB-Spec (a=1.0),0.5944859276278002
+Clean (K=58),OpenAI Summarize,MT-Bench Human,True,HBP-SRB,0.7040238450074515
+Clean (K=58),OpenAI Summarize,Anthropic HH,True,HBP-SRB,0.6201175250604909
+Clean (K=58),OpenAI Summarize,OpenAI Summarize,False,HBP-SRB,0.6492222222222223
+Clean (K=58),OpenAI Summarize,Stanford SHP,True,HBP-SRB,0.575531303848363
+Clean (K=58),Stanford SHP,MT-Bench Human,True,Uniform Z-Mean,0.7219076005961251
+Clean (K=58),Stanford SHP,Anthropic HH,True,Uniform Z-Mean,0.6635557091830856
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,Uniform Z-Mean,0.7171111111111111
+Clean (K=58),Stanford SHP,Stanford SHP,False,Uniform Z-Mean,0.7570361860999426
+Clean (K=58),Stanford SHP,MT-Bench Human,True,Naive SVD,0.7081967213114754
+Clean (K=58),Stanford SHP,Anthropic HH,True,Naive SVD,0.6300265007489342
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,Naive SVD,0.6321111111111111
+Clean (K=58),Stanford SHP,Stanford SHP,False,Naive SVD,0.7530155083285468
+Clean (K=58),Stanford SHP,MT-Bench Human,True,SML (Parisi),0.70849478390462
+Clean (K=58),Stanford SHP,Anthropic HH,True,SML (Parisi),0.6302569420440143
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,SML (Parisi),0.632
+Clean (K=58),Stanford SHP,Stanford SHP,False,SML (Parisi),0.7535898908673176
+Clean (K=58),Stanford SHP,MT-Bench Human,True,Factor-EM,0.7135618479880775
+Clean (K=58),Stanford SHP,Anthropic HH,True,Factor-EM,0.6591773245765641
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,Factor-EM,0.6305555555555555
+Clean (K=58),Stanford SHP,Stanford SHP,False,Factor-EM,0.7966685812751292
+Clean (K=58),Stanford SHP,MT-Bench Human,True,HC-Bal,0.5830104321907601
+Clean (K=58),Stanford SHP,Anthropic HH,True,HC-Bal,0.5863578753312594
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,HC-Bal,0.498
+Clean (K=58),Stanford SHP,Stanford SHP,False,HC-Bal,0.7128087306145893
+Clean (K=58),Stanford SHP,MT-Bench Human,True,SRB-Spec (a=1.0),0.6950819672131148
+Clean (K=58),Stanford SHP,Anthropic HH,True,SRB-Spec (a=1.0),0.6160848023965895
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,SRB-Spec (a=1.0),0.6398888888888888
+Clean (K=58),Stanford SHP,Stanford SHP,False,SRB-Spec (a=1.0),0.7334865020103389
+Clean (K=58),Stanford SHP,MT-Bench Human,True,HBP-SRB,0.6986587183308495
+Clean (K=58),Stanford SHP,Anthropic HH,True,HBP-SRB,0.6254176748473327
+Clean (K=58),Stanford SHP,OpenAI Summarize,True,HBP-SRB,0.6413333333333333
+Clean (K=58),Stanford SHP,Stanford SHP,False,HBP-SRB,0.7409534750143596
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,Uniform Z-Mean,0.40268256333830105
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,Uniform Z-Mean,0.5592810231593501
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,Uniform Z-Mean,0.5434444444444444
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,Uniform Z-Mean,0.5479609419873636
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,Naive SVD,0.3314456035767511
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,Naive SVD,0.46157391404539694
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,Naive SVD,0.4553333333333333
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,Naive SVD,0.446869615163699
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,SML (Parisi),0.3329359165424739
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,SML (Parisi),0.4623804585781772
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,SML (Parisi),0.45611111111111113
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,SML (Parisi),0.44744399770246984
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,Factor-EM,0.34247391952309986
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,Factor-EM,0.4747090678649614
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,Factor-EM,0.471
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,Factor-EM,0.46927053417576103
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,HC-Bal,0.7046199701937407
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,HC-Bal,0.5935015554787418
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,HC-Bal,0.691
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,HC-Bal,0.6507754164273406
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,SRB-Spec (a=1.0),0.6876304023845008
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,SRB-Spec (a=1.0),0.6110150939048278
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,SRB-Spec (a=1.0),0.6097777777777778
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,SRB-Spec (a=1.0),0.6214819069500287
+AdvFlood (K=32),MT-Bench Human,MT-Bench Human,False,HBP-SRB,0.6864381520119225
+AdvFlood (K=32),MT-Bench Human,Anthropic HH,True,HBP-SRB,0.611591197142528
+AdvFlood (K=32),MT-Bench Human,OpenAI Summarize,True,HBP-SRB,0.6138888888888889
+AdvFlood (K=32),MT-Bench Human,Stanford SHP,True,HBP-SRB,0.6180356117174038
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,Uniform Z-Mean,0.3830104321907601
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,Uniform Z-Mean,0.5257518147251987
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,Uniform Z-Mean,0.5135555555555555
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,Uniform Z-Mean,0.5169442848937392
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,Naive SVD,0.3418777943368107
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,Naive SVD,0.47459384721742137
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,Naive SVD,0.4702222222222222
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,Naive SVD,0.46410109132682364
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,SML (Parisi),0.3415797317436662
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,SML (Parisi),0.4748242885125014
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,SML (Parisi),0.4703333333333333
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,SML (Parisi),0.46410109132682364
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,Factor-EM,0.34307004470938895
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,Factor-EM,0.476437377578062
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,Factor-EM,0.47155555555555556
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,Factor-EM,0.47156806433084436
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,HC-Bal,0.7078986587183308
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,HC-Bal,0.6490379075930407
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,HC-Bal,0.6868888888888889
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,HC-Bal,0.6748994830557151
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,SRB-Spec (a=1.0),0.6921013412816691
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,SRB-Spec (a=1.0),0.6292199562161539
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,SRB-Spec (a=1.0),0.6136666666666667
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,SRB-Spec (a=1.0),0.6599655370476738
+AdvFlood (K=32),Anthropic HH,MT-Bench Human,True,HBP-SRB,0.6947839046199702
+AdvFlood (K=32),Anthropic HH,Anthropic HH,False,HBP-SRB,0.6334831201751354
+AdvFlood (K=32),Anthropic HH,OpenAI Summarize,True,HBP-SRB,0.6188888888888889
+AdvFlood (K=32),Anthropic HH,Stanford SHP,True,HBP-SRB,0.6829408385985066
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,Uniform Z-Mean,0.392548435171386
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,Uniform Z-Mean,0.5395782924300034
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,Uniform Z-Mean,0.49466666666666664
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,Uniform Z-Mean,0.5353245261344055
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,Naive SVD,0.34038748137108793
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,Naive SVD,0.4741329646272612
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,Naive SVD,0.4691111111111111
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,Naive SVD,0.46697300402067776
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,SML (Parisi),0.3406855439642325
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,SML (Parisi),0.4741329646272612
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,SML (Parisi),0.46944444444444444
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,SML (Parisi),0.46697300402067776
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,Factor-EM,0.34336810730253353
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,Factor-EM,0.476437377578062
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,Factor-EM,0.4713333333333333
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,Factor-EM,0.47156806433084436
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,HC-Bal,0.6143070044709389
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,HC-Bal,0.5704574259707339
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,HC-Bal,0.5901111111111111
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,HC-Bal,0.41757610568638714
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,SRB-Spec (a=1.0),0.6751117734724292
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,SRB-Spec (a=1.0),0.5776011061182164
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,SRB-Spec (a=1.0),0.5724444444444444
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,SRB-Spec (a=1.0),0.4417001723147616
+AdvFlood (K=32),OpenAI Summarize,MT-Bench Human,True,HBP-SRB,0.6736214605067065
+AdvFlood (K=32),OpenAI Summarize,Anthropic HH,True,HBP-SRB,0.5758727964051158
+AdvFlood (K=32),OpenAI Summarize,OpenAI Summarize,False,HBP-SRB,0.5711111111111111
+AdvFlood (K=32),OpenAI Summarize,Stanford SHP,True,HBP-SRB,0.4417001723147616
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,Uniform Z-Mean,0.3797317436661699
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,Uniform Z-Mean,0.5301301993317202
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,Uniform Z-Mean,0.5311111111111111
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,Uniform Z-Mean,0.49339460080413555
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,Naive SVD,0.3412816691505216
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,Naive SVD,0.4781656872911626
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,Naive SVD,0.47155555555555556
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,Naive SVD,0.4681217690982194
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,SML (Parisi),0.34098360655737703
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,SML (Parisi),0.47805046664362255
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,SML (Parisi),0.4717777777777778
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,SML (Parisi),0.4681217690982194
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,Factor-EM,0.34307004470938895
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,Factor-EM,0.4766678188731421
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,Factor-EM,0.47155555555555556
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,Factor-EM,0.47156806433084436
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,HC-Bal,0.6321907600596125
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,HC-Bal,0.5362368936513423
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,HC-Bal,0.3402222222222222
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,HC-Bal,0.7099368179207353
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,SRB-Spec (a=1.0),0.6801788375558867
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,SRB-Spec (a=1.0),0.6016822214540846
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,SRB-Spec (a=1.0),0.474
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,SRB-Spec (a=1.0),0.7403790924755888
+AdvFlood (K=32),Stanford SHP,MT-Bench Human,True,HBP-SRB,0.6807749627421759
+AdvFlood (K=32),Stanford SHP,Anthropic HH,True,HBP-SRB,0.6004147943311441
+AdvFlood (K=32),Stanford SHP,OpenAI Summarize,True,HBP-SRB,0.466
+AdvFlood (K=32),Stanford SHP,Stanford SHP,False,HBP-SRB,0.7432510051694429

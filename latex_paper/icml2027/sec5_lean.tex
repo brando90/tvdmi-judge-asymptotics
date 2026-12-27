@@ -1,17 +1,17 @@
 \section{Machine-Checked Lean~4 Verification}
 \label{sec:lean}
 
-All $127$ formal statements across eight modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}294$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and depend strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
-To avoid overclaiming formal coverage, Table~\ref{tab:lean-honest} explicitly distinguishes theorems proved end-to-end from Mathlib primitives from algebraic/perturbation implications proved under structured hypotheses.
+All $139$ formal statements across nine modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}295$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, depending only on \texttt{[propext, Classical.choice, Quot.sound]}.
+Table~\ref{tab:lean-honest} distinguishes end-to-end Mathlib proofs from structured-hypothesis algebraic skeletons.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($127$ theorems, $0$ \texttt{sorry}).} We separate end-to-end Mathlib proofs from structured-hypothesis algebraic skeletons.}
+\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($139$ theorems, $0$ \texttt{sorry}).}}
 \label{tab:lean-honest}
 \scriptsize
-\renewcommand{\arraystretch}{0.92}
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}lclp{3.4cm}@{}}
+\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lclp{3.45cm}@{}}
 \toprule
 Module & \# & Scope Type & Key Verified Results \\
 \midrule
@@ -23,7 +23,8 @@ Module & \# & Scope Type & Key Verified Results \\
 \texttt{Hier.Blue} & 21 & End-to-end finite & Sherman--Morrison BLUE \& $F{=}2$ dom.\ (T6), soft-thr.\ zero leakage (T7), $F{+}A/K$, $K_{\mathrm{eff}}$ (T8) \\
 \texttt{Conv.Rates} & 14 & Structured hyp. & Damped geometric contraction \& noisy floor, Stage-2 weight \& quad.\ bound (T9), soft-thr.\ bias \\
 \texttt{Prim.Contr.} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE \& $O(1/F)$ excess var.\ (T10a), primitive $L_{\mathrm{prim}}{=}C/F{<}1$ (T10b), Kantorovich (T10c) \\
+\texttt{Coupl.Contr.} & 12 & Mixed / struct.\ hyp. & Coupled $(a,m_{\mathrm{eff}}(a))$ $O(1/F)$ contraction $L_{\mathrm{coupled}}{<}1$, $2{\times}2$ product-space contraction (T11) \\
 \bottomrule
 \end{tabular}
-\vspace{-6pt}
+\vspace{-8pt}
 \end{table}

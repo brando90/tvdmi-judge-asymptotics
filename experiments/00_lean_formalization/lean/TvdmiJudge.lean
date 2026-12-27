@@ -6,3 +6,4 @@ import TvdmiJudge.UnsupervisedRBSpec
 import TvdmiJudge.HierarchicalBlue
 import TvdmiJudge.ConvergenceRates
 import TvdmiJudge.PrimitiveContraction
+import TvdmiJudge.CoupledContraction

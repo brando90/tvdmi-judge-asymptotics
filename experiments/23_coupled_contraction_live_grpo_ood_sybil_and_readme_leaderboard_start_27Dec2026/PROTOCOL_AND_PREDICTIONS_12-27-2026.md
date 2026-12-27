@@ -1,0 +1,12 @@
+# Experiment 23 Pre-Registered Protocol & Predictions (`12-27-2026`)
+
+## Pre-Registered Predictions
+- **P1 (Lean 4 Module #9):** `TvdmiJudge/CoupledContraction.lean` adds 12 public theorems (`139/139` across 9 modules), compiling with `0` errors, `0` warnings, `0` `sorry`/`admit`/`native_decide`, and strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+- **P2 (Live Online GRPO Policy Training on Real `GPT-2`):** Under the `K=20` clone-flooded real neural judge ensemble (`5` distinct HF architectures + `15` noisy inverted clones), live online GRPO policies trained with `Uniform`, `Naive SVD`, and `Factor-EM` collapse in held-out gold win-rate (`siebert/sentiment-roberta-large-english`, 200 held-out test prompts), while `HBP-SRB` and `SRB-Spec` climb strongly toward `Oracle Gold` ($p_{\mathrm{Holm}} \ll 10^{-10}$).
+- **P3 (Fully Coupled Jacobians):** Exact non-frozen-$m$ Stage-2 Jacobians satisfy $\rho(J_{\mathrm{coupled}}) < 1$ and $\|J_{\mathrm{coupled}}\|_2 < 1$ on all 8 real benchmarks, with asymptotic full-coupled damped step ratio $< 1$ everywhere.
+- **P4 (OOD Transfer & Sybil Breakdown):** `HBP-SRB` preserves flood immunity under Leave-One-Domain-Out (`RewardBench 2`, 5 domains: `Factuality`, `Focus`, `Math`, `Precise IF`, `Safety`; `1,753` prompts) and `4 × 4` `Pref-Sets` cross-benchmark transfer, holds steady up to $\delta = 80\%$ single-cluster clones ($F_a = 1$), and exhibits the exact Theorem T4 family-majority phase transition only as independent adversarial clusters $F_a$ approach $F_h = 11$.
+- **P5 (Root `README.md` Leaderboard & 8-Page ICML 2027 QA):** Root `README.md` includes a complete sorted Tier 1 / Tier 2 / Tier 3 Experiment Impact Leaderboard (`Exp 00`–`Exp 23`); `main.pdf` maintains strict 8-page main body (`Conclusion.` ends on Page 8, `0` undef, `0` overfull `>10pt`, `0` anonymity leaks) and passes fresh-context Stage 2 `agy` QA (`VERDICT: PASS`).
+
+## Executed Settings Addendum
+- **Live Online GRPO (`run_exp23_live_grpo.py`):** Executed with `N_STEPS=25`, `BATCH_P=8`, `G=4` (`4,800` total live rollouts), zero-dropout actor (`policy.eval()` + `torch.enable_grad()`), DeepSeek per-token $k_3$ KL ($\beta=0.04$), `LR=3e-5`, and `fp16` frozen judges on MPS.
+- **Full-State Coupled Jacobians (`run_exp23_ood_and_sybil.py`):** Recomputed via exact full-state `(z, a, m_eff)` Jacobian on $\mathrm{col}(C_{\mathrm{std}})$ with zero frozen variables (`fp_residual <= 7.5e-8`).

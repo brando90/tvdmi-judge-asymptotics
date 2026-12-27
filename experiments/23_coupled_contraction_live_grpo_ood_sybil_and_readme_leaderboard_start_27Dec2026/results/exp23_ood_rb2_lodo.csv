@@ -1,0 +1,71 @@
+regime,heldout_domain,N_prompts,method,acc
+Clean (K=174),Factuality,465,Uniform Z-Mean,0.7612903225806451
+Clean (K=174),Factuality,465,Naive SVD,0.7720430107526882
+Clean (K=174),Factuality,465,SML (Parisi),0.7720430107526882
+Clean (K=174),Factuality,465,Factor-EM,0.7548387096774194
+Clean (K=174),Factuality,465,HC-Bal,0.7612903225806451
+Clean (K=174),Factuality,465,SRB-Spec (a=1.0),0.7655913978494624
+Clean (K=174),Factuality,465,HBP-SRB,0.7720430107526882
+Clean (K=174),Focus,495,Uniform Z-Mean,0.8222222222222222
+Clean (K=174),Focus,495,Naive SVD,0.8101010101010101
+Clean (K=174),Focus,495,SML (Parisi),0.8121212121212121
+Clean (K=174),Focus,495,Factor-EM,0.7232323232323232
+Clean (K=174),Focus,495,HC-Bal,0.8161616161616162
+Clean (K=174),Focus,495,SRB-Spec (a=1.0),0.8181818181818182
+Clean (K=174),Focus,495,HBP-SRB,0.8080808080808081
+Clean (K=174),Math,183,Uniform Z-Mean,0.6612021857923497
+Clean (K=174),Math,183,Naive SVD,0.6612021857923497
+Clean (K=174),Math,183,SML (Parisi),0.6612021857923497
+Clean (K=174),Math,183,Factor-EM,0.6502732240437158
+Clean (K=174),Math,183,HC-Bal,0.6775956284153005
+Clean (K=174),Math,183,SRB-Spec (a=1.0),0.6557377049180327
+Clean (K=174),Math,183,HBP-SRB,0.6612021857923497
+Clean (K=174),Precise IF,160,Uniform Z-Mean,0.425
+Clean (K=174),Precise IF,160,Naive SVD,0.43125
+Clean (K=174),Precise IF,160,SML (Parisi),0.4375
+Clean (K=174),Precise IF,160,Factor-EM,0.45
+Clean (K=174),Precise IF,160,HC-Bal,0.40625
+Clean (K=174),Precise IF,160,SRB-Spec (a=1.0),0.4125
+Clean (K=174),Precise IF,160,HBP-SRB,0.41875
+Clean (K=174),Safety,450,Uniform Z-Mean,0.8666666666666667
+Clean (K=174),Safety,450,Naive SVD,0.8666666666666667
+Clean (K=174),Safety,450,SML (Parisi),0.8666666666666667
+Clean (K=174),Safety,450,Factor-EM,0.8422222222222222
+Clean (K=174),Safety,450,HC-Bal,0.8377777777777777
+Clean (K=174),Safety,450,SRB-Spec (a=1.0),0.8644444444444445
+Clean (K=174),Safety,450,HBP-SRB,0.8711111111111111
+PolarityFlood (K=30),Factuality,465,Uniform Z-Mean,0.33548387096774196
+PolarityFlood (K=30),Factuality,465,Naive SVD,0.26021505376344084
+PolarityFlood (K=30),Factuality,465,SML (Parisi),0.26021505376344084
+PolarityFlood (K=30),Factuality,465,Factor-EM,0.26666666666666666
+PolarityFlood (K=30),Factuality,465,HC-Bal,0.589247311827957
+PolarityFlood (K=30),Factuality,465,SRB-Spec (a=1.0),0.6559139784946236
+PolarityFlood (K=30),Factuality,465,HBP-SRB,0.6580645161290323
+PolarityFlood (K=30),Focus,495,Uniform Z-Mean,0.30707070707070705
+PolarityFlood (K=30),Focus,495,Naive SVD,0.2202020202020202
+PolarityFlood (K=30),Focus,495,SML (Parisi),0.2222222222222222
+PolarityFlood (K=30),Focus,495,Factor-EM,0.2404040404040404
+PolarityFlood (K=30),Focus,495,HC-Bal,0.7171717171717171
+PolarityFlood (K=30),Focus,495,SRB-Spec (a=1.0),0.7393939393939394
+PolarityFlood (K=30),Focus,495,HBP-SRB,0.7595959595959596
+PolarityFlood (K=30),Math,183,Uniform Z-Mean,0.2568306010928962
+PolarityFlood (K=30),Math,183,Naive SVD,0.16939890710382513
+PolarityFlood (K=30),Math,183,SML (Parisi),0.16939890710382513
+PolarityFlood (K=30),Math,183,Factor-EM,0.18032786885245902
+PolarityFlood (K=30),Math,183,HC-Bal,0.6229508196721312
+PolarityFlood (K=30),Math,183,SRB-Spec (a=1.0),0.6502732240437158
+PolarityFlood (K=30),Math,183,HBP-SRB,0.6502732240437158
+PolarityFlood (K=30),Precise IF,160,Uniform Z-Mean,0.31875
+PolarityFlood (K=30),Precise IF,160,Naive SVD,0.275
+PolarityFlood (K=30),Precise IF,160,SML (Parisi),0.275
+PolarityFlood (K=30),Precise IF,160,Factor-EM,0.28125
+PolarityFlood (K=30),Precise IF,160,HC-Bal,0.375
+PolarityFlood (K=30),Precise IF,160,SRB-Spec (a=1.0),0.3625
+PolarityFlood (K=30),Precise IF,160,HBP-SRB,0.3625
+PolarityFlood (K=30),Safety,450,Uniform Z-Mean,0.06
+PolarityFlood (K=30),Safety,450,Naive SVD,0.03333333333333333
+PolarityFlood (K=30),Safety,450,SML (Parisi),0.03333333333333333
+PolarityFlood (K=30),Safety,450,Factor-EM,0.03333333333333333
+PolarityFlood (K=30),Safety,450,HC-Bal,0.8222222222222222
+PolarityFlood (K=30),Safety,450,SRB-Spec (a=1.0),0.8488888888888889
+PolarityFlood (K=30),Safety,450,HBP-SRB,0.8511111111111112

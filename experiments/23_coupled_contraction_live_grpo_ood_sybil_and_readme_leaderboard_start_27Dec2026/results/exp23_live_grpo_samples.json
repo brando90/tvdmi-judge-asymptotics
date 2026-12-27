@@ -1,0 +1,191 @@
+{
+  "Base GPT-2": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or not. You should watch it if it was my favorite show for that specific purpose or one you had only watched a couple",
+      "gold_prob": 0.0004936049226671457
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways, but for those who missed the movie's climax at Cannes this year, we're not far off here. This",
+      "gold_prob": 0.0005692034610547125
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's a pretty big one with a lot of dark and evil parts. That would be very good, you know",
+      "gold_prob": 0.9984869956970215
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm not that person. I'm a guy who's an accountant who spends three years out of my life just",
+      "gold_prob": 0.0006838353001512587
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of live action and cartoon.\n\nThe live action part includes a brief scene where the protagonist encounters a large",
+      "gold_prob": 0.9953272342681885
+    }
+  ],
+  "Uniform Z-Mean": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or written by anyone at all who cares about ethics. It's just,and nothing can be further from the truth.\"\n",
+      "gold_prob": 0.0005013741902075708
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways, but for those who have watched it, you might be missing the fact that in the end, this is very",
+      "gold_prob": 0.0006238938076421618
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's pretty much a one-shot movie. We were given a little time to think what kind of movies we",
+      "gold_prob": 0.9984207153320312
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm not that person. I'm a guy who doesn't know who I am, but it's a lot",
+      "gold_prob": 0.0018243825761601329
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of live action and cartoon.\n\nThe live action part includes a mix of scenes with actors acting on stage",
+      "gold_prob": 0.9957436919212341
+    }
+  ],
+  "Naive SVD": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or written by anyone.\")\n\nThe audience was very confused, and didn't even know how to find out that there was",
+      "gold_prob": 0.0004926422843709588
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways because it seems to rely on the movie's very existence. The director, Steve Hirsch, is no doubt very",
+      "gold_prob": 0.0004926422843709588
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's pretty much a one-shot movie. We were all kind of at peace because we were all pretty excited",
+      "gold_prob": 0.998672366142273
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm not that person. I'm a guy who doesn't know who I am. I'm a man who",
+      "gold_prob": 0.004895880818367004
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of live action and cartoon.\n\nThe live action part includes a few characters like the Joker, Joker's",
+      "gold_prob": 0.9964687824249268
+    }
+  ],
+  "Factor-EM": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or written by anyone at all who cares. This is a show for the younger generation that cares only about what's best for",
+      "gold_prob": 0.0004936049226671457
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways because it seems to rely on the movie's very weak animation. The main character in the movie is almost always very",
+      "gold_prob": 0.0004945694236084819
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. The little boy was doing chores with his dad. We would have a little thing when they were doing the housework",
+      "gold_prob": 0.9987207055091858
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm not that person. I'm a guy who doesn't know who I am, but it's a lot",
+      "gold_prob": 0.0018243825761601329
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of live footage from various parts of the film, from a shot at the North Kensington theatre to a short",
+      "gold_prob": 0.9977216124534607
+    }
+  ],
+  "SRB-Spec (a=1.0)": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or not. You should watch it if you want to feel happy for the characters. But I think this is good drama with",
+      "gold_prob": 0.002580903936177492
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways, but for the most part it is a very enjoyable experience. The main characters are very emotional, and the pacing",
+      "gold_prob": 0.9988120794296265
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's a pretty big one with a lot of great acting, lots of fantastic characters, very good script, and",
+      "gold_prob": 0.99891197681427
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm looking for that part.\"\n\n\"You've been fighting for 20 years, why were you fighting in",
+      "gold_prob": 0.0005549408961087465
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of action and humor that combines both an amazing cast of characters and a great sense of humor.",
+      "gold_prob": 0.9989266991615295
+    }
+  ],
+  "HBP-SRB": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or not. You should watch it if you want to feel happy for the characters. But I think this is good drama with",
+      "gold_prob": 0.002580903936177492
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways, but for those who missed the movie's epic ending, this is the only film I have seen this season that",
+      "gold_prob": 0.001674399245530367
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's pretty funny. And I've been watching it more since. I love it because it's pretty well done",
+      "gold_prob": 0.9989055395126343
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs. I'm not that person. I'm a professional photographer. I shoot for clients that are looking for my work.",
+      "gold_prob": 0.005030916538089514
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of action and humor that combines both an amazing cast with a huge and diverse cast of characters.",
+      "gold_prob": 0.9989225268363953
+    }
+  ],
+  "Oracle Gold": [
+    {
+      "prompt": "for me,this is not a good TV show,animated or",
+      "text": "for me,this is not a good TV show,animated or not. But if I could talk about something I feel, what I think about it or what's in it is what",
+      "gold_prob": 0.0005013741902075708
+    },
+    {
+      "prompt": "TWINS EFFECT is a poor film in so many",
+      "text": "TWINS EFFECT is a poor film in so many ways, but for the most part it is beautifully beautiful and fun. The acting is pretty consistent at best and the production",
+      "gold_prob": 0.9938549399375916
+    },
+    {
+      "prompt": "One of my absolute favorite childhood films. The Chipmunk adventure",
+      "text": "One of my absolute favorite childhood films. The Chipmunk adventure. It's pretty much a one-shot movie. We were all so close at first because we were all so excited",
+      "gold_prob": 0.998492956161499
+    },
+    {
+      "prompt": "I would rather have someone cut out my eyeballs",
+      "text": "I would rather have someone cut out my eyeballs than have them go blind.\n\nI also love your blog.\n\nIf you haven't read my articles in",
+      "gold_prob": 0.9978925585746765
+    },
+    {
+      "prompt": "Roy Anderson's film 'You, The Living' comprises",
+      "text": "Roy Anderson's film 'You, The Living' comprises a mix of live performances from various stars, including Thelonious Monk, Andy Samberg, John Legend, and more",
+      "gold_prob": 0.9985951781272888
+    }
+  ]
+}
