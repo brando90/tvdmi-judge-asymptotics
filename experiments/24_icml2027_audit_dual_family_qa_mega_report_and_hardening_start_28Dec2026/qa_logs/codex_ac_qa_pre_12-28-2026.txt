@@ -1,0 +1,897 @@
+**TLDR-start:** [tvdmi-judge-asymptotics: ICML 2027 independent SAC audit]
+
+# Verdict — Reject in its current form
+
+**My independent assessment is 4.0/10, equivalent to ICML 2/6 (Reject).** I disagree substantially with the previous Gemini-family assessment of 8.9/10.
+
+There is a potentially publishable paper here. The empirical observation that highly redundant judge panels have surprisingly low effective diversity is compelling. The block-precision derivation is useful. The clone-flood experiments expose a genuine vulnerability in conventional aggregation methods.
+
+However, the manuscript repeatedly extends correct mathematical results beyond their demonstrated scope. I found explicit counterexamples to several claims, a consequential GPT-2 implementation bug, an extremely competitive missing baseline, and submission-format violations.
+
+The strongest concern is that **the paper has yet to establish why its proposed Stage 2 algorithm is necessary.** I implemented an independent, much simpler baseline in memory and obtained essentially identical performance on four real preference benchmarks.
+
+## 1. Independent scorecard
+
+| Criterion | Score | Assessment |
+|---|---:|---|
+| Research importance | 8/10 | Increasingly relevant problem |
+| Originality | 5/10 | Interesting synthesis with substantial classical antecedents |
+| Mathematical correctness | 4/10 | Several claims exceed their assumptions |
+| Lean proof integrity | 9/10 | All 139 declarations independently checked |
+| Lean coverage of advertised guarantees | 4/10 | Important estimator-level implications missing |
+| Empirical integrity | 6/10 | Reproducible aggregate results with material protocol weaknesses |
+| Experimental persuasiveness | 4/10 | Missing decisive comparison and flawed online experiment |
+| Writing and positioning | 4/10 | Excessive scope and certainty |
+| Submission readiness | 2/10 | Mandatory compliance issues |
+| **Overall** | **4.0/10** | **Reject** |
+
+### Estimated ICML 2027 probabilities
+
+These are subjective, unconditional forecasts for the present manuscript, informed by the [ICML 2027 reviewer rubric](https://icml.cc/Conferences/2027/ReviewerInstructions). They are not statistically calibrated forecasts.
+
+| Outcome | Current manuscript | After the three recommended fixes, if successful |
+|---|---:|---:|
+| Main-track acceptance | **1–3%** | 35–55% |
+| Spotlight | **0.1%** | 3–7% |
+| Oral | **0.02%** | 0.5–1.5% |
+| Best Paper Award | **<0.001%** | 0.02–0.1% |
+| ICML rating | **2/6** | 4/6, potentially 5/6 |
+
+Correcting submission formatting alone would raise my acceptance estimate to approximately 10–15%. Scientific changes are essential.
+
+---
+
+# 2. Audit scope and independently verified results
+
+I audited commit `e9fad09` on `main`, covering Experiments 19–23, all nine Lean modules, the ICML LaTeX sources, generated tables, compiled anonymous PDF, and available empirical artifacts.
+
+For concise source references, the following abbreviations identify unique repository paths.
+
+| Abbreviation | Path |
+|---|---|
+| `P/` | `latex_paper/icml2027/` |
+| `A` | `P/appendix_proofs_and_results.tex` |
+| `L/` | `experiments/00_lean_formalization/lean/TvdmiJudge/` |
+| `E19/`–`E23/` | Corresponding unique numbered directories under `experiments/` |
+| `D` | `E21/results/exp21_all_benchmarks_24regimes.csv` |
+
+### What passed independent verification
+
+| Check | Result |
+|---|---|
+| Lean 4.29.0 source elaboration | **139/139 passed** |
+| Independent imported-theorem axiom inspection | **139/139 passed** |
+| Nonstandard axioms or proof placeholders | None found in the checked declarations |
+| Main raw and CR table accuracy entries | **384/384 agree** with source CSV at displayed precision |
+| Independently reconstructed CR accuracies on cached Pref-Sets | **120/120 agree** |
+| Independently reconstructed Holm-adjusted comparisons | **108/108 agree** to numerical precision |
+| Unique main evaluation observations | **28,133**, correct |
+| Benchmark regimes | **24**, correct |
+| Four independently differentiated coupled Jacobians | Agree with stored numerical estimates within approximately \(2\times10^{-8}\) |
+| Compiled main-body page count | **8 pages**, correct |
+
+I could independently reexecute the numerical core of the four Pref-Sets benchmarks using the cached 22,775 pairs. The original Exp 19 cache was unavailable at `/tmp/tvdmi_exp19_cache`, and corresponding raw model exports were unavailable under `~/.cache/huggingface/hub`. Consequently, some remaining results were verified against code and stored artifacts without full regeneration.
+
+I performed no file edits, builds that write project artifacts, commits, pushes, cache deletions, or external communications. Two concurrent untracked directories, Exp 24 and `latex_paper/mega_tech_report/`, were excluded from the audited snapshot.
+
+---
+
+# 3. Critical findings — submission blockers
+
+## C1. The claimed TVD-MI equivalence does not establish the advertised connection
+
+**Sources:** `P/sec2_setup_bridge.tex:8–13,26–29,33–51`, `L/UnsupervisedRBSpec.lean:29–62`, `A:8–12`, `P/sec7_related_conclusion.tex:17`.
+
+The paper defines TVD-MI through
+
+\[
+\sup_{0\leq h\leq1}
+\left(\mathbb E_P h-\mathbb E_Q h\right).
+\]
+
+T1 establishes
+
+\[
+\sum_j w_j(Z_j^\top z)^2=z^\top ZWZ^\top z.
+\]
+
+The latter is a valid weighted Gram-matrix identity. Its maximization gives weighted PCA.
+
+The missing step is a mathematical argument connecting this objective to the original TVD-MI functional.
+
+- Squared covariance discards orientation.
+- The linear objective admits arbitrary scaling.
+- The displayed spectral objective contains no explicit product-of-marginals contrast.
+- No consistency result connects the fitted spectral estimator to the original TVD-MI target.
+- Semantic validity remains an external identification assumption.
+
+### Counterexample to oriented peer recovery
+
+At `sec2_setup_bridge.tex:29`, conditional independence and marginal accuracies are insufficient.
+
+Take
+
+\[
+Z^\star\sim\operatorname{Bernoulli}(0.8),
+\qquad W=Y=1.
+\]
+
+Both reports have accuracy \(0.8\) and are conditionally independent given \(Z^\star\).
+
+The actual agreement contrast is zero. The claimed formula gives
+
+\[
+2(0.6)(0.6)(0.16)=0.1152.
+\]
+
+Additional assumptions, such as symmetric class-conditional error channels, are required.
+
+### Counterexample to copying immunity
+
+For uniform binary \(X\), set \(Y=X\) and use the equality critic. Its joint-minus-product contrast is \(1/2\). Subtracting additive marginal terms preserves that contrast.
+
+Double-centering removes additive nuisance effects. It does not establish copying immunity.
+
+**SAC consequence:** This undermines the manuscript’s central conceptual unification and its concluding claim that double-centering neutralizes copying.
+
+---
+
+## C2. T4 cannot justify the implemented spectral sign orientation
+
+**Sources:** `P/sec4_unsupervised_theory.tex:47,104`, `L/UnsupervisedRBSpec.lean:358–373`, `E19/run_exp19_suite.py:70–85`.
+
+This is my strongest mathematical counterexample.
+
+T4 guarantees positivity of
+
+\[
+\sum_j a_j/m_j.
+\]
+
+The implementation orients a leading singular vector using the sign of the sum of its coordinates.
+
+These are different quantities.
+
+I constructed a valid four-judge factor panel with two honest singleton families and one adversarial two-member family:
+
+\[
+a=(0.2,0.2,-0.15,-0.15).
+\]
+
+Set \(R_{jj}=1\), \(R_{ij}=a_i a_j\) off-diagonal, except \(R_{34}=R_{43}=0.85\).
+
+The residual covariance \(R-aa^\top\) is positive definite, with minimum eigenvalue \(0.15\).
+
+For \(p=6\), the resulting masses are approximately
+
+\[
+m=(1,1,1.37715,1.37715).
+\]
+
+The T4 condition holds, and
+
+\[
+\sum_j a_j/m_j=0.18216>0.
+\]
+
+I then constructed a deterministic centered score matrix from the Cholesky decomposition and ran the repository’s actual pilot and Stage 2 functions.
+
+| Quantity | Result |
+|---|---:|
+| T4 weighted-loading sum | +0.18216 |
+| Oriented spectral pilot | \((-0.11444,-0.11444,0.59461,0.59461)\) |
+| True pilot alignment \(a^\top v\) | **−0.22416** |
+| True five-step HBP alignment \(a^\top w\) | **−0.51027** |
+
+**The implemented algorithm selects the wrong orientation despite satisfying T4.**
+
+The Lean theorem survives this example. The claimed application of that theorem to Algorithm 1 fails.
+
+This invalidates the advertised general flood-safe sign guarantee.
+
+---
+
+## C3. The exact hierarchical BLUE theorem does not establish optimality of deployed HBP-SRB
+
+**Sources:** `P/main.tex:91`, `P/sec4_unsupervised_theory.tex:56–84,91–93,101–108`, `L/HierarchicalBlue.lean:32–57,77–112,131–167,203–240`, `L/PrimitiveContraction.lean:64–107,176–212`, `A:30–44`.
+
+The population BLUE formula is correct under appropriate covariance, positivity, identification, and unbiasedness assumptions:
+
+\[
+w^\star_j\propto
+\frac{a_f}{\psi_f[1+(K_f-1)\rho_f]}.
+\]
+
+The fitted algorithm uses an entirely different redundancy approximation, estimated and clipped loadings, tempered precision, a hard collinearity guard, and iterative residualization.
+
+Even with perfect residual correlations, consider \(K_f=10,\rho_f=0.5\).
+
+| Quantity | Value |
+|---|---:|
+| Exact BLUE redundancy mass | 5.5 |
+| Power-six redundancy mass | 1.140625 |
+| Relative precision inflation | **4.82×** |
+
+There is a substantial population approximation error before sampling error enters the analysis.
+
+Additional problems:
+
+- Algorithm 1 never enforces \(w^\top a=1\).
+- The excess-variance theorem assumes \(\Delta^\top a=0\).
+- The normalized coordinate error rate is assumed.
+- The Kantorovich bound requires normalized weights and controlled ratios that are never derived for the fitted implementation.
+- Strict dominance over oracle independent-residual weights does not establish dominance over fitted EM.
+
+The appendix correctly identifies some conditioning assumptions, but the abstract and README repeatedly imply considerably more.
+
+**SAC consequence:** The paper can legitimately present an oracle theorem and a motivated approximation. It currently claims a stronger estimator-level guarantee.
+
+---
+
+## C4. T9–T11 do not establish contraction of the actual normalized Stage 2 iteration
+
+**Sources:** `L/ConvergenceRates.lean:36–46,63–70,124–128`, `L/PrimitiveContraction.lean:484–494,576–580`, `L/CoupledContraction.lean:185–214,261–288,306–345`, `A:34,40,44`, `P/sec4_unsupervised_theory.tex:91,106–108`, `E21/run_exp21_suite.py:77–108`.
+
+The formal development contains real algebraic work. It still leaves several central dependencies unproved.
+
+1. Residual-correlation sensitivity is postulated.
+2. Blockwise noise sensitivity bounds enter as hypotheses.
+3. Constants are not shown to remain uniform over the claimed growing panel families.
+4. Invariance of the local trust region is missing.
+5. The transfer from loading-space contraction to the actual standardized \(z\)-iteration is missing.
+6. The noisy convergence recurrence is supplied as a premise in the relevant convergence result.
+
+### The damping proof omits a normalization operation
+
+The appendix analyzes
+
+\[
+(1-\gamma)z+\gamma\Phi(z).
+\]
+
+The implementation standardizes this vector again.
+
+Even with a constant map \(\Phi(z)=z^\star\), \(L=0\), orthogonal unit vectors \(z,z^\star\), and \(\gamma=1/2\), the claimed contraction calculation gives distance at most
+
+\[
+0.5\sqrt2=0.7071.
+\]
+
+Renormalizing the midpoint actually produces distance
+
+\[
+\sqrt{2-\sqrt2}=0.7654.
+\]
+
+The stated damping argument therefore cannot be directly applied to the implementation.
+
+There are further technical issues:
+
+- \(K/K_f=O(F)\) requires additional multiplicity control. Arbitrarily skewed family counts can violate it.
+- The product-space norm involving \(1/(2L_m)\) requires \(L_m>0\).
+- The appendix’s product-space sufficient condition is stronger than the main theorem’s composite-map threshold.
+- Returning final undamped weights introduces another distinction between the analyzed iterate and the deployed output.
+
+**Verdict:** Conditional contraction inequalities have been machine-checked. End-to-end contraction of the submitted algorithm remains unestablished.
+
+---
+
+## C5. Several variance and non-identifiability statements are false as written
+
+**Sources:** `P/sec4_unsupervised_theory.tex:8,25–38,58–68`, `P/sec3_scaling.tex:40–46`, `L/UnsupervisedRBSpec.lean:156–171`, `L/HierarchicalBlue.lean:484–487,506–529`.
+
+### T2 — shared random signal
+
+Let every family contain one judge and suppose
+
+\[
+S_j=Z+e_j,\qquad
+\operatorname{Var}(Z)=\operatorname{Var}(e_j)=1.
+\]
+
+For equal weights,
+
+\[
+\operatorname{Var}(\bar S)=1+1/F.
+\]
+
+T2’s displayed bound gives \(1/F\).
+
+The proposed result needs conditional variance given the latent signal, or estimation-error variance. The analogous qualification applies to T6.
+
+### T8 — arbitrary aggregation
+
+Let independent uniform Rademacher judges be \(X_1,X_2\), and let
+
+\[
+g_{\mathrm{dark}}=X_1X_2.
+\]
+
+This target is orthogonal to their linear span. The nonlinear aggregator \(X_1X_2\) nevertheless recovers it exactly.
+
+The paper claims a lower bound for *any aggregator*. The Lean proof assumes the orthogonality relation needed for the particular residual.
+
+Restrict the theorem to linear aggregation or strengthen the orthogonality assumption to the entire observable function space.
+
+### Anchor necessity
+
+Two observationally equivalent moment constructions establish an identification limitation within a model class. They do not establish that human anchors are universally necessary under every plausible additional assumption.
+
+---
+
+## C6. Exp 23 live GRPO contains a consequential GPT-2 position-index bug
+
+**Sources:** `E23/run_exp23_live_grpo.py:137–167,196–205,231–235,315–345,363–371`, `A:134,146–160`.
+
+The script left-pads GPT-2 batches. Generation constructs positions from the attention mask. The subsequent likelihood calculation calls
+
+```python
+model(input_ids=input_ids, attention_mask=attention_mask)
+```
+
+without supplying matching `position_ids`.
+
+GPT-2 uses learned absolute positional embeddings. Attention masking alone does not align the positions.
+
+### Independent numerical reproduction
+
+Using the cached GPT-2 weights, I implemented an independent in-memory forward computation and tested five saved prompts from `E23/results/exp23_live_grpo_samples.json:137–162`.
+
+| Left-padding displacement | Next-token distribution TV distance |
+|---:|---:|
+| 0 | 0.000 |
+| 3 | **0.974** |
+| 1 | **0.866** |
+| 4 | **0.651** |
+| 3 | **0.908** |
+
+This test measures the positional effect on these examples. It cannot determine how much the final policy rankings would change after corrected retraining.
+
+It does establish that the appendix’s assertion of zero differential bias is unsupported.
+
+There is an additional likelihood mismatch. Rollouts use temperature \(0.9\) and nucleus sampling \(p=0.95\), while the gradient uses unwarped model probabilities. The clipped \(k_3\) statistic is computed under this mismatched sampling distribution.
+
+Consequently, the reported KL values cannot be interpreted as exact policy-to-reference KL divergence.
+
+**Recommendation:** Withdraw the online GRPO result from the current submission until corrected and rerun.
+
+---
+
+## C7. A missing simple baseline effectively matches the proposed method
+
+**Sources:** `E21/run_exp21_suite.py:77–108,210–268,391–410`, `P/sec4_unsupervised_theory.tex:103–107`.
+
+I constructed a guard-only spectral baseline:
+
+1. Fit the same train-only length residualization.
+2. Standardize exactly as in the existing implementation.
+3. Compute the existing collinearity count
+
+\[
+g_j=\sum_k\mathbf1\{|R_{jk}|>0.985\}.
+\]
+
+4. Use the leading singular vector with weights \(g_j^{-1/2}\).
+5. Apply the same sign-orientation convention.
+6. Omit residual fitting, iterative loading estimation, and Stage 2.
+
+I evaluated this using the original five folds, clone draws, labels and cached data across all four Pref-Sets benchmarks.
+
+| Method | Clean macro accuracy | Inverted-flood macro accuracy |
+|---|---:|---:|
+| CR-HBP-SRB | 0.70247 | 0.66176 |
+| **Guard-only spectral** | **0.70248** | **0.66219** |
+
+The pooled results across 22,775 pairs per condition are similarly concerning.
+
+| Method | Clean pooled | Flood pooled |
+|---|---:|---:|
+| CR-HBP-SRB | 0.68228 | 0.63684 |
+| **Guard-only spectral** | **0.68382** | **0.64061** |
+
+This is an exploratory four-benchmark test. It does not establish statistical equivalence or superiority.
+
+It establishes a serious missing comparison. A reviewer can reasonably ask whether most of the claimed robustness comes from detecting near-duplicate columns in an artificially favorable attack construction.
+
+**This is the highest-leverage empirical vulnerability in the paper.**
+
+---
+
+## C8. Submission compliance is currently inadequate
+
+**Sources:** `P/main.tex:84–112`, `P/sec7_related_conclusion.tex:16–21`, `P/sec5_lean.tex:11–12,29`, `P/sec6_experiments.tex:19,22,38,49,52,60,71`, `A:70,125,133`.
+
+I inspected the compiled `main.pdf`.
+
+| Requirement | Audit |
+|---|---|
+| Main body ≤8 pages | **PASS** — conclusion ends on page 8 |
+| Impact statement | PASS — page 9 |
+| Anonymous compiled author information | PASS |
+| Mandatory AI Disclosure Statement | **FAIL — missing** |
+| Required font format | **FAIL — 16 Type 3 fonts** |
+| Prohibition on artificial vertical compression | **FAIL — repeated negative spacing** |
+| Anonymous code archive | **FAIL if current repository is supplied** |
+
+The [official ICML 2027 author instructions](https://icml.cc/Conferences/2027/AuthorInstructions) require an unnumbered AI Disclosure Statement before the references. The [official example paper](https://media.icml.cc/Conferences/ICML2027/styles/example_paper.pdf) specifies the font and formatting requirements.
+
+The negative vertical spacing reaches `-16pt` in the main experimental section. The eight-page result needs to survive compliant reflow.
+
+Hardcoded identifying paths also occur in:
+
+- `E22/run_exp22_suite.py:18`
+- `E23/run_exp23_live_grpo.py:25`
+- `E23/run_exp23_ood_and_sybil.py:16`
+- `P/main.tex:62–68`
+- `README.md:144–147`
+
+I found no obvious author-identifying leak in the compiled anonymous PDF itself. The current source and repository require a separate anonymous export.
+
+---
+
+# 4. Lean 4 formal verification audit
+
+## All theorem counts and axiom claims checked
+
+| Module | Theorems | Independent assessment |
+|---|---:|---|
+| `Basic.lean` | 28 | Algebraic identities and limits, some very weak statements |
+| `NewTheory.lean` | 15 | Strong finite TVD results, weaker statistical implications |
+| `SpectralCalibration.lean` | 11 | Structured-hypothesis results |
+| `MultiFactorContinuous.lean` | 12 | Mixed finite and conditional measure-theoretic results |
+| `UnsupervisedRBSpec.lean` | 11 | Correct finite algebra, substantial estimator-level gaps |
+| `HierarchicalBlue.lean` | 21 | Meaningful BLUE algebra and conditional decomposition |
+| `ConvergenceRates.lean` | 14 | Recurrence and perturbation algebra |
+| `PrimitiveContraction.lean` | 15 | Meaningful deterministic bounds with substantial premises |
+| `CoupledContraction.lean` | 12 | Conditional composition and perturbation results |
+| **Total** | **139** | **All independently checked** |
+
+Every checked declaration depends only on
+
+```text
+[propext, Classical.choice, Quot.sound]
+```
+
+I independently elaborated the source through Lean’s standard input using existing dependencies and separately inspected all 139 imported declarations.
+
+I did not reproduce the specific 3,295-job Lake build count because the task was strictly read-only.
+
+### Remaining formalization weaknesses
+
+| Location | Problem |
+|---|---|
+| `L/Basic.lean:173–175` | The exact miss-probability statement establishes a range bound |
+| `L/Basic.lean:246–249,358` | Elementary algebra and conclusions equivalent to supplied inequalities |
+| `L/NewTheory.lean:250–259` | Monotonicity of an assumed expression does not derive the statistical peer model |
+| `L/NewTheory.lean:373–386` | Hoeffding exponent algebra and assumed vanishing sequences |
+| `L/SpectralCalibration.lean:63–66,149–157` | Important statistical and spectral premises remain hypotheses |
+| `L/MultiFactorContinuous.lean:211–219,278–282` | Spectral inequalities and Hahn-event structure are supplied |
+| `L/HierarchicalBlue.lean:374–404` | T7 assumes the requisite cross-family threshold events |
+| `L/HierarchicalBlue.lean:484–529` | Dark-floor orthogonality and anchor limits are conditional |
+| `L/PrimitiveContraction.lean:634–675` | Kantorovich algebra does not establish fitted ratio bounds |
+| `L/CoupledContraction.lean:261–345` | Assumed sensitivity and product-space contraction conditions |
+
+I found no evidence of a deliberately inconsistent axiom or a hidden `sorry`. I also found no reason to characterize the entire formalization as vacuous.
+
+The primary issue is **the distance between a formalized conditional lemma and the scientific conclusion attached to it**.
+
+For example, T6’s two-family strict comparison is disclosed reasonably in `P/sec5_lean.tex:23`. That distinction should be extended consistently throughout the paper.
+
+---
+
+# 5. Major empirical and statistical findings
+
+## M1. The preregistered strict Pareto prediction failed
+
+**Sources:** `E21/PROTOCOL_AND_PREDICTIONS_12-25-2026.md:14`, `D:2–601`, `P/sec6_experiments.tex:20,76`.
+
+I independently recomputed the reported macro means.
+
+| CR method | Eight clean | Nine floods |
+|---|---:|---:|
+| HBP-SRB | 0.727309 | **0.710509** |
+| SRB-Spec | 0.718913 | 0.706277 |
+| Soft-threshold HBP | 0.725951 | 0.689936 |
+| SVD | 0.726685 | 0.373125 |
+| SML | 0.727852 | 0.372841 |
+| Factor-EM | **0.728109** | 0.376811 |
+
+The original prediction expressly includes beating CR-SML on both axes. It failed.
+
+The final paper narrows the set of methods over which strict Pareto dominance is claimed. The narrowed point-estimate statement largely checks out. The original failed prediction should be disclosed.
+
+I also found that the protocol and corresponding results entered Git together in commit `ff92031`. The repository alone cannot independently establish prospective registration.
+
+The clean advantage over SVD is only **0.062 percentage points**. Item weighting reverses the result to approximately **−0.107 percentage points**.
+
+An exploratory exact benchmark-level sign-flip analysis produced:
+
+| Comparison | Clean \(p\) | Flood \(p\) |
+|---|---:|---:|
+| HBP vs SRB | 0.0625 | 0.09375 |
+| HBP vs SVD | 0.719 | — |
+
+These exploratory tests are unadjusted and have limited benchmark-level power. They illustrate how little evidence supports universal superiority over the strongest competitive methods.
+
+## M2. The tables omit seven actual unsupervised winners
+
+**Sources:** `D:178,338,453,473,478,523,588`, `E21/generate_exp21_figures_and_tables.py:327–367`, `P/generated/table_exp20_raw_rows.tex:10`, `P/generated/table_exp20_prefsets_rows.tex:2,9–10,15`, `P/generated/table_exp20_cr_rows.tex:25,27`.
+
+The displayed numeric cells checked out. The caption saying bold identifies the best unsupervised method is misleading because stronger omitted competitors exist.
+
+Most damaging examples:
+
+| OpenAI Summarize | CR-HBP-SRB | CR soft-threshold HBP | Holm-adjusted \(p\) |
+|---|---:|---:|---:|
+| Full natural | 0.67678 | **0.69322** | \(6.94\times10^{-13}\) |
+| Adversarial flood | 0.60544 | **0.63844** | \(9.70\times10^{-19}\) |
+
+On the same flood, one-step CR-SRB also beats the proposed method with adjusted \(p=0.03254\).
+
+A skeptical reviewer will regard these exclusions as selective reporting unless the complete baseline ranking is made prominent.
+
+## M3. Holm correction is implemented correctly within a limited comparison family
+
+**Sources:** `E19/run_exp19_suite.py:304–332`, `E21/run_exp21_suite.py:175–188,260–273`.
+
+The Holm step-down calculation is correct. My independently reconstructed 108 CR-adjusted comparisons agree with the stored values.
+
+The limitations are:
+
+- Corrections apply within each regime.
+- Raw and CR comparisons constitute separate families.
+- The comparison lists contain ten and nine methods respectively.
+- Selected findings across 24 regimes receive no additional family-wide correction.
+- Uncomputed comparisons are encoded as `1.0`.
+- Confidence intervals describe item sampling uncertainty and omit important fitting, attack, and benchmark-level variation.
+
+There is also a numerical overstatement in `A:169` versus `E19/results/main_benchmarks_12baselines.csv:269,279`. The raw comparison is approximately \(3.33\times10^{-6}\), while the CR comparison is \(1.2212\times10^{-7}\). The stated upper bound of \(1.2\times10^{-7}\) does not cover both.
+
+## M4. Pairwise CV is mostly legitimate, with incomplete leakage protection
+
+**Sources:** `E19/download_and_cache.py:138–209`, `E20/download_pref_sets_compact.py:92,119–160,226–241`, `E20/run_exp20_suite.py:564–584`, `E21/run_exp21_suite.py:130–178,210–268,397–410`, `E22/run_exp22_suite.py:376–383`.
+
+**What passed**
+
+- Fold-specific regression coefficients are fitted using training data.
+- RB2 candidate grouping is respected.
+- Preference-pair orientation randomization is legitimate.
+- The natural-skew construction is label-free.
+- I found no direct evidence that gold test labels were used to fit the proposed unsupervised weights.
+
+**What remains weak**
+
+- Random pair folds cannot establish prompt- or conversation-disjoint generalization.
+- Bootstrap resampling inherits the same grouping problem.
+- The Pref-Sets downloader checks ordered subset membership without sufficiently strong pair-identity verification.
+- Missing scores can become zero-valued observations.
+- Mutable upstream dataset versions weaken exact reproducibility.
+- The RB2 alignment code needs stronger candidate-order assertions.
+
+I would describe the current protocol as pair-disjoint for Pref-Sets, subject to unresolved repeated-prompt overlap.
+
+## M5. The diversity-floor validation partly reproduces a mathematical identity
+
+**Sources:** `E20/run_exp20_real_diversity_floor.py:76–97,123–160`, `E21/results/exp21_diversity_floor_summary.csv:2–10`, `P/sec6_experiments.tex:8–14`.
+
+For a fixed panel, using the average diagonal second moment \(d\) and average off-diagonal second moment \(b\), uniform subset sampling necessarily gives
+
+\[
+\mathbb E[\mathrm{MSE}_k]=b+\frac{d-b}{k}.
+\]
+
+The random-subset curve and its fitted moments come from the same fixed error matrix.
+
+Agreement therefore demonstrates internal arithmetic consistency. It provides limited evidence for extrapolation to future, independently developed judges.
+
+There is another distinction between the uncentered error floor and the centered effective-size statistic.
+
+For RB2:
+
+| Quantity | Value |
+|---|---:|
+| Mean individual squared error | 0.34987 |
+| Full-panel squared error | 0.19442 |
+| Uncentered effective size | **1.80** |
+| Reported centered effective size | **2.88** |
+
+Both statistics can be useful. Their interpretations differ substantially because binary error indicators have nonzero means.
+
+The observed centered results themselves check out:
+
+- 174 reward models yield \(K_{\mathrm{eff}}=2.87783\).
+- 14 generative judges yield \(2.90156\).
+- The aligned 188-judge combination yields \(3.00259\).
+- Within-family correlations exceed between-family correlations in seven of eight ecosystems.
+
+These are among the paper’s strongest defensible results.
+
+## M6. The 188-judge result is more limited than the manuscript implies
+
+**Sources:** `E21/run_exp21_frontier_gen_and_bon.py:51–112`, `E21/results/exp21_cross_paradigm_188.json:2–6`, `P/sec6_experiments.tex:8–12`.
+
+The generative panel consists of exported correctness outcomes. The reward-model panel is converted into correctness indicators through argmax.
+
+This permits retrospective error-correlation analysis. It does not demonstrate a deployable label-free 188-judge aggregation system.
+
+The RM argmax also resolves equal scores through array order, while the main RB2 accuracy calculation requires strict separation. This creates a potential tie-handling inconsistency.
+
+## M7. “Full RewardBench 2” and “real human gold” are inaccurate descriptions
+
+**Sources:** `README.md:5,20`, `P/main.tex:93`, `A:126`, `E19/download_and_cache.py:138–209`, `E23/results/exp23_ood_rb2_lodo.csv:2–36`.
+
+The evaluated subset contains 1,753 aligned prompts. The official benchmark contains 1,865 items, including ties, and its annotation and verification mechanisms vary by subset.
+
+The evaluated factuality count is 465, compared with the official 475.
+
+The [official RewardBench 2 dataset documentation](https://huggingface.co/datasets/allenai/reward-bench-2/blob/main/README.md) supports a more precise description of construction and provenance.
+
+The paper should explicitly identify the aligned, non-tie intersection and use benchmark reference labels as the description of supervision.
+
+## M8. The Jacobian computations are useful local diagnostics with overstated scope
+
+**Sources:** `E22/run_exp22_suite.py:39–102`, `E23/run_exp23_ood_and_sybil.py:33–93`, `A:126,134`, `P/sec6_experiments.tex:80`.
+
+Exp 22 uses finite differences with fixed mass after a short iteration procedure.
+
+Exp 23 improves substantially by recomputing the dependent loadings and masses during each perturbation. It measures the effective \(z\mapsto z'\) update in the score-matrix column space.
+
+The resulting derivative is numerically meaningful. It is neither an exact symbolic Jacobian nor the independently perturbed product-state Jacobian advertised in the caption.
+
+The stored Exp 23 results check out.
+
+| Diagnostic | Verified value |
+|---|---:|
+| Minimum spectral radius | 0.289615 |
+| Maximum spectral radius | 0.744442 |
+| Maximum operator 2-norm | 0.744852 |
+| Maximum fixed-point residual | \(7.48\times10^{-8}\) |
+
+I independently differentiated the four cached preference benchmark updates and obtained very close agreement.
+
+However, `E22/results/exp22_primitive_contraction_F.csv:5,9,13,17,21` exposes an important countertrend.
+
+At clone multiplicity \(M=50\), the spectral radius **increases** approximately from \(0.0287\) to \(0.2953\) as family count increases. The product \(F\rho(J)\) grows from approximately \(0.115\) to \(18.90\).
+
+This finite grid does not disprove an asymptotic theorem. It provides poor empirical support for the advertised clone-uniform \(O(1/F)\) interpretation.
+
+## M9. The claimed exact Sybil transition was never measured
+
+**Sources:** `E23/run_exp23_ood_and_sybil.py:201–212,251–271`, `E23/results/exp23_sybil_breakdown.csv:79,85`, `E23/generate_exp23_figure.py:109–112`, `A:134`, `README.md:19`.
+
+The tested adversarial family counts are
+
+\[
+F_a\in\{1,2,3,4,6,8,12\}.
+\]
+
+There are no measurements at 9, 10, or 11.
+
+The observed HBP accuracy is approximately 0.713 at 8 and 0.050 at 12. The experiment only localizes the transition to that interval.
+
+Additionally:
+
+- Adversarial prototypes reuse honest judges through `c % 11`.
+- The twelfth cluster reuses an existing source.
+- Independent noise does not guarantee independent adversarial families.
+- Attack generation uses full-panel standard deviations before CV.
+- T4 depends on weighted loading strength and mass comparability, not a universal family-count threshold.
+
+The assertion that the experiment validates an exact boundary at 12 is untenable.
+
+## M10. Online GRPO statistics and Oracle interpretation are too strong
+
+**Sources:** `E23/run_exp23_live_grpo.py:37,94–122,244–258,271–276,302–326,372–401`, `E23/results/exp23_live_grpo_eval200.csv:2–8`, `A:148–160`.
+
+The index-level separation is reasonable. Calibration uses 128 prompts with two rollouts, followed by separate training, validation and test partitions.
+
+The resulting evaluation is:
+
+| Policy | Positive sentiment | Count | Adjusted \(p\) vs HBP | Reported KL |
+|---|---:|---:|---:|---:|
+| Base | 0.635 | 127/200 | \(4.57\times10^{-6}\) | 0 |
+| Uniform | 0.530 | 106/200 | \(1.69\times10^{-11}\) | 0.954 |
+| SVD | 0.495 | 99/200 | \(1.64\times10^{-12}\) | 1.215 |
+| Factor-EM | 0.515 | 103/200 | \(4.69\times10^{-12}\) | 1.518 |
+| **SRB-Spec** | **0.840** | **168/200** | 0.194 | 2.457 |
+| HBP-SRB | 0.805 | 161/200 | — | 1.995 |
+| Oracle Gold | 0.745 | 149/200 | 0.091 | 1.288 |
+
+Important qualifications:
+
+- One training seed cannot establish reliable policy superiority.
+- The endpoint measures classifier-positive sentiment of the combined sequence. It is not a human preference win rate. See the [SiEBERT model documentation](https://huggingface.co/siebert/sentiment-roberta-large-english).
+- Oracle shares an RNG stream between minibatch selection and clone-noise generation, then skips clone draws. Replaying the RNG logic yields only 10 overlapping same-step prompt selections out of 200.
+- Group-relative standardized advantages weaken the proposed explanation that bounded probabilities alone explain Oracle underperformance.
+- Per-method paired evaluation vectors were not retained. The five saved examples per policy cannot independently reproduce the reported paired tests.
+- The reported extremely small \(p\)-values compare the hijacked methods against HBP. They do not directly establish degradation against Base.
+- The approximately 2.0 reported per-token KL statistic merits a substantially stronger reward-hacking analysis.
+
+The probability saturation explanation remains a hypothesis requiring an explicit logits-versus-probabilities ablation with matched minibatches.
+
+## M11. OOD transfer improvements over SRB are modest
+
+**Sources:** `E23/run_exp23_ood_and_sybil.py:145–197`, `E23/results/exp23_ood_prefsets_4x4.csv:2–225`, `E23/results/exp23_ood_rb2_lodo.csv:2–71`.
+
+I independently recomputed the off-diagonal transfer results.
+
+| Flood transfer | HBP | SRB | Improvement |
+|---|---:|---:|---:|
+| Pref-Sets, 12 genuine transfers | 0.60654 | 0.60486 | +0.168 pp |
+| RB2, five held-out domains | 0.65631 | 0.65139 | +0.492 pp |
+
+On Pref-Sets, HBP wins six comparisons, loses five, and ties one against SRB.
+
+The reported OOD averages are defensible. Evidence for a meaningful systematic advantage over SRB is weak.
+
+## M12. Novelty and baseline positioning require substantial revision
+
+**Sources:** `P/sec7_related_conclusion.tex:5–9`, `E19/run_exp19_suite.py:189–265`, `P/sec6_experiments.tex:43`.
+
+| Prior work | Remaining reviewer objection |
+|---|---|
+| [Parisi et al., spectral meta-learning](https://arxiv.org/abs/1303.3257) | The spectral orientation and latent reliability ideas have substantial precedent |
+| [Dawid–Skene](https://crowdsourcing-class.org/readings/downloads/ml/EM.pdf) | The continuous factor EM and symmetric-accuracy adaptations should be explicitly distinguished from the original confusion-matrix model |
+| [Ledoit–Wolf](https://www.sciencedirect.com/science/article/pii/S0047259X03000964) | Covariance shrinkage accommodates correlation. The manuscript overgeneralizes when grouping it with independent-worker assumptions |
+| [Robertson and Koyejo](https://arxiv.org/abs/2508.05469) | The incremental contribution beyond prior information-theoretic evaluation needs a genuine mathematical bridge |
+| [Zhao et al., CARE](https://proceedings.mlr.press/v306/zhao26aq.html) | Closely related confounder-aware method lacks a meaningful empirical comparison |
+| [Jaffe et al., dependent classifiers](https://proceedings.mlr.press/v51/jaffe16.html) | Particularly relevant precedent for unsupervised aggregation under classifier dependence |
+| [Nine Judges, Two Effective Votes](https://arxiv.org/abs/2605.29800) | Directly relevant prior work on effective judge diversity and saturation |
+
+The most promising novelty is the combination of real-panel redundancy measurements, label-free clone-resistant aggregation, and a carefully characterized robustness-versus-clean-accuracy tradeoff.
+
+The exact equicorrelated BLUE formula is classical linear estimation applied to this setting. The paper needs to explain clearly what new problem is solved beyond that formula.
+
+---
+
+# 6. Minor and additional reproducibility findings
+
+| ID | Finding | Source |
+|---|---|---|
+| m1 | Pilot clipping uses 0.95 where Algorithm 1 specifies 0.96 | `E19/run_exp19_suite.py:84`, `P/sec4_unsupervised_theory.tex:104` |
+| m2 | One-step SRB uses a different variance floor from the implied shared default | `E19/run_exp19_suite.py:93–99`, `P/sec4_unsupervised_theory.tex:101–108` |
+| m3 | Soft-threshold implementation uses six iterations versus the apparent five-step specification | `E20/run_exp20_suite.py:65–86` |
+| m4 | Threshold-ablation clipping makes several nominal settings identical | `E20/run_exp20_suite.py:625–635` |
+| m5 | Power 8 weakly improves all five recorded Exp 21 ablation endpoints over power 6. Power 12 is omitted from the displayed ablation summary | `E21/results/exp21_ablations.csv:4–6`, `A:84–90` |
+| m6 | Five-seed robustness evidence covers only selected conditions with fixed attack randomness and a changed HH clone count | `E22/run_exp22_suite.py:345–366,404–422` |
+| m7 | The stated SD bound applies to HBP in the checked settings. HC-Bal reaches about 0.00284 | `E22/results/exp22_multiseed_5seeds.csv:2–26`, `A:126` |
+| m8 | Half-tie scoring applies to pairwise evaluation. RB2 uses strict separation | `E21/run_exp21_suite.py:171–173`, `P/sec6_experiments.tex:4` |
+| m9 | Flood macro averages mix seven inverted attacks and two positive clone regimes, while excluding natural-skew regimes | `E21/generate_exp21_figures_and_tables.py:196–213,346` |
+| m10 | Offline KL and Best-of-16 analyses reweight or select existing candidates. They should be described separately from policy training | `E22/run_exp22_suite.py:128–155,213–230,258–282` |
+| m11 | Live GRPO automatically deletes shared Hugging Face model and IMDb cache directories | `E23/run_exp23_live_grpo.py:405–413` |
+| m12 | The compiled log contains approximately 7.66-point and 7.24-point overfull boxes | `P/main.log:919,1115` |
+| m13 | Abstract is excessively long and makes too many simultaneous contribution claims | `P/main.tex:84–96` |
+| m14 | Strict ICC inequality needs the appropriate positive agreement/covariance conditions | `P/sec4_unsupervised_theory.tex:117`, `A:46` |
+| m15 | The convex elite-gap inequality proves a deterministic weighting penalty. It does not independently prove statistical non-identifiability | `P/sec4_unsupervised_theory.tex:119`, `P/sec7_related_conclusion.tex:13` |
+
+The automatic shared-cache deletion is especially undesirable for reproducibility. I did not execute that script.
+
+---
+
+# 7. The three highest-leverage local fixes
+
+All three can be pursued locally without an 80 GB cluster GPU.
+
+## [p 10/10] Fix 1 — Establish whether Stage 2 contributes anything beyond duplicate detection
+
+**Expected impact: highest empirical return.**
+
+Use the existing cached score matrices and deterministic CPU linear algebra.
+
+Run the following ablation suite across every available clean, natural-skew, and flood regime:
+
+| Method | Question answered |
+|---|---|
+| Guard-only SVD | Does the existing 0.985 threshold explain robustness? |
+| Near-duplicate removal followed by SVD | Does simple deduplication suffice? |
+| Near-duplicate removal followed by EM | Can existing methods recover after preprocessing? |
+| Power-six pilot alone | Does Stage 2 add value? |
+| HBP without guard | How dependent is the method on hard thresholding? |
+| HBP with true family groups | How much performance is lost through group estimation? |
+| Residual block BLUE with estimated ICC | Does estimating the actual BLUE mass work better? |
+| HBP with \(p=2,4,6,8,12\) | How consequential is the exponent? |
+
+Sweep the attack correlation through the region below the guard threshold. Include partially correlated clones, unrelated adversaries, mixed honest and adversarial families, and matched clean cores.
+
+Preserve paired out-of-fold predictions and report benchmark-clustered uncertainty alongside item-level uncertainty.
+
+**Decision criterion:** If guard-only SVD continues to match HBP, make duplicate-aware aggregation the principal algorithmic result and report the more elaborate method as an ablation.
+
+A simpler, well-supported method would make a stronger submission.
+
+## [p 10/10] Fix 2 — Rebuild the theoretical contribution around guarantees that survive counterexamples
+
+**Expected impact: highest scientific credibility return.**
+
+Locally, using Lean, NumPy and deterministic mathematical checks:
+
+1. Correct the oriented-peer assumptions.
+2. Present T1 as a weighted squared-contrast spectral identity.
+3. Repair T2 and T6 using conditional estimation-error variance.
+4. Restrict T8’s dark-floor result to the appropriate function class.
+5. Include the sign counterexample and derive sufficient spectral-orientation assumptions.
+6. Separate oracle BLUE, idealized approximation, and fitted procedure.
+7. Derive or explicitly assume an estimator-specific approximation ratio.
+8. Account for the normalization operation in the convergence proof.
+9. Formalize the missing implications wherever feasible.
+
+Add a theorem coverage table with four distinct columns:
+
+- Mathematical claim.
+- Required assumptions.
+- Exact Lean statement.
+- Corresponding executed estimator.
+
+Prioritize closing one genuinely consequential theorem end-to-end over increasing the theorem count.
+
+**Decision criterion:** Every claim in the abstract must remain valid when checked against its Lean hypotheses and actual Python implementation.
+
+## [p 10/10] Fix 3 — Produce a compliant, focused paper and either repair or remove Exp 23 GRPO
+
+**Expected impact: eliminates immediate submission risk and a major reproducibility objection.**
+
+The safest submission structure would be:
+
+| Main-body component | Target pages |
+|---|---:|
+| Introduction and prior work | 1.0 |
+| Statistical model and identification limits | 1.0 |
+| Proposed method | 1.0 |
+| Principal theoretical guarantees | 1.5 |
+| Experimental design | 0.75 |
+| Main results and decisive ablations | 2.25 |
+| Limitations and conclusion | 0.5 |
+| **Total** | **8.0** |
+
+Move the extended Lean declaration inventory, classical auxiliary results, peripheral scaling results, and online demonstration into the appendix.
+
+For GRPO, the minimum positional correction is conceptually:
+
+```python
+position_ids = attention_mask.long().cumsum(-1) - 1
+position_ids.masked_fill_(attention_mask == 0, 0)
+
+logits = model(
+    input_ids=input_ids,
+    attention_mask=attention_mask,
+    position_ids=position_ids,
+).logits
+```
+
+Then verify padding invariance, generation-versus-replay likelihood agreement, independent RNG streams, Oracle logits versus probabilities, common training minibatches, multiple training seeds, and retained paired test predictions.
+
+GPT-2 is sufficiently small for local CPU or Apple Silicon experimentation. If corrected multi-seed evidence is unavailable, remove the online result from the acceptance-critical claims.
+
+Finally:
+
+- Add the mandatory AI disclosure.
+- Regenerate all figures with compliant embedded fonts.
+- Remove artificial vertical compression.
+- Check eight-page pagination after compliant reflow.
+- Produce an anonymous source archive.
+- Remove automatic shared-cache deletion.
+- Correct every misleading caption and README claim.
+
+---
+
+# 8. Final Senior Area Chair assessment
+
+If I were writing the actual confidential meta-review, I would submit the following assessment:
+
+> The paper addresses an important problem in reliable language-model evaluation and contains substantial experimental and formalization effort. Its empirical measurements of redundancy across large judge panels are promising. However, several principal theoretical claims exceed what is established by the proofs, including the connection between TVD-MI and spectral aggregation, the orientation guarantee, and contraction of the implemented estimator. The empirical contribution is further weakened by missing duplicate-aware baselines and a positional inconsistency in the online policy-gradient experiment. These issues affect the central scientific conclusions and require substantial revision. I recommend rejection.
+
+### Best-paper assessment
+
+The current paper is far from award contention.
+
+The award-level opportunity would be a genuinely new result establishing when redundant, dependent evaluators can recover latent quality without supervision, accompanied by a sharp impossibility boundary and an estimator that demonstrably approaches that boundary across realistic attacks.
+
+The repository contains ingredients for that research program. The existing 139 Lean declarations, extensive experiment inventory, and leaderboard do not establish it collectively.
+
+**My strongest recommendation is to pursue a narrower, more rigorous paper with a decisive baseline comparison.** Another incremental experiment or another dozen conditional Lean lemmas will provide little additional protection against a mathematically sophisticated reviewer.
+
+---
+
+**Audit status:** Completed read-only on 12-28-2026. Independent Codex review, **1 model, 1 stage**. No repository files changed. The original Exp 19 cache was unavailable, and live policy training was not rerun. All independently reproduced results and limitations are identified above.
+
+**TLDR-end:** [tvdmi-judge-asymptotics: ICML 2027 audit] **4.0/10, ICML 2/6 — Reject.** All 139 Lean declarations passed. Eight critical blockers remain. The strongest new evidence is a reproducible spectral sign counterexample, a consequential GPT-2 positional bug, and a simple guard-only spectral baseline matching HBP on four real benchmarks. Fix these before treating the paper as submission-ready.

@@ -15,7 +15,7 @@ import pandas as pd
 from huggingface_hub import hf_hub_download
 from scipy.special import softmax
 
-REPO_ROOT = Path("/Users/brandomiranda/tvdmi-judge-asymptotics")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 EXP19_DIR = REPO_ROOT / "experiments/19_icml2027_bulletproofing_theory_lean_baselines_natural_panels_start_25Dec2026"
 EXP20_DIR = REPO_ROOT / "experiments/20_hbp_srb_exact_blue_real_human_prefs_and_diversity_floor_start_25Dec2026"
 EXP21_DIR = REPO_ROOT / "experiments/21_isrb_strict_pareto_frontier_gen_judges_and_contraction_lean_start_25Dec2026"

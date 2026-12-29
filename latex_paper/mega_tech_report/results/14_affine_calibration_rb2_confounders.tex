@@ -1,0 +1,28 @@
+%% title: Affine Anchor Calibration, RewardBench 2, Confounders, and SpectralCalibration.lean (11-21-2026)
+%% result-date: 11-21-2026
+%% result-time: 20:14
+%% experiment: 14_affine_calibration_rewardbench2_and_confounder_em_start_21Nov2026
+%% headline: m=20 anchors cut SummEval MAE 1.130 -> 0.370 (p=4.27e-18); CR-RB-Spec holds 0.577 vs 0.276 under confounders; 54 Lean theorems.
+
+\subsection*{Bottom line}
+Experiment~14 established affine anchor calibration on \textsc{SummEval} ($200$ splits: $m=20$ anchor articles cut MAE from $1.130 \to 0.370$ and lift $\mathrm{ICC(A,1)}$ from $0.334 \to 0.644$ vs.\ $\mathrm{ICC(C,1)}=0.647$, $p=4.27\times 10^{-18}$ at $m=10$), introduced confounder-residualized \texttt{CR-RB-Spec} ($0.577$ vs.\ $0.276$ Vanilla \texttt{RB-Spec} under universal length confounders, $p=1.72\times 10^{-12}$), verified $O(1/n)$ Davis--Kahan subspace convergence (slope $-1.03$), and added 11 Lean~4 theorems in \texttt{SpectralCalibration.lean} (54 total).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+Experiment 14 Check & Baseline / Uncalibrated & Proposed / Calibrated \\ \midrule
+\textsc{SummEval} Anchor MAE ($m=0 \to 20$, 200 splits) & $1.130$ & $0.370$ ($p=4.27\times 10^{-18}$ at $m=10$) \\
+\textsc{SummEval} $\mathrm{ICC(A,1)}$ vs.\ $\mathrm{ICC(C,1)}=0.647$ & $0.334$ & $0.644$ \\
+Universal Length Confounder ($c=2$, \textsc{SummEval}) & $0.276$ (Vanilla \texttt{RB-Spec}) & $0.577$ (\texttt{CR-RB-Spec}, $p=1.72\times 10^{-12}$) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Initial \textsc{RewardBench 2} results were later expanded to full $K=174$ RMs + $14$ frontier generative LLMs with train-only 5-fold CV and apples-to-apples \texttt{CR-} parity in Experiments~19--21.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python~3.11 CPU (\texttt{run\_exp14\_suite.py}, \texttt{seed=42}, 11.02s); Lean~4.29.0 \texttt{SpectralCalibration.lean} (54 total); Commit \texttt{e540915}; \texttt{results.md}.
+\end{itemize}

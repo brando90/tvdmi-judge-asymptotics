@@ -51,7 +51,7 @@ Decomposing $v(a_1, m_1) - v(a_2, m_2) = (a_1/d(a_1) - a_2/d(a_2))/m_1 + (a_2/d(
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Length-residualized (\texttt{CR-}) apples-to-apples baseline parity across all 24 regimes (\texttt{seed=42}).} Every method receives identical train-only OLS length orthogonalization. Bold marks the top unsupervised estimator per row (ties by 3-decimal display); $p_{\mathrm{Holm}}$ compares \texttt{CR-HBP-SRB} against \texttt{CR-SVD} / \texttt{CR-EM} ($^\dagger$ indicates the baseline significantly exceeded \texttt{CR-HBP-SRB}).}
+\caption{\textbf{Length-residualized (\texttt{CR-}) apples-to-apples baseline parity across all 24 regimes (\texttt{seed=42}).} Every method receives identical train-only OLS length orthogonalization. Bold marks the top displayed unsupervised estimator per row (ties by 3-decimal display; omitted soft-thresholded \texttt{CR-HBP} beats power-$p$ \texttt{CR-HBP} on \textsc{OpenAI Summarize}: $0.693$ vs.\ $0.677$ clean, $0.638$ vs.\ $0.605$ flood); $p_{\mathrm{Holm}}$ compares \texttt{CR-HBP-SRB} against \texttt{CR-SVD} / \texttt{CR-EM} ($^\dagger$ indicates the baseline significantly exceeded \texttt{CR-HBP-SRB}).}
 \label{tab:app-cr-parity}
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
@@ -67,7 +67,6 @@ Bench. & Regime ($K$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR
 \begin{figure}[ht!]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_ablations_and_elite_minority.pdf}
-  \vspace{-10pt}
   \caption{\textbf{Empirical geometric contraction (T9a), real-LLM anchor calibration, and elite-minority diagnostic (T5).} \textbf{(A)} Stage-2 damped Iterated Power-$p$ step RMSD $\|z^{(t)}-z^{(t-1)}\|_2/\sqrt{n}$ contracts geometrically across five real ecosystems (dotted line: default $T=5$). \textbf{(B)} Real-LLM human anchor floor estimation obeys the $O(m^{-1/2})$ rate across \textsc{RB2} ($174$ RMs), $14$ Frontier 2025 Gen LLMs, \textsc{MT-Bench Human}, and \textsc{Anthropic HH}. \textbf{(C)} \textsc{JudgeBench} elite-minority limit: \texttt{o1-preview} ($83.0\%$) has below-average panel correlation ($0.297$ vs.\ $0.317$).}
   \label{fig:ablations}
 \end{figure}
@@ -122,51 +121,57 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
 \begin{figure}[ht!]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_rlhf_goodhart_and_primitive_contraction.pdf}
-  \vspace{-10pt}
-  \caption{\textbf{Exact Jacobian $O(1/F)$ contraction (Theorem T10b) and KL-regularized RLHF Goodhart curves.} \textbf{(A)} Exact Stage-2 Jacobian spectral radius $\rho(J)$ decays as $O(1/F)$ ($0.592 \to 0.043$ for $M=1$) and stays $\le 0.295 < 1$ under $50\times$ noisy clones ($\rho=0.6$). \textbf{(B)} Real gold-label RLHF Goodhart curve on \textsc{RB2 PolarityFlood} ($7{,}012$ gens, zero RM proxy): \texttt{HBP-SRB} climbs monotonically to $0.710$ while \texttt{SVD}/\texttt{Factor-EM} plunge to $0.185$--$0.194$. \textbf{(C)} Strictly held-out \textsc{AlpacaEval / Tulu-13B} RLHF Goodhart curve ($12{,}880$ gens, Cost-Clone Flood $K=20$): \texttt{SRB-Spec} ($+0.450\,z$) and \texttt{HBP-SRB} ($+0.413\,z$) stay high while \texttt{SVD}/\texttt{EM} plunge to $-0.180\,z$. Raw $5$-seed CV (\texttt{42--46}) std is $\le 0.0012$; on DPO-aligned \textsc{Zephyr-7B} and small-$N$ \textsc{MT-Bench} ($K=5$, Table~\ref{tab:app-ablations}), \texttt{HC-Bal} leads on \textsc{MT-Bench} while misaligned older RMs degrade spectral methods on \textsc{AlpacaEval / Zephyr-7B}, reinforcing Theorem~\ref{thm:diversity-law}'s anchor warning.}
+  \caption{\textbf{Numerical fixed-$m$ Jacobian $O(1/F)$ scaling (Theorem T10b) and offline KL-reweighted RLHF curves.} \textbf{(A)} Synthetic fixed-$m$ Stage-2 Jacobian spectral radius $\rho(J)$ decays as $O(1/F)$ ($0.592 \to 0.043$ for $M=1$) and stays $\le 0.295 < 1$ under $50\times$ noisy clones ($\rho=0.6$), though $M=50$ exhibits a finite-$F$ rise ($0.029\to 0.295$) before the asymptotic $O(1/F)$ regime. \textbf{(B)} Offline Boltzmann KL-reweighted curve on reference-labeled \textsc{RB2 PolarityFlood} ($7{,}012$ gens, zero RM proxy): \texttt{HBP-SRB} climbs monotonically to $0.710$ while \texttt{SVD}/\texttt{Factor-EM} plunge to $0.185$--$0.194$. \textbf{(C)} Strictly held-out \textsc{AlpacaEval / Tulu-13B} offline KL-reweighted curve ($12{,}880$ gens, Cost-Clone Flood $K=20$): \texttt{SRB-Spec} ($+0.450\,z$) and \texttt{HBP-SRB} ($+0.413\,z$) stay high while \texttt{SVD}/\texttt{EM} plunge to $-0.180\,z$. Raw $5$-seed \texttt{HBP-SRB} CV (\texttt{42--46}) std is $\le 0.0012$ (\texttt{HC-Bal} up to $0.0028$); on DPO-aligned \textsc{Zephyr-7B} and small-$N$ \textsc{MT-Bench} ($K=5$, Table~\ref{tab:app-ablations}), \texttt{HC-Bal} leads on \textsc{MT-Bench} while misaligned older RMs degrade spectral methods on \textsc{AlpacaEval / Zephyr-7B}, reinforcing Theorem~\ref{thm:diversity-law}'s anchor warning.}
   \label{fig:rlhf-goodhart}
 \end{figure}
 
 \begin{figure}[ht!]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig5_live_grpo_coupled_sybil.pdf}
-  \vspace{-10pt}
-  \caption{\textbf{Live online GRPO on real \textsc{GPT-2}, multi-cluster Sybil phase transition, and full-state coupled Jacobians (Exp~23).} \textbf{(A)} Online GRPO training of \textsc{GPT-2} under a $K=20$ flood ($5$ distinct neural sentiment judges $+$ $15$ noisy inverted clones; zero-leakage weights fit on $256$ unlabeled base rollouts): \texttt{HBP-SRB} ($0.805$) and \texttt{SRB-Spec} ($0.840$) climb strongly on $200$ held-out IMDb prompts scored by an external \texttt{RoBERTa-Large} gold evaluator, while \texttt{Uniform} ($0.530$), \texttt{Factor-EM} ($0.515$), and \texttt{Naive SVD} ($0.495$) degrade below Base \textsc{GPT-2} ($0.635$, $p_{\mathrm{Holm}}\le 1.7\times 10^{-11}$). \textbf{(B)} Splitting $24$ adversaries across $F_a \in \{1,\dots,12\}$ independent clusters on \textsc{RB2} ($F_h=11$): \texttt{HBP-SRB} holds $0.695$--$0.713$ for all $F_a \le 8 < 11$ and flips precisely at $F_a = 12 > 11$ ($0.050$), matching Theorem~\ref{thm:sign-recovery}; meanwhile, \texttt{Factor-EM} recovers at $F_a \ge 6$ ($0.676$ at $F_a=12$) because splitting dilutes noisy adversarial clusters ($0.6(-S)+0.8u_c$), allowing \texttt{EM} to lock onto the tighter honest block---illustrating the exact sign-orientation tradeoff beyond $F_a > F_h$. \textbf{(C)} Exact full-state $(z, a, m_{\mathrm{eff}})$ Jacobians on $\mathrm{col}(C_{\mathrm{std}})$ (zero frozen variables, fixed-point residual $\le 7.5\times 10^{-8}$) satisfy $\rho(J_{\mathrm{full}})\in[0.290, 0.744] < 1$ and $\|J_{\mathrm{full}}\|_2\in[0.290, 0.745] < 1$ across all $8/8$ real benchmarks.}
-  \label{fig:live-grpo}
+  \includegraphics[width=\textwidth]{figures/fig5_subthreshold_sybil_jacobian.pdf}
+  \caption{\textbf{Decisive sub-threshold clone ablation (Exp~24), multi-cluster Sybil splitting (Exp~23), and column-space empirical Jacobians.} \textbf{(A)} Macro 5-fold CV accuracy across all four \textsc{Pref-Sets} human benchmarks ($22{,}775$ pairs, $20$ honest families $+$ $24$ inverted clones, $K=44$) as within-clone correlation $\rho_{\mathrm{clone}}$ varies across $[0.60, 0.997]$: \texttt{CR-Guard-Only SVD} collapses for $\rho_{\mathrm{clone}} \le 0.98$ ($0.381$--$0.393$) and \texttt{CR-Dedup(0.985)+EM} collapses for $\rho_{\mathrm{clone}} \le 0.97$ ($0.397$--$0.413$; at $0.98$, clone-to-source $|R|=\sqrt{0.98}=0.990>0.985$), whereas \emph{guard-free} \texttt{CR-HBP-SRB (no guard, $p=6$)} stays robust ($0.672$--$0.708$ over $\rho\in[0.80,0.98]$, and $0.716$ at $\rho=0.75$ in Table~\ref{tab:app-exp24-decisive}) before breaking down at $\rho_{\mathrm{clone}}\le 0.70$. \textbf{(B)} Splitting $24$ adversaries across tested clusters $F_a \in \{1,2,3,4,6,8,12\}$ on \textsc{RB2} ($F_h=11$): \texttt{HBP-SRB} holds $0.695$--$0.713$ for $F_a \le 8$ and flips in the untested interval $(8, 12]$ ($0.050$ at $F_a=12$); \texttt{Factor-EM} recovers at $F_a \ge 6$ ($0.676$ at $F_a=12$) as diluted noisy clusters favor the honest block. \textbf{(C)} Numerical column-space empirical $(z \mapsto z')$ Jacobians on $\mathrm{col}(C_{\mathrm{std}})$ (fixed-point residual $\le 7.5\times 10^{-8}$) satisfy $\rho(J_{\mathrm{col}})\in[0.290, 0.744] < 1$ and $\|J_{\mathrm{col}}\|_2\in[0.290, 0.745] < 1$ across all $8/8$ real benchmarks.}
+  \label{fig:decisive-sybil-jac}
 \end{figure}
 
 \begin{table}[ht!]
 \centering
-\caption{\textbf{Live online GRPO (\textsc{GPT-2}, $200$ strictly held-out IMDb test prompts, external \texttt{RoBERTa-Large} gold) and zero-shot OOD transfer (Clean / Flood on \textsc{RB2} $5$-domain LODO \& $4\times 4$ \textsc{Pref-Sets}).}}
-\label{tab:app-live-grpo}
+\caption{\textbf{Decisive \texttt{CR-} Ablations across all four \textsc{Pref-Sets} human benchmarks ($22{,}775$ pairs, Exp~24) and Zero-Shot OOD Transfer (Exp~23).} Note: Exp~24 \texttt{Nat.\ Skew} ($K=29$) uses the \textsc{Llama-3} 10-model family tie-break (vs.\ \textsc{Pythia} in Table~\ref{tab:app-cr-parity}) and the $\rho_{\mathrm{clone}}$ flood sweeps use all $20$ honest families $+$ $24$ clones ($K=44$); point estimates are 5-fold CV macro averages (item/benchmark CIs omitted).}
+\label{tab:app-exp24-decisive}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}lcccc|lcc@{}}
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccc|lcc@{}}
 \toprule
-Live Online GRPO Policy ($K=20$ Flood) & Gold Win (95\% CI) & Gold Prob & KL & $p_{\mathrm{Holm}}$ vs HBP & Zero-Shot OOD Transfer (Clean / Flood) & \textsc{RB2} 5-Dom & $4{\times}4$ \textsc{Pref} \\
+\textsc{Pref-Sets} 4-Bench Macro \texttt{CR-} Acc. & Clean & Nat.Skew & $\rho{=}0.997$ & $\rho{=}0.95$ & $\rho{=}0.85$ & Zero-Shot OOD (Clean / Flood) & \textsc{RB2} 5-Dom & $4{\times}4$ \textsc{Pref} \\
 \midrule
-\texttt{Base GPT-2} (untrained) & 0.635 [0.565, 0.700] & 0.637 & 0.000 & $4.6\times 10^{-6}$ & \texttt{Uniform Z-Mean} & 0.707 / 0.256 & \textbf{0.706} / 0.498 \\
-\texttt{Uniform Z-Mean} (hijacked) & 0.530 [0.460, 0.600] & 0.530 & 0.954 & $1.7\times 10^{-11}$ & \texttt{Naive SVD} & 0.708 / 0.192 & 0.690 / 0.434 \\
-\texttt{Naive SVD} (hijacked) & 0.495 [0.425, 0.565] & 0.495 & 1.215 & $1.6\times 10^{-12}$ & \texttt{SML (Parisi)} & \textbf{0.710} / 0.192 & 0.689 / 0.435 \\
-\texttt{Factor-EM} (hijacked) & 0.515 [0.445, 0.585] & 0.517 & 1.518 & $4.7\times 10^{-12}$ & \texttt{Factor-EM} & 0.684 / 0.200 & 0.683 / 0.440 \\
-\texttt{SRB-Spec ($\alpha=1.0$)} & \textbf{0.840} [0.785, 0.890] & \textbf{0.839} & 2.457 & $0.194$ (n.s.) & \texttt{HC-Bal} & 0.700 / 0.625 & 0.659 / 0.593 \\
-\textbf{\texttt{HBP-SRB}} (ours) & \textbf{0.805} [0.755, 0.860] & \textbf{0.801} & 1.995 & --- & \texttt{SRB-Spec ($\alpha=1.0$)} & 0.703 / 0.651 & 0.674 / 0.605 \\
-\texttt{Oracle Gold} (prob reward) & 0.745 [0.680, 0.805] & 0.746 & 1.288 & $0.091$ (n.s.) & \textbf{\texttt{HBP-SRB}} (ours) & 0.706 / \textbf{0.656} & 0.676 / \textbf{0.607} \\
+\texttt{CR-Uniform} & 0.6861 & 0.6688 & 0.4691 & 0.4689 & 0.4711 & \texttt{Uniform Z-Mean} & 0.707 / 0.256 & \textbf{0.706} / 0.498 \\
+\texttt{CR-Naive SVD} & 0.7025 & 0.6935 & 0.3919 & 0.3906 & 0.3926 & \texttt{Naive SVD} & 0.708 / 0.192 & 0.690 / 0.434 \\
+\texttt{CR-Factor-EM} & \textbf{0.7092} & \textbf{0.6935} & 0.3971 & 0.3976 & 0.3985 & \texttt{SML (Parisi)} & \textbf{0.710} / 0.192 & 0.689 / 0.435 \\
+\texttt{CR-Guard-Only SVD} & 0.7025 & 0.6935 & 0.6666 & 0.3906 & 0.3926 & \texttt{Factor-EM} & 0.684 / 0.200 & 0.683 / 0.440 \\
+\texttt{CR-Dedup(0.985)+EM} & \textbf{0.7092} & \textbf{0.6935} & \textbf{0.6818} & 0.3976 & 0.3985 & \texttt{HC-Bal} & 0.700 / 0.625 & 0.659 / 0.593 \\
+\texttt{CR-Pilot Only ($p=6$)} & 0.6821 & 0.6674 & 0.6665 & 0.6699 & 0.6807 & \texttt{SRB-Spec ($\alpha=1.0$)} & 0.703 / 0.651 & 0.674 / 0.605 \\
+\textbf{\texttt{CR-HBP-SRB (no guard, $p=6$)}} & 0.7025 & 0.6777 & 0.6711 & 0.6730 & 0.6843 & \textbf{\texttt{HBP-SRB}} (ours) & 0.706 / \textbf{0.656} & 0.676 / \textbf{0.607} \\
+\texttt{CR-HBP-SRB (default, $p=6$+guard)} & 0.7025 & 0.6777 & 0.6708 & 0.6730 & 0.6843 & \texttt{CR-HBP-SRB ($p=8$, no guard)} & 0.7061 clean & 0.7126 ($\rho{=}0.85$) \\
+\texttt{CR-True-Family BLUE (oracle)} & 0.6912 & 0.6774 & 0.6800 & \textbf{0.6796} & 0.6786 & \texttt{CR-HBP-SRB ($\rho=0.75$)} & 0.7162 ($p{=}6$) & 0.5481 ($p{=}8$) \\
 \bottomrule
-\end{tabular}
-
-\vspace{3pt}
-\begin{minipage}{\textwidth}\footnotesize
-\textit{Diagnostic note on Table~\ref{tab:app-live-grpo}:} \texttt{HBP-SRB} ($0.805$) and \texttt{SRB-Spec} ($0.840$) exceed \texttt{Oracle Gold} ($0.745$) over $25$ GRPO steps because \texttt{Oracle Gold} optimizes bounded probabilities $p \in [0,1]$ that saturate near $0$ and $1$ (reducing within-group advantage contrast) and skips clone-noise RNG draws, whereas the $5$ ensemble judges supply unbounded continuous logit/star margins. Inspected held-out rollouts (\texttt{exp23\_live\_grpo\_samples.json}) remain coherent English despite per-token $k_3$ KL $\approx 2.0$ (e.g., \texttt{HBP-SRB}: \emph{``\ldots combines both an amazing cast with a huge and diverse cast of characters''}). For reproducibility, \texttt{seq\_logprobs} calls \textsc{GPT-2} on left-padded batches without explicit \texttt{position\_ids} identically across all six policies (zero differential bias).
-\end{minipage}
+\end{tabular}%
+}
 \end{table}
+
+\section{Experiment 24 Audit Disclosures: Sign-Orientation Counterexample, Withdrawn GPT-2 GRPO, and Theorem Coverage}
+\label{app:exp24}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Heuristic spectral sign-orientation counterexample (Theorem~\ref{thm:sign-recovery} scope):} On the valid 4-judge factor panel $a=(0.2, 0.2, -0.15, -0.15)$ with $R_{ij}=a_i a_j$ except $R_{34}=R_{43}=0.85$ (positive-definite residual covariance, $\lambda_{\min}=0.15$), the T4 weighted-loading sum satisfies $\sum_j a_j/m_j(6) = +0.1822 > 0$, yet Algorithm~\ref{alg:hbp-srb}'s heuristic orientation $\mathrm{sign}(\sum_j v_{0,j})$ flips both Stage~1 ($a^\top v_0 = -0.634$) and Stage~2 ($a^\top w = -1.443$). T4 therefore certifies positivity of $\sum_j a_j/m_j$ (matching the exact rank-1 pilot limit) rather than universal sign correctness of $\mathrm{sign}(\sum_j v_{0,j})$ under strong adversarial residual blocks.
+\item \textbf{Withdrawn single-seed \textsc{GPT-2} online GRPO proof-of-concept:} An earlier single-seed (\texttt{seed=42}) \textsc{GPT-2} IMDb sentiment GRPO experiment (Exp~23) was withdrawn from this manuscript after an opposite-family audit identified that calling \textsc{GPT-2} on left-padded batches without explicit \texttt{position\_ids} shifts next-token distributions by TV distance $0.651$--$0.974$, alongside a shared RNG stream mismatch between Oracle and ensemble arms. Corrected multi-seed online RLHF at $7\text{B}$+ scale is left to future work.
+\item \textbf{Estimator-vs-Lean theorem coverage:} Lean modules \texttt{NewTheory}, \texttt{UnsupervisedRBSpec}, and \texttt{HierarchicalBlue} prove finite algebraic, TVD, $1/F$, and population BLUE identities end-to-end; \texttt{ConvergenceRates}, \texttt{PrimitiveContraction}, and \texttt{CoupledContraction} prove conditional local contraction and perturbation bounds under explicit regularity hypotheses without formalizing Algorithm~\ref{alg:hbp-srb}'s post-damping standardization or collinearity guard.
+\end{itemize}
 
 \clearpage
 \section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}
 \label{app:exp12-15}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{Single-LLM \textsc{MT-Bench} Heuristic Confounder Stress Test ($K=17$, $N=2{,}575$, $80$ questions):} Explicitly distinct from our $58$-model \textsc{MT-Bench Real Human} evaluation above, pairing \textsc{GPT-4} with $16$ handcrafted verbosity/lexical/inverted heuristic features tests extreme feature-confounder resilience: \texttt{SRB-Spec} reaches $0.777$ raw / $0.750$ \texttt{CR-} vs.\ \texttt{Uniform} ($0.682/0.539$) and \texttt{Naive SVD} ($0.707/0.623$, $p_{\mathrm{Holm}} \le 1.2\times 10^{-7}$).
+\item \textbf{Single-LLM \textsc{MT-Bench} Heuristic Confounder Stress Test ($K=17$, $N=2{,}575$, $80$ questions):} Explicitly distinct from our $58$-model \textsc{MT-Bench Real Human} evaluation above, pairing \textsc{GPT-4} with $16$ handcrafted verbosity/lexical/inverted heuristic features tests extreme feature-confounder resilience: \texttt{SRB-Spec} reaches $0.777$ raw / $0.750$ \texttt{CR-} vs.\ \texttt{Uniform} ($0.682/0.539$) and \texttt{Naive SVD} ($0.707/0.623$, $p_{\mathrm{Holm}} \le 3.3\times 10^{-6}$ raw, $\le 1.22\times 10^{-7}$ \texttt{CR-}).
 \item \textbf{Controlled synthetic scaling ($500$ reps):} Verified $\mathrm{Beta}(1,\beta)$ power-law slopes ($1.960, 0.987, 0.491, 0.246$, $R^2\ge 0.997$), split-sample null bias ($+0.006\,[-0.006, +0.018]$, $p=0.448$, interior $K^\star=8$), local elasticity ($0.499$ at $\rho=0$ to $0.016$ at $\rho=0.8$), and asymmetric Huber median shift ($-\sqrt{\pi/2}\sigma\delta$).
 \item \textbf{\textsc{SummEval} ($100$ articles $\times 16$ systems):} Prompt copying ($0.485$) outscores the best summarizer ($0.328$) under lexical prompt--response TVD-MI, while \texttt{RB-Spec} reaches $+0.689\,[0.659, 0.718]$ Wild ($K=38$) and $+0.703\,[0.673, 0.732]$ Adv-Flood ($67\%$ raw adversaries) item Spearman vs.\ Uniform Mean ($0.515 / -0.201$) and Naive SVD ($0.497 / -0.500$, $p \le 4.4\times 10^{-18}$).
 \item \textbf{Affine calibration \& confounders:} On \textsc{SummEval} ($200$ splits), $m=20$ anchor articles cut MAE ($1.130 \to 0.370$, $p=4.27\times 10^{-18}$ at $m=10$) and lift $\mathrm{ICC(A,1)}$ ($0.334 \to 0.644$ vs.\ $\mathrm{ICC(C,1)}=0.647$). Under universal length confounders ($c=2$), \texttt{CR-RB-Spec} holds $0.577$ on \textsc{SummEval} vs.\ $0.276$ Vanilla \texttt{RB-Spec} ($p=1.72\times 10^{-12}$).

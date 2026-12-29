@@ -1,21 +1,23 @@
 \section{Related Work, Limitations, and Conclusion}
 \label{sec:related}
 
-\textbf{LLM-as-a-judge juries and TVD-MI.}
-Multi-judge ensembles improve reliability \citep{zheng2023judging,dubois2023alpacafarm,verga2024replacing} on \textsc{RewardBench} \citep{lambert2024rewardbench}, \textsc{RewardBench~2} \citep{malik2025rewardbench2}, \textsc{JudgeBench} \citep{tan2025judgebench}, and \textsc{SummEval} \citep{fabbri2021summeval}.
-\citet{robertson2026information} formulate TVD-MI evaluation and \citet{robertson2025identity} study sparse IRT, while \textsc{CARE} \citep{zhao2026care} models confounders; we bridge peer contrasts to spectral aggregation (Thm.~\ref{thm:variational-bridge}), quantify real $K_{\mathrm{eff}}$ saturation (Thm.~\ref{thm:diversity-law}), and prove hierarchical BLUE and coupled contraction (\texttt{HBP-SRB}, Thms.~\ref{thm:hbp-blue}--\ref{thm:contraction-rate}).
-
-\textbf{Crowdsourcing and verification.}
-Classical jury and crowdsourcing estimators \citep{condorcet1785,nitzan1982optimal,dawid1979maximum,karger2011iterative,ghosh2011moderates,zhang2014spectral,parisi2014ranking,jaffe2015estimating,huber1964robust,ledoit2004well} assume independent or non-cloned workers; our Lean~4 proofs \citep{mathlib2020} build on Davis--Kahan \citep{davis1970rotation}.
+\textbf{LLM juries, TVD-MI, and crowdsourcing.}
+Multi-judge ensembles improve evaluation \citep{zheng2023judging,dubois2023alpacafarm,verga2024replacing} on \textsc{RewardBench} \citep{lambert2024rewardbench}, \textsc{RewardBench~2} \citep{malik2025rewardbench2}, \textsc{JudgeBench} \citep{tan2025judgebench}, and \textsc{SummEval} \citep{fabbri2021summeval}.
+\citet{robertson2026information} formulate TVD-MI and \citet{robertson2025identity} study sparse IRT, while \textsc{CARE} \citep{zhao2026care} models confounders; we link linear peer contrasts to weighted spectral aggregation (Thm.~\ref{thm:variational-bridge}), measure real $K_{\mathrm{eff}}^{\mathrm{var}}$ saturation across $28{,}133$ items (Thm.~\ref{thm:diversity-law}), and introduce clone-resistant \texttt{HBP-SRB} (Thms.~\ref{thm:hbp-blue}--\ref{thm:contraction-rate}).
+Classical crowdsourcing methods \citep{condorcet1785,nitzan1982optimal,dawid1979maximum,karger2011iterative,ghosh2011moderates,zhang2014spectral,parisi2014ranking,huber1964robust} assume independent workers, while \citet{jaffe2015estimating} analyze dependent classifiers and \citet{ledoit2004well} shrink covariances (accommodating correlation but not cloned sign flips); our Lean~4 proofs \citep{mathlib2020} build on Davis--Kahan \citep{davis1970rotation}.
 
 \textbf{Limitations.}
-(1)~When an overrepresented family is strongest (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{EM} for $+10$--$79$~pp flood immunity.
-(2)~Without anchors, imperfect proxies ($r^2<1$) retain $(1-r^2)c^2v_W$, agreement cannot certify $F=0$ (Thm.~\ref{thm:diversity-law}), and low-correlation elites (\texttt{o1-preview}) are unidentifiable.
-(3)~Scaling online GRPO from \textsc{GPT-2} to $7\text{B}$--$70\text{B}$ policies and global non-local contraction outside the trust region remain future work.
+(1)~When an overrepresented family is strongest (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for flood immunity, and soft-thresholded \texttt{CR-HBP} beats power-$p$ on \textsc{Summarize} ($0.693$ vs.\ $0.677$).
+(2)~Without anchors or extra structure, imperfect proxies ($r^2<1$) retain $(1-r^2)c^2v_W$, second moments cannot certify $F=0$, heuristic $\mathrm{sign}(\sum v_{0,j})$ can flip under adversarial residual blocks (Appendix~\ref{app:exp24}), and low-correlation elites (\texttt{o1-preview}) incur convex weighting gaps.
+(3)~Corrected multi-seed $7\text{B}$+ online RLHF and end-to-end non-local normalized contraction remain future work.
 
 \textbf{Conclusion.}
-Separating statistical convergence from semantic validity clarifies when judge ensembles succeed: double-centering neutralizes copying, cross-fitting removes selection bias, real RM and frontier LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} achieves machine-checked coupled $O(1/F)$ contraction ($139$ Lean~4 theorems), strict \texttt{CR-} Pareto dominance, OOD flood transfer, and online GRPO robustness.
+Separating statistical convergence from semantic validity clarifies judge-ensemble limits: double-centering removes additive shifts, oriented peer contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} pairs $139$ Lean~4 theorems with sub-threshold clone immunity where near-duplicate guards collapse.
 
+\clearpage
 \section*{Impact Statement}
 This work develops mathematical theory, Lean~4 proofs, and unsupervised aggregation algorithms for automated judge ensembles, helping prevent silent evaluation failures from correlated clones, prompt copying, or stylistic confounders.
 A key risk is over-reliance on reference-free ensembles where judges share blind spots ($K_{\mathrm{eff}} \ll K$) or uncalibrated scales hide absolute error; our floor, saturation, and alignment bounds delineate when human anchor calibration remains mandatory.
+
+\section*{AI Disclosure Statement}
+Large language model coding assistants were used to assist with Lean~4 proof engineering, Python experiment scripting, LaTeX formatting, and independent adversarial quality-assurance audits during manuscript preparation. All theoretical statements, formal verification outputs (\texttt{lake build} and \texttt{\#print axioms}), empirical scripts, statistical checks, and final claims were deterministically executed and verified by the authors, who take full responsibility for the content of the paper.

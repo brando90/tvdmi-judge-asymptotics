@@ -1,0 +1,28 @@
+%% title: ICML 2027 Bulletproofing: UnsupervisedRBSpec.lean and 5-Benchmark CR- Parity (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 15:43
+%% experiment: 19_icml2027_bulletproofing_theory_lean_baselines_natural_panels_start_25Dec2026
+%% headline: 11 new Lean theorems (77 total, T1-T5 variational bridge and O(1/F)); 5-benchmark apples-to-apples CR- parity vs 9 baselines.
+
+\subsection*{Bottom line}
+Experiment~19 established the variational TVD-MI $\leftrightarrow$ weighted spectral aggregation bridge (Theorem~T1), proved unsupervised power-$p$ $O(1/F)$ recovery, $pK\varepsilon_R$ Lipschitz stability, flood-safe sign recovery, and the elite-minority alignment bound in \texttt{UnsupervisedRBSpec.lean} (+11 theorems, 77 total across 5 modules, 0 \texttt{sorry}), and built the 5-fold train-only apples-to-apples \texttt{CR-} length-residualized baseline suite against 9 external unsupervised aggregators (\texttt{Uniform}, \texttt{Median}, \texttt{Trimmed}, \texttt{Naive SVD}, \texttt{SML}, \texttt{Factor-EM}, \texttt{LW-GLS(1)}, \texttt{LW-GLS($\hat a$)}, \texttt{HC-Bal}).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r@{}}
+\toprule
+Component & Verification Scope & Outcome \\ \midrule
+Lean~4 \texttt{UnsupervisedRBSpec.lean} & T1--T5 (11 new, 77 total) & 3,291 \texttt{lake build} jobs, 0 \texttt{sorry}, standard axioms \\
+5-Benchmark Multi-Baseline Suite & \texttt{RB2}, \texttt{RB1}, \texttt{JB-4o}, \texttt{JB-Claude}, \texttt{MT-Bench} & Train-only 5-fold CV, half-tie 0.5, Holm--Bonferroni \\
+ICML~2027 Manuscript Port & \texttt{latex\_paper/icml2027/main.pdf} & Strict 8-page main body + named \texttt{main\_arxiv.pdf} \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Stage-1/2 \texttt{SRB-Spec} results are subsequently expanded to 8 benchmarks (24 regimes, 28,133 items) and unified damped Iterated Power-$p$ \texttt{HBP-SRB} in Experiments~20--21.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU (\texttt{run\_exp19\_suite.py}, \texttt{seed=42}, 408.85s, \$0.00 spend); Commit \texttt{8d52d3f}; \texttt{experiments/19\_icml2027\_bulletproofing\_theory\_lean\_baselines\_natural\_panels\_start\_25Dec2026/results.md}.
+\end{itemize}

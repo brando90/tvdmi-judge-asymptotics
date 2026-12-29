@@ -1,0 +1,31 @@
+%% title: Repo Audit, Bugfix Verifications, and Oriented Peer TVD-MI (11-21-2026)
+%% result-date: 11-21-2026
+%% result-time: 18:30
+%% experiment: 12_repo_audit_bugfixes_and_next_theory_roadmap_start_21Nov2026
+%% headline: Verified 5 simulation/theory bugfixes (Beta(1,beta) $R^2 \ge 0.997$, split-sample null bias $+0.006$ $p=0.448$, $K^\star=8$, oriented peer Spearman $+0.949$).
+
+\subsection*{Bottom line}
+Across five 500-repetition Monte Carlo verification checks (A--E, 10,000 bootstrap draws), Experiment~12 resolved historical fitting and evaluation artifacts: unconditional prompt TVD-MI rewards prompt copying (0.948 vs.\ Oracle 0.499), whereas oriented semantic peer TVD-MI restores clean separation (+0.249 Oracle, 0.000 Copier, $-0.249$ Inverter); $\mathrm{Beta}(1,\beta)$ scaling slopes match $1/\beta$ ($R^2 \ge 0.9972$); split-sample cross-fitting eliminates null selection bias ($+0.0063\,[-0.0058,+0.0184]$, $p=0.448$) with interior optimum $K^\star=8$; and local elasticity decays monotonically from 0.4990 ($\rho=0$) to 0.0160 ($\rho=0.80$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r@{}}
+\toprule
+Check & Measured Quantity & Verified Value (500 MC reps) \\ \midrule
+A: Bijection blindness & Prompt-Copier vs.\ Oracle unconditional TVD-MI & $0.948$ vs.\ $0.499$ (Spearman $-0.500$) \\
+A: Oriented peer TVD-MI & Oracle / Noisy / Copier / Inverter contrast & $+0.249 / +0.149 / -0.000 / -0.249$ (Spearman $+0.949$) \\
+B: Random-witness slopes & Log-log slopes for $\beta \in \{0.5, 1, 2, 4\}$ & $1.9596, 0.9871, 0.4906, 0.2464$ ($R^2 \ge 0.9972$) \\
+C: Split-sample null & Null bias at $\tau=0, n=50, K=1024$ & $+0.0063$ vs.\ Naive $+0.3155$ ($p=7.6\times 10^{-83}$) \\
+D: Adversarial Huber & Median vs.\ Mean RMSE ($\delta=0.15, K=1024$) & $0.0302$ vs.\ $0.0863$ ($p=1.26\times 10^{-83}$) \\
+E: Local elasticity & Elasticity ($K\in[16,256]$), $\rho=0 \to 0.80$ & $0.4990 \to 0.0160$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Controlled synthetic Monte Carlo verification only; real multi-LLM evaluations begin in Experiments~13--23.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU NumPy/SciPy (\texttt{run\_audit\_and\_verifications.py}, 94.54s); Commit \texttt{58679cb}; \texttt{experiments/12\_repo\_audit\_bugfixes\_and\_next\_theory\_roadmap\_start\_21Nov2026/results.md}; Google Doc \url{https://docs.google.com/document/d/14JuGIAOMoWrBrI4pLcxj20oExt-okDbwU18rzdpZuLA/edit}.
+\end{itemize}

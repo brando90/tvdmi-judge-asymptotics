@@ -2,29 +2,28 @@
 \label{sec:lean}
 
 All $139$ formal statements across nine modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}295$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, depending only on \texttt{[propext, Classical.choice, Quot.sound]}.
-Table~\ref{tab:lean-honest} distinguishes end-to-end Mathlib proofs from structured-hypothesis algebraic skeletons.
+Table~\ref{tab:lean-honest} distinguishes end-to-end finite proofs from structured-hypothesis conditional lemmas; estimator-level steps beyond Lean (such as Algorithm~\ref{alg:hbp-srb}'s post-damping standardization and heuristic sign orientation) are tested empirically in Section~\ref{sec:experiments}.
 
 \begin{table}[t]
 \centering
 \caption{\textbf{Honest scope of Lean~4.29.0 formalization ($139$ theorems, $0$ \texttt{sorry}).}}
 \label{tab:lean-honest}
 \scriptsize
-\renewcommand{\arraystretch}{0.84}
+\renewcommand{\arraystretch}{0.86}
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}lclp{3.45cm}@{}}
 \toprule
 Module & \# & Scope Type & Key Verified Results \\
 \midrule
-\texttt{Basic} & 28 & Algebraic / limit & Equicorrelated floor, adversarial $\delta^\star$, rank preservation, miss-prob.\ decay \\
+\texttt{Basic} & 28 & Algebraic / limit & Equicorrelated floor, adversarial $\delta^\star$, rank preservation, miss-prob.\ bound \\
 \texttt{NewTheory} & 15 & End-to-end finite & Variational TVD duality, injection blindness, double-centering, $1/F$, Cauchy--Schwarz \\
 \texttt{SpectralCal.} & 11 & Structured hyp. & $\mathrm{ICC(A,1)}<\mathrm{ICC(C,1)}$, $O(1/m)$ anchor, confounder floor, rank-1 Rayleigh DK \\
 \texttt{MultiFactor} & 12 & Mixed finite/meas. & Shrinkage dominance, $(1-r^2)c^2v_W$, rank-$r$ trace DK, Hahn-event \& partition TVD \\
-\texttt{Unsup.RBSpec} & 11 & End-to-end finite & Variational bridge (T1), power-$p$ $O(1/F)$ (T2), $pK\varepsilon_R$ Lipschitz (T3), sign (T4), elite gap (T5) \\
-\texttt{Hier.Blue} & 21 & End-to-end finite & Sherman--Morrison BLUE \& $F{=}2$ dom.\ (T6), soft-thr.\ zero leakage (T7), $F{+}A/K$, $K_{\mathrm{eff}}$ (T8) \\
-\texttt{Conv.Rates} & 14 & Structured hyp. & Damped geometric contraction \& noisy floor, Stage-2 weight \& quad.\ bound (T9), soft-thr.\ bias \\
+\texttt{Unsup.RBSpec} & 11 & End-to-end finite & Weighted Gram identity (T1), power-$p$ $O(1/F)$ (T2), $pK\varepsilon_R$ (T3), $\sum a_j/m_j$ (T4), elite (T5) \\
+\texttt{Hier.Blue} & 21 & End-to-end finite & Population BLUE \& $F{=}2$ dom.\ (T6), soft-thr.\ zero leakage (T7), $F{+}A/K$, $K_{\mathrm{eff}}$ (T8) \\
+\texttt{Conv.Rates} & 14 & Structured hyp. & Unnormalized damped contraction \& noisy floor, Stage-2 weight bound (T9), soft-thr.\ bias \\
 \texttt{Prim.Contr.} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE \& $O(1/F)$ excess var.\ (T10a), primitive $L_{\mathrm{prim}}{=}C/F{<}1$ (T10b), Kantorovich (T10c) \\
-\texttt{Coupl.Contr.} & 12 & Mixed / struct.\ hyp. & Coupled $(a,m_{\mathrm{eff}}(a))$ $O(1/F)$ contraction $L_{\mathrm{coupled}}{<}1$, $2{\times}2$ product-space contraction (T11) \\
+\texttt{Coupl.Contr.} & 12 & Mixed / struct.\ hyp. & Conditional coupled $(a,m_{\mathrm{eff}})$ $O(1/F)$ contraction $L_{\mathrm{coupled}}{<}1$, $2{\times}2$ product (T11) \\
 \bottomrule
 \end{tabular}
-\vspace{-8pt}
 \end{table}

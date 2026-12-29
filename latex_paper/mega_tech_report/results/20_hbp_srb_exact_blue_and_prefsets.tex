@@ -1,0 +1,33 @@
+%% title: Exact Hierarchical BLUE (HBP-SRB), Pref-Sets Human Preferences, and Real Effective Panel Size Saturation (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 18:12
+%% experiment: 20_hbp_srb_exact_blue_real_human_prefs_and_diversity_floor_start_25Dec2026
+%% headline: 98 Lean theorems (T6-T8); 8 benchmarks / 24 regimes (28,133 items); real $K_{\mathrm{eff}}^{\mathrm{var}}$ collapses to 2.88-11.95 across K=33-174.
+
+\subsection*{Bottom line}
+Experiment~20 proved via Sherman--Morrison block inversion that the exact Gauss--Markov BLUE under hierarchical family correlation weights judges by $w_j^\star \propto a_f / [\psi_f(1 + (K_f - 1)\rho_f)]$ (\texttt{HierarchicalBlue.lean}, +21 theorems, 98 total), aligned 58 real reward/DPO models across 22,775 real human preference pairs (\textsc{Pref-Sets}: \textsc{MT-Bench Human}, \textsc{Anthropic HH}, \textsc{OpenAI Summarize}, \textsc{Stanford SHP}), and measured centered $K_{\mathrm{eff}}^{\mathrm{var}}$ collapsing to $2.88$--$11.95$ across $K=33$--$174$ real judges.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Real Judge Ecosystem & $K$ & $N$ & Floor $F$ & Centered $K_{\mathrm{eff}}^{\mathrm{var}}$ & $\rho_{\mathrm{in}} / \rho_{\mathrm{out}}$ \\ \midrule
+\textsc{RewardBench 2} (RMs) & 174 & 1,753 & 0.194 & 2.88 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\textsc{RewardBench v1} & 52 & 2,985 & --- & 4.63 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\textsc{JudgeBench GPT-4o} & 33 & 350 & --- & 3.46 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\textsc{MT-Bench Real Human} & 58 & 3,355 & --- & 4.62 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\textsc{Anthropic HH-RLHF} & 58 & 8,679 & --- & 8.21 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\textsc{Stanford SHP} & 58 & 1,741 & --- & 10.57 & $0.228 / 0.073$ ($3.1\times$) \\
+\textsc{OpenAI Summarize} & 58 & 9,000 & --- & 11.95 & $\rho_{\mathrm{in}} > \rho_{\mathrm{out}}$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Soft-thresholded \texttt{HBP-SRB} trailed 1-step \texttt{SRB-Spec} by 5.9~pp on \textsc{RB2 WeakClone} (0.639 vs.\ 0.698); resolved by unified damped Iterated Power-$p$ \texttt{HBP-SRB} in Experiment~21.
+  \item On \textsc{RB2}, \texttt{within\_family\_first} achieved lower initial MSE (0.163 at $K=64$) than \texttt{cross\_family\_diverse} (0.211) because the largest family (\textsc{Skywork}) has higher single-judge accuracy.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU (\texttt{run\_exp20\_suite.py}, \texttt{run\_exp20\_real\_diversity\_floor.py}, \texttt{seed=42}, \$0.00 spend); Lean~4.29.0 \texttt{HierarchicalBlue.lean} (98 total); Commit \texttt{f56584a}; \texttt{RESULTS\_EXP20\_ORAL\_BULLETPROOF\_12-25-2026.md}.
+\end{itemize}

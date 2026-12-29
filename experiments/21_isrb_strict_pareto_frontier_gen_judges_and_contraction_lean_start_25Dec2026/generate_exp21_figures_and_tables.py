@@ -30,6 +30,8 @@ LATEX_GEN.mkdir(parents=True, exist_ok=True)
 LATEX_FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.size": 8.5,
     "axes.titlesize": 9.5,
     "axes.labelsize": 8.5,

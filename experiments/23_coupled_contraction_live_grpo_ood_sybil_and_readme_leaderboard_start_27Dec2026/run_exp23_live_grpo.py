@@ -22,7 +22,7 @@ import torch.nn.functional as F
 from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer
 
-REPO_ROOT = Path("/Users/brandomiranda/tvdmi-judge-asymptotics")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 EXP19_DIR = REPO_ROOT / "experiments/19_icml2027_bulletproofing_theory_lean_baselines_natural_panels_start_25Dec2026"
 EXP21_DIR = REPO_ROOT / "experiments/21_isrb_strict_pareto_frontier_gen_judges_and_contraction_lean_start_25Dec2026"
 EXP23_DIR = REPO_ROOT / "experiments/23_coupled_contraction_live_grpo_ood_sybil_and_readme_leaderboard_start_27Dec2026"
@@ -402,16 +402,8 @@ def main() -> None:
     print(f"\nLive Online GRPO complete in {time.time()-t0:.1f}s!", flush=True)
     print(pd.DataFrame(eval_rows).to_string(index=False), flush=True)
 
-    # Clean temporary downloaded sentiment judge caches (keep models--gpt2!)
-    hf_hub = Path.home() / ".cache/huggingface/hub"
-    for _, repo, _ in ENSEMBLE_JUDGES + [("gold", GOLD_EVAL_REPO, "")]:
-        d = hf_hub / ("models--" + repo.replace("/", "--"))
-        if d.exists():
-            shutil.rmtree(d, ignore_errors=True)
-    d_imdb = hf_hub / "datasets--stanfordnlp--imdb"
-    if d_imdb.exists():
-        shutil.rmtree(d_imdb, ignore_errors=True)
-    print("Cleaned temporary HF judge/IMDb caches cleanly.", flush=True)
+    # Note (12-28-2026 QA fix m11): Automatic deletion of shared ~/.cache/huggingface/hub
+    # directories was removed to preserve reproducibility across concurrent local runs.
 
 
 if __name__ == "__main__":

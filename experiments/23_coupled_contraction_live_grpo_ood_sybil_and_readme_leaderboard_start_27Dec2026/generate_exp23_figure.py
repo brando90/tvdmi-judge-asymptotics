@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO_ROOT = Path("/Users/brandomiranda/tvdmi-judge-asymptotics")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 EXP23_DIR = REPO_ROOT / "experiments/23_coupled_contraction_live_grpo_ood_sybil_and_readme_leaderboard_start_27Dec2026"
 RES_DIR = EXP23_DIR / "results"
 FIG_DIRS = [
@@ -28,6 +28,8 @@ for d in FIG_DIRS:
 
 def main() -> None:
     plt.rcParams.update({
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
         "font.family": "DejaVu Sans",
         "font.size": 9.5,
         "axes.titlesize": 10.5,

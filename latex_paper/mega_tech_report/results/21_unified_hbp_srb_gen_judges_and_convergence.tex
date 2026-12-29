@@ -1,0 +1,31 @@
+%% title: Unified Damped Iterated Power-p HBP-SRB, Frontier 2025 Gen LLMs, and ConvergenceRates.lean (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 23:24
+%% experiment: 21_isrb_strict_pareto_frontier_gen_judges_and_contraction_lean_start_25Dec2026
+%% headline: Unified CR-HBP-SRB (0.7273 clean / 0.7105 flood); 14 Frontier Gen LLMs hit $K_{\mathrm{eff}}^{\mathrm{var}}=2.90$ (188 fused: 3.00); 112 Lean thms.
+
+\subsection*{Bottom line}
+Experiment~21 unified Stage-2 aggregation into damped Iterated Power-$p$ \texttt{HBP-SRB} ($p=6, T=5, \alpha=0.75, \tau_0=0.10, \gamma=0.5$), achieving strict \texttt{CR-} Pareto dominance ($0.7273$ clean / $0.7105$ flood) over 1-step \texttt{CR-SRB}, soft-thresholded \texttt{CR-HBP}, \texttt{CR-HC-Bal}, \texttt{CR-LW($\hat a$)}, and \texttt{CR-SVD}. Across 14 frontier 2025 generative LLM judges on \textsc{RB2}, $K_{\mathrm{eff}}^{\mathrm{var}}=2.90$, and fusing all 174 RMs $+$ 14 Gen LLMs ($K=188$) yields $K_{\mathrm{eff}}^{\mathrm{var}}=3.00$. Proved 14 new theorems in \texttt{ConvergenceRates.lean} (112 total).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Estimator / Panel & Clean Mean (8 reg., \texttt{CR-}) & Flood Mean (9 reg., \texttt{CR-}) & \textsc{RB2 WeakClone} (\texttt{CR-}) \\ \midrule
+\textbf{\texttt{CR-HBP-SRB} (Iter.\ Power-$p$, Ours)} & \textbf{0.7273} & \textbf{0.7105} & \textbf{0.708} \\
+\texttt{CR-SRB-Spec} (1-step) & 0.719 & 0.706 & 0.702 \\
+\texttt{CR-HBP-SRB} (soft-thr) & 0.726 & 0.690 & 0.646 \\
+\texttt{CR-HC-Bal} & 0.706 & 0.695 & --- \\
+\texttt{CR-LW-GLS($\hat a$)} & 0.707 & 0.700 & --- \\
+\texttt{CR-SVD} / \texttt{CR-SML} / \texttt{CR-EM} & 0.727--0.728 & 0.373--0.377 & collapsed \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item On strictly held-out \textsc{AlpacaEval / Tulu-13B} Best-of-16 (5 input RMs, \texttt{UltraRM-13B} held out), 1-step \texttt{SRB-Spec} ($+0.452 / +0.450\,z$) edges \texttt{HBP-SRB} ($+0.414 / +0.413\,z$) while both remain flood-invariant vs.\ \texttt{SVD}/\texttt{EM} ($-0.183 / -0.184\,z$).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU (\texttt{run\_exp21\_suite.py}, \texttt{run\_exp21\_frontier\_gen\_and\_bon.py}, \texttt{seed=42}, \$0.00 spend); Lean~4.29.0 \texttt{ConvergenceRates.lean} (112 total); Commit \texttt{ff92031}; \texttt{RESULTS\_EXP21\_ORAL\_BESTPAPER\_12-25-2026.md}.
+\end{itemize}

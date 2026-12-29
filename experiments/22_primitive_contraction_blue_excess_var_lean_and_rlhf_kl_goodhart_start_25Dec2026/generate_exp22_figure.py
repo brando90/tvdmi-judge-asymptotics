@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO_ROOT = Path("/Users/brandomiranda/tvdmi-judge-asymptotics")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 EXP22_DIR = REPO_ROOT / "experiments/22_primitive_contraction_blue_excess_var_lean_and_rlhf_kl_goodhart_start_25Dec2026"
 RES_DIR = EXP22_DIR / "results"
 FIG_DIR = EXP22_DIR / "figures"
@@ -18,6 +18,8 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 LATEX_FIG.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.family": "DejaVu Sans",
     "font.size": 8.0,
     "axes.titlesize": 8.8,

@@ -1,0 +1,31 @@
+%% title: Shared-Error Diversity-Information Floor and Observational Equivalence (11-30-2026)
+%% result-date: 11-30-2026
+%% result-time: 01:14
+%% experiment: 18_judge_diversity_information_assumption_start_30Nov2026
+%% headline: 15/17 frozen predictions PASS; identical pairwise corr (0.6874 vs 0.6867) hides 0.425 relative MSE floor; excess CE/RPS/TVD monotone in omega.
+
+\subsection*{Bottom line}
+Pre-registered Experiment~18 (\texttt{predict.py} frozen at commit \texttt{6e8329e}) passed 15/17 checks (2 small-$K$/estimation-noise misses reported candidly). Shared error $\omega\in\{0,0.1,0.25,0.5,1.0\}$ caps $K_{\mathrm{eff}}$ at $1094.1, 10.6, 4.3, 2.1, 1.1$ at $K=1{,}024$ (theory $1024, 10.7, 4.3, 2.2, 1.1$) and increases excess CE, RPS, and TVD monotonically ($\rho=1.00$). Two worlds with indistinguishable pairwise judge correlation ($0.6874$ vs.\ $0.6867$ at $K=64$) suffer $0.000$ vs.\ $0.425$ uncalibrated relative MSE ($0.379$ calibrated), proving pairwise agreement alone cannot certify $F=0$.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+Shared $\omega$ ($K=1024, \sigma_e=0.03$) & Excess RPS & Excess CE & Excess TVD & TVD-MI RMSE & $K_{\mathrm{eff}}$ (Meas./Th.) & Spearman / Pearson \\ \midrule
+0.00 & 0.0001 & 0.0002 & 0.0020 & 0.0033 & 1094.1 / 1024.0 & 1.000 / 1.000 \\
+0.10 & 0.0058 & 0.0152 & 0.0479 & 0.0332 & 10.6 / 10.7 & 0.972 / 0.977 \\
+0.25 & 0.0132 & 0.0348 & 0.0777 & 0.0524 & 4.3 / 4.3 & 0.936 / 0.944 \\
+0.50 & 0.0234 & 0.0611 & 0.1088 & 0.0740 & 2.1 / 2.2 & 0.885 / 0.896 \\
+1.00 & 0.0383 & 0.0984 & 0.1464 & 0.1047 & 1.1 / 1.1 & 0.800 / 0.817 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Controlled Gaussian judge worlds only; real multi-LLM $K_{\mathrm{eff}}^{\mathrm{var}}$ saturation is measured directly in Experiments~20--21.
+  \item Two pre-registered checks (P2.3 small-$K$ tolerance and P2.5 32-judge learned-weight estimation variance $+0.014$ on \texttt{clones\_know\_little}) failed and are retained verbatim.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU NumPy/SciPy (no LLM); Pre-reg \texttt{6e8329e}, results \texttt{8252d62}; \texttt{results.md}; Google Doc \url{https://docs.google.com/document/d/14GUkJD7lvUNJtDiHjXsIaCPut_pKiT0sdW-B8uHtHvQ/edit}.
+\end{itemize}

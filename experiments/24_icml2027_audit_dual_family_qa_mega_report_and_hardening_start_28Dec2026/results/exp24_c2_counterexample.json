@@ -1,0 +1,7 @@
+{
+  "min_eig_residual_cov": 0.15,
+  "t4_sum_a_over_m": 0.1821587276195556,
+  "pilot_alignment_aTv": -0.6340189254280841,
+  "hbp_alignment_aTw": -1.4432638084881275,
+  "counterexample_confirmed": true
+}

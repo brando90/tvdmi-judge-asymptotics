@@ -1,0 +1,28 @@
+%% title: Shrinkage SRB-Spec, JudgeBench, Partial Proxies, and MultiFactorContinuous.lean (11-21-2026)
+%% result-date: 11-21-2026
+%% result-time: 21:17
+%% experiment: 15_shrinkage_partial_confounders_and_multifactor_lean_start_21Nov2026
+%% headline: SRB-Spec shrinkage, 33-judge JudgeBench, partial-proxy MSE matches $(1-r^2)c^2 v_W$ (max diff 0.022), 0/10,500 rank-$r$ DK violations (66 Lean thms).
+
+\subsection*{Bottom line}
+Experiment~15 introduced residualized shrinkage \texttt{SRB-Spec}, evaluated on 33-judge \textsc{JudgeBench}, verified the partial-proxy confounder floor $(1-r^2)c^2 v_W$ across $r\in[0,1]$ (500 MC reps: empirical MSE $2.355 \to 1.231 \to 0.086$ vs.\ theory $2.334 \to 1.231 \to 0.084$, max diff $0.022$), confirmed $0/10{,}500$ violations of rank-$r$ ($r\in\{1,2,3\}$) Davis--Kahan subspace leakage on \textsc{RewardBench 2}, and proved 12 new Lean~4 theorems in \texttt{MultiFactorContinuous.lean} (66 total).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+Experiment 15 Verification & Theory / Bound & Measured \\ \midrule
+Partial-proxy confounder MSE ($r=0 \to 0.7 \to 1.0$) & $2.334 \to 1.231 \to 0.084$ & $2.355 \to 1.231 \to 0.086$ (max diff $0.022$) \\
+Rank-$r$ Davis--Kahan leakage ($r\in\{1,2,3\}$, \textsc{RB2}) & $2r\varepsilon/g$ & $0/10{,}500$ bound violations \\
+Lean~4 \texttt{MultiFactorContinuous.lean} & $+12$ theorems & $66/66$ total, 0 \texttt{sorry}, standard axioms \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Single-step \texttt{SRB-Spec} is later strictly Pareto-dominated by unified damped Iterated Power-$p$ \texttt{HBP-SRB} in Experiments~20--21.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python~3.11 CPU (\texttt{run\_exp15\_suite.py}, \texttt{seed=42}, 25.4s); Lean~4.29.0 \texttt{MultiFactorContinuous.lean} (66 total); Commit \texttt{6f51508}; \texttt{results.md}.
+\end{itemize}

@@ -1,0 +1,30 @@
+%% title: PrimitiveContraction.lean, Exact Stage-2 Jacobians, and Real Gold RLHF KL-Goodhart Curves (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 11:38
+%% experiment: 22_primitive_contraction_blue_excess_var_lean_and_rlhf_kl_goodhart_start_25Dec2026
+%% headline: 127 Lean thms (T10a/b/c); exact rho(J)<1 on 8/8 real benchmarks; HBP-SRB \#1 on all 4 real gold RB2 RLHF regimes (7,012 gens); 5-seed std <= 0.0012.
+
+\subsection*{Bottom line}
+Experiment~22 added \texttt{PrimitiveContraction.lean} (+15 theorems, 127 total: zero-first-order BLUE excess variance $O(1/F)$, primitive clone-invariant $L_{\mathrm{prim}}=C_{\mathrm{prim}}/F<1$, Kantorovich interior-$\rho_f$ ratio), computed exact $K\times K$ Stage-2 Jacobians ($\rho(J)\in[0.197,0.759]<1$, $\|J\|_2\in[0.210,0.852]<1$ on 8/8 real benchmarks), evaluated real gold-label RLHF KL-Goodhart curves on \textsc{RB2} ($7{,}012$ generations, zero RM proxy: \texttt{HBP-SRB} \#1 across all 4 regimes, $0.701$--$0.797$ vs.\ \texttt{SVD}/\texttt{EM} $0.185$--$0.312$), and confirmed 5-seed CV stability (std $\le 0.0012$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Verification Suite & \texttt{HBP-SRB} & \texttt{SRB-Spec} & \texttt{SVD} / \texttt{Factor-EM} \\ \midrule
+\textsc{RB2} Real Gold KL-Goodhart: Full / Nat.\ Skew & \textbf{0.766 / 0.797} & --- & --- \\
+\textsc{RB2} Real Gold KL-Goodhart: WeakClone / PolFlood & \textbf{0.701 / 0.710} & --- & 0.185--0.312 \\
+Exact $K\times K$ Stage-2 Jacobian (8/8 real suites) & $\rho(J)\in[0.197,0.759]$ & $\|J\|_2\in[0.210,0.852]$ & All $<1$ \\
+5-Seed CV Stability (\texttt{seeds 42..46}, 6 core regimes) & std $\le 0.0012$ & --- & --- \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item \textsc{OpenAI Summarize} had $\|J\|_\infty=1.227$ (reported transparently alongside $\rho(J)<1$ and $\|J\|_2<1$).
+  \item On DPO-aligned \textsc{Zephyr-7B} and small-$N$ \textsc{MT-Bench} Best-of-16 ($K=5$), misaligned older RMs hurt spectral methods and \texttt{HC-Bal} leads on \textsc{MT-Bench}, reinforcing Theorem~3.3's anchor warning.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU (\texttt{run\_exp22\_suite.py}, \$0.00 spend); Lean~4.29.0 \texttt{PrimitiveContraction.lean} (127 total); Commit \texttt{e3c3951}; \texttt{RESULTS\_EXP22\_BESTPAPER\_12-25-2026.md}.
+\end{itemize}

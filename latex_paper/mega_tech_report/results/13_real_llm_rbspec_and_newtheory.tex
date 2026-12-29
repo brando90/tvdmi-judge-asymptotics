@@ -1,0 +1,28 @@
+%% title: Real-LLM Validation (SummEval, MT-Bench), RB-Spec TVD-MI, and NewTheory.lean (11-21-2026)
+%% result-date: 11-21-2026
+%% result-time: 19:24
+%% experiment: 13_real_llm_validation_hierarchical_rb_spectral_theory_and_lean_start_21Nov2026
+%% headline: SummEval prompt-copying falsified (0.485 vs 0.328); RB-Spec flood Spearman +0.703 vs -0.500 SVD; 15 Lean theorems (43 total).
+
+\subsection*{Bottom line}
+On real \textsc{SummEval} ($100$ articles $\times 16$ systems), verbatim prompt copying achieves higher lexical prompt--response TVD-MI ($0.485$) than the strongest summarizer ($0.328$), empirically confirming Theorem~2.2. Redundancy-balanced spectral aggregation (\texttt{RB-Spec}) resists $67\%$ cloned adversarial floods ($+0.703\,[0.673, 0.732]$ item Spearman vs.\ $-0.500$ Naive SVD, $p \le 4.4\times 10^{-18}$), backed by 15 new end-to-end finite Lean~4 theorems in \texttt{NewTheory.lean} (43 total).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+Benchmark / Regime & \texttt{RB-Spec} & Naive SVD / Uniform \\ \midrule
+\textsc{SummEval} Prompt-Copy TVD-MI (best sys.\ 0.328) & $0.485$ (copying) & Falsifies unconditional TVD-MI \\
+\textsc{SummEval} Wild ($K=38$, item Spearman) & $+0.689\,[0.659, 0.718]$ & $+0.497$ SVD / $+0.515$ Unif. \\
+\textsc{SummEval} Adv-Flood ($67\%$ adv., item Spearman) & $+0.703\,[0.673, 0.732]$ & $-0.500$ SVD / $-0.201$ Unif. \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Superseded as primary empirical benchmark by the 8-benchmark, 24-regime suites in Experiments~19--23; Spearman correlation is secondary to accuracy and proper-score metrics.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python CPU (\texttt{run\_real\_llm\_and\_theory\_suite.py}); Lean~4.29.0 \texttt{NewTheory.lean} (43 total theorems); Commit \texttt{6820a39}; \texttt{results.md}; Google Doc \url{https://docs.google.com/document/d/1ObShZ0GCxgpH_Di4DS46tvJc05Jggl2RuRo5JmI18Go/edit}.
+\end{itemize}
