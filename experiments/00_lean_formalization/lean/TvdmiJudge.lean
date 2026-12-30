@@ -7,3 +7,4 @@ import TvdmiJudge.HierarchicalBlue
 import TvdmiJudge.ConvergenceRates
 import TvdmiJudge.PrimitiveContraction
 import TvdmiJudge.CoupledContraction
+import TvdmiJudge.SphereContractionAndSign
