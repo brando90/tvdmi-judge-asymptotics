@@ -392,7 +392,7 @@ def run_study_25a() -> dict:
     )
 
     h25a3_block_icc = {}
-    for rkey in ["Clean", "Nat. Skew", "Flood rho=0.90", "Flood rho=0.85", "Flood rho=0.75"]:
+    for rkey in ["Clean", "Nat. Skew", f"Flood rho={0.90}", f"Flood rho={0.85}", f"Flood rho={0.75}"]:
         h25a3_block_icc[rkey] = paired_cluster_and_stratified_stats(
             oof_bank[(rkey, "CR-HBP-SRB (no guard, p=6)")],
             oof_bank[(rkey, "CR-Block-ICC BLUE")],
@@ -528,7 +528,7 @@ def main() -> None:
 
     df_a = pd.read_csv(RES_DIR / "exp25a_8bench_subthreshold_all.csv")
     piv = df_a.pivot_table(index="method", columns="regime", values="acc", aggfunc="mean")
-    show_cols = ["Clean", "Nat. Skew", "Flood rho=0.997", "Flood rho=0.95", "Flood rho=0.90", "Flood rho=0.85", "Flood rho=0.75"]
+    show_cols = ["Clean", "Nat. Skew", f"Flood rho={0.997}", f"Flood rho={0.95}", f"Flood rho={0.90}", f"Flood rho={0.85}", f"Flood rho={0.75}"]
     print("\n=== 8-BENCHMARK MACRO CR- ACCURACY (28,133 ITEMS) ===", flush=True)
     print(piv[show_cols].round(4).to_string(), flush=True)
     print("\nH25-A1 all 6 confirmed:", sum_a["H25_A1_all_6_confirmed"], flush=True)

@@ -1,0 +1,11 @@
+{
+  "n_panels": 16,
+  "n_inside_lean_trust_ball": 16,
+  "n_monotone_contraction_10steps": 16,
+  "max_e0_clean": 0.5524609878264544,
+  "min_trust_radius_clean": 0.5055272871912729,
+  "max_e0_flood90": 0.8977341208733851,
+  "min_trust_radius_flood90": 0.2777949189227778,
+  "max_e5_across_16": 0.533890749881745,
+  "min_signal_over_resid_ratio": 0.8403015583484452
+}

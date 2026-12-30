@@ -526,10 +526,11 @@ theorem davis_kahan_chordal_from_sin_bound {K : ℕ}
   exact ⟨hs_cases, by linarith⟩
 
 /-- Machine-checked rational boundary analysis of the 4-judge C2 panel
-    `a = (1/5, 1/5, -3/20, -3/20)` with `R_{34} = 17/20` (`p = 6`):
+    `a = (1/5, 1/5, -3/20, -3/20)` with `R_{34} = 17/20` (`p = 6`, neglecting
+    `O(10^{-9})` off-block `a_i^6 a_j^6` mass terms so `m_{1,2} = 1, m_{3,4} = 1 + (17/20)^6`):
     Theorem T4's weighted-loading sum is strictly positive, yet the balanced rank-1
-    signal norm squared is strictly smaller than the adversarial block's balanced
-    residual eigenvalue, explaining why the eigengap premise of
+    signal norm squared (`0.1127`) is strictly smaller than the adversarial block's balanced
+    residual eigenvalue (`1.3107`), explaining why the eigengap premise of
     `spectral_sign_orientation_certified` is essential. -/
 theorem c2_counterexample_t4_holds_yet_signal_subdominant :
     let m34 : ℝ := 1 + (17 / 20 : ℝ) ^ 6

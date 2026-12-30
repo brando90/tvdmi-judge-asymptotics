@@ -33,9 +33,10 @@ When conditionally independent semantic peers $W_j$ ($W_j \perp Y_c \mid Z^\star
 \paragraph{Connecting Linear Peer Contrasts to Spectral Judge Aggregation.}
 To analyze continuous or pairwise judge matrices $Z \in \R^{N \times K}$ (within-prompt centered against prompt shifts), consider the empirical linear peer contrast $\widehat{\Delta}_{\mathrm{peer}}(j, z) = \frac{1}{N}\sum_{i=1}^N Z_{ij} z_i$ between judge $j$ and a candidate latent quality vector $z \in \R^N$ ($\|z\|_2 = 1$).
 
-\begin{theorem}[Algebraic equivalence of weighted squared linear peer contrast and Stage-1 \texttt{RB-Spec} (T1)]
+\begin{theorem}[Variational linear-contrast bound and Stage-1 \texttt{RB-Spec} Gram identity (T1, T12a)]
 \label{thm:variational-bridge}
-For any centered judge score matrix $Z \in \R^{N \times K}$, judge weights $w_j \ge 0$, and candidate score vector $z \in \R^N$,
+For any equal-mass finite distributions $p, q$ and critic $s : \mathcal{A}\to[-1,1]$, $\frac{1}{2}|\E_p[s]-\E_q[s]|\le\tvd(p,q)$ (attained by $s^\star(x)=2\mathbf{1}\{p(x)\ge q(x)\}-1$).
+For any centered score matrix $Z \in \R^{N \times K}$, weights $w_j \ge 0$, and candidate vector $z \in \R^N$,
 \begin{equation}
 \label{eq:variational-bridge}
 \begin{aligned}
@@ -44,8 +45,8 @@ For any centered judge score matrix $Z \in \R^{N \times K}$, judge weights $w_j 
 &= z^\top (Z W Z^\top) z \ge 0,
 \end{aligned}
 \end{equation}
-where $W = \mathrm{diag}(w_1, \dots, w_K)$.
-Maximizing this redundancy-balanced squared linear peer-contrast surrogate over $\|z\|_2 = 1$ with $w_j = d_j^2 = m_j^{-1}$ is algebraically identical to extracting the leading left singular vector of $Z^{\mathrm{bal}} = Z D$ (Stage-1 \texttt{RB-Spec}).
+where $W = \mathrm{diag}(w_1, \dots, w_K)$ (bounded by $4(\sum_j w_j)\tvd(p,q)^2$ when $Z_{ij}z_i = (p_i-q_i)s_{ij}$).
+Maximizing Eq.~\eqref{eq:variational-bridge} over $\|z\|_2 = 1$ with $w_j = d_j^2 = m_j^{-1}$ is identical to extracting the top left singular vector of $Z^{\mathrm{bal}} = Z D$ (Stage-1 \texttt{RB-Spec}).
 \end{theorem}
 
 Theorem~\ref{thm:variational-bridge} links linear peer contrasts to weighted spectral aggregation (as a quadratic surrogate distinct from the nonlinear $\sup$-norm $\tvd$ functional; semantic validity remains an external identification assumption), while Stage-2 \texttt{SRB-Spec} and \texttt{HBP-SRB} refine this pilot via residualized precision weighting.

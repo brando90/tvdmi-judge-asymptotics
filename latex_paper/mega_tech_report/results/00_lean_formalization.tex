@@ -1,11 +1,11 @@
-%% title: Lean 4.29.0 Machine-Checked Verification Suite (04-06-2026 to 12-27-2026)
+%% title: Lean 4.29.0 Machine-Checked Verification Suite (04-06-2026 to 12-29-2026)
 %% result-date: 04-06-2026
 %% result-time: 01:28
 %% experiment: 00_lean_formalization
-%% headline: 139 machine-checked Lean 4.29.0 theorems across 9 modules, 0 sorry, 0 warnings, standard axioms only.
+%% headline: 151 machine-checked Lean 4.29.0 theorems across 10 modules, 0 sorry, 0 warnings, standard axioms only.
 
 \subsection*{Bottom line}
-All 139 formal statements across nine Lean~4.29.0 modules with Mathlib (\texttt{Basic}, \texttt{NewTheory}, \texttt{SpectralCalibration}, \texttt{MultiFactorContinuous}, \texttt{UnsupervisedRBSpec}, \texttt{HierarchicalBlue}, \texttt{ConvergenceRates}, \texttt{PrimitiveContraction}, and \texttt{CoupledContraction}) compile cleanly via \texttt{lake build} (3,295 jobs, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero compiler warnings) depending strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+All 151 formal statements across ten Lean~4.29.0 modules with Mathlib (\texttt{Basic}, \texttt{NewTheory}, \texttt{SpectralCalibration}, \texttt{MultiFactorContinuous}, \texttt{UnsupervisedRBSpec}, \texttt{HierarchicalBlue}, \texttt{ConvergenceRates}, \texttt{PrimitiveContraction}, \texttt{CoupledContraction}, and \texttt{SphereContractionAndSign}) compile cleanly via \texttt{lake build} (3,296 jobs, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero compiler warnings) depending strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r l l@{}}
@@ -20,8 +20,9 @@ Lean Module & Theorems & Scope Type & Core Verified Results \\ \midrule
 \texttt{ConvergenceRates.lean} & 14 & Structured hyp. & Damped geometric contraction \& noisy floor, Stage-2 weight bound (T9) \\
 \texttt{PrimitiveContraction.lean} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE excess var.\ (T10a), $L_{\mathrm{prim}}=C/F<1$ (T10b), Kantorovich (T10c) \\
 \texttt{CoupledContraction.lean} & 12 & Mixed / struct.\ hyp. & Coupled $(a,m_{\mathrm{eff}}(a))$ $O(1/F)$ contraction $L_{\mathrm{coupled}}<1$, $2\times 2$ product (T11) \\
+\texttt{SphereContractionAndSign.lean} & 12 & End-to-end / DK & Sphere-proj.\ $\kappa_{\mathbb{S}}<1$ trust ball, $\frac{1}{2}|\Delta_{\mathrm{lin}}|\le\mathrm{TV}$, DK sign \& C2 witness (T12) \\
 \midrule
-\textbf{Total} & \textbf{139} & \textbf{0 \texttt{sorry}, 0 warnings} & \textbf{Standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only} \\
+\textbf{Total} & \textbf{151} & \textbf{0 \texttt{sorry}, 0 warnings} & \textbf{Standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only} \\
 \bottomrule
 \end{tabular}}
 
@@ -32,6 +33,6 @@ Lean Module & Theorems & Scope Type & Core Verified Results \\ \midrule
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Toolchain: Lean~4.29.0 + Mathlib pinned in \texttt{experiments/00\_lean\_formalization/lean/lean-toolchain}; verified via \texttt{lake build} (3,295 jobs) and \texttt{\#print axioms}.
-  \item Commits: \texttt{edd4826} (initial) through \texttt{e9fad09} (Module~\#9, 139 theorems).
+  \item Toolchain: Lean~4.29.0 + Mathlib pinned in \nolinkurl{experiments/00_lean_formalization/lean/lean-toolchain}; verified via \texttt{lake build} (3,296 jobs) and \texttt{\#print axioms}.
+  \item Commits: \texttt{edd4826} (initial) through \texttt{ed625a6} (Module~\#10, 151 theorems).
 \end{itemize}

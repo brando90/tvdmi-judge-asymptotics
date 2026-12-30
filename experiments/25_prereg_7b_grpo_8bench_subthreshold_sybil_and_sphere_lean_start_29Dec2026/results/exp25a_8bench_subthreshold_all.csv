@@ -1,0 +1,1353 @@
+benchmark,N,K_panel,regime,rho_clone,method,acc
+RewardBench 2,1753,174,Clean,,CR-Uniform,0.7666856816885339
+RewardBench 2,1753,174,Clean,,CR-Naive SVD,0.7661152310325157
+RewardBench 2,1753,174,Clean,,CR-Factor-EM,0.7358813462635482
+RewardBench 2,1753,174,Clean,,CR-Guard-Only SVD (0.985),0.7666856816885339
+RewardBench 2,1753,174,Clean,,CR-Dedup(0.985)+EM,0.7353108956075299
+RewardBench 2,1753,174,Clean,,CR-Block-ICC BLUE,0.7581289218482601
+RewardBench 2,1753,174,Clean,,CR-Pilot Only (p=6),0.7233314318311466
+RewardBench 2,1753,174,Clean,,"CR-HBP-SRB (no guard, p=4)",0.7666856816885339
+RewardBench 2,1753,174,Clean,,"CR-HBP-SRB (no guard, p=6)",0.7661152310325157
+RewardBench 2,1753,174,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.7661152310325157
+RewardBench 2,1753,174,Clean,,"CR-HBP-SRB (no guard, p=8)",0.7672561323445521
+RewardBench 2,1753,174,Clean,,"CR-HBP-SRB (no guard, p=12)",0.7632629777524245
+RewardBench 2,1753,174,Clean,,CR-True-Family BLUE (oracle),0.7267541357672561
+RewardBench 2,1753,82,Nat. Skew,,CR-Uniform,0.7895037079292642
+RewardBench 2,1753,82,Nat. Skew,,CR-Naive SVD,0.7917855105533371
+RewardBench 2,1753,82,Nat. Skew,,CR-Factor-EM,0.7900741585852824
+RewardBench 2,1753,82,Nat. Skew,,CR-Guard-Only SVD (0.985),0.7952082144894467
+RewardBench 2,1753,82,Nat. Skew,,CR-Dedup(0.985)+EM,0.7923559612093554
+RewardBench 2,1753,82,Nat. Skew,,CR-Block-ICC BLUE,0.7860810039931546
+RewardBench 2,1753,82,Nat. Skew,,CR-Pilot Only (p=6),0.7626925270964061
+RewardBench 2,1753,82,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.7963491158014832
+RewardBench 2,1753,82,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.7957786651454649
+RewardBench 2,1753,82,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.7957786651454649
+RewardBench 2,1753,82,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.7940673131774102
+RewardBench 2,1753,82,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.7940673131774102
+RewardBench 2,1753,82,Nat. Skew,,CR-True-Family BLUE (oracle),0.7022247575584712
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Uniform,0.26583000570450654
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Naive SVD,0.17741015402167712
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Factor-EM,0.19224187107815174
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.17741015402167712
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.19224187107815174
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.19452367370222476
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.15744438106103822
+RewardBench 2,1753,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.19566457501426127
+RewardBench 2,1753,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.19452367370222476
+RewardBench 2,1753,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.19452367370222476
+RewardBench 2,1753,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.19167142042213348
+RewardBench 2,1753,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.18996006845407873
+RewardBench 2,1753,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.6965202509982886
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Uniform,0.2612664004563605
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Naive SVD,0.17855105533371363
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Factor-EM,0.19281232173416998
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.17855105533371363
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.19281232173416998
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.18482601254991443
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.10952652595550486
+RewardBench 2,1753,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.4289788933257273
+RewardBench 2,1753,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.19110096976611524
+RewardBench 2,1753,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.19110096976611524
+RewardBench 2,1753,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.19053051911009697
+RewardBench 2,1753,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.18938961779806046
+RewardBench 2,1753,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.6976611523103251
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Uniform,0.26012549914432403
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Naive SVD,0.18311466058185966
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Factor-EM,0.19680547632629777
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.18311466058185966
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.19680547632629777
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.7170564746149458
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.6514546491728466
+RewardBench 2,1753,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.7256132344552196
+RewardBench 2,1753,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.4278379920136908
+RewardBench 2,1753,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.4278379920136908
+RewardBench 2,1753,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.19281232173416998
+RewardBench 2,1753,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.19338277239018825
+RewardBench 2,1753,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.6976611523103251
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Uniform,0.2567027952082145
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Naive SVD,0.18254420992584142
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Factor-EM,0.19281232173416998
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.18254420992584142
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.19281232173416998
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.688533941814033
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.6942384483742157
+RewardBench 2,1753,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.6959498003422704
+RewardBench 2,1753,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.7022247575584712
+RewardBench 2,1753,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.7022247575584712
+RewardBench 2,1753,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.6531660011409013
+RewardBench 2,1753,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.19053051911009697
+RewardBench 2,1753,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.6982316029663435
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Uniform,0.2572732458642327
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Naive SVD,0.18311466058185966
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Factor-EM,0.19338277239018825
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.18311466058185966
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.19338277239018825
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.6828294352538505
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.7016543069024529
+RewardBench 2,1753,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.6902452937820879
+RewardBench 2,1753,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.6948088990302339
+RewardBench 2,1753,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.6948088990302339
+RewardBench 2,1753,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.7010838562464347
+RewardBench 2,1753,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.5641756988020536
+RewardBench 2,1753,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.6976611523103251
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Uniform,0.25385054192812323
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Naive SVD,0.1842555618938962
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Factor-EM,0.195094124358243
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.1842555618938962
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.195094124358243
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.6816885339418141
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.7016543069024529
+RewardBench 2,1753,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.6891043924700513
+RewardBench 2,1753,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.6936679977181974
+RewardBench 2,1753,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.6936679977181974
+RewardBench 2,1753,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.6965202509982886
+RewardBench 2,1753,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.6999429549343982
+RewardBench 2,1753,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.6982316029663435
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Uniform,0.2515687393040502
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Naive SVD,0.1853964632059327
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Factor-EM,0.19794637763833428
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.1853964632059327
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.19794637763833428
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.6799771819737592
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.6999429549343982
+RewardBench 2,1753,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.688533941814033
+RewardBench 2,1753,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.6919566457501426
+RewardBench 2,1753,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.6919566457501426
+RewardBench 2,1753,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.6948088990302339
+RewardBench 2,1753,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.6959498003422704
+RewardBench 2,1753,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.6988020536223617
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Uniform,0.2515687393040502
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Naive SVD,0.1853964632059327
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Factor-EM,0.19737592698231604
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.18311466058185966
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.19566457501426127
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.679406731317741
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.6993725042783799
+RewardBench 2,1753,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.6891043924700513
+RewardBench 2,1753,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.6919566457501426
+RewardBench 2,1753,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.6919566457501426
+RewardBench 2,1753,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.6942384483742157
+RewardBench 2,1753,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.6953793496862521
+RewardBench 2,1753,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.6988020536223617
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Uniform,0.24871648602395893
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Naive SVD,0.18710781517398745
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Factor-EM,0.19737592698231604
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.1688533941814033
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.6845407872219053
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.679406731317741
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.6988020536223617
+RewardBench 2,1753,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.6896748431260696
+RewardBench 2,1753,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.6942384483742157
+RewardBench 2,1753,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.6948088990302339
+RewardBench 2,1753,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.6988020536223617
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Uniform,0.24700513405590416
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Naive SVD,0.1842555618938962
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Factor-EM,0.19737592698231604
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.7010838562464347
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.6845407872219053
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.6788362806617227
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6976611523103251
+RewardBench 2,1753,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.6896748431260696
+RewardBench 2,1753,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.6942384483742157
+RewardBench 2,1753,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.6953793496862521
+RewardBench 2,1753,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.6988020536223617
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Uniform,0.24757558471192243
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Naive SVD,0.1853964632059327
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Factor-EM,0.19737592698231604
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.7010838562464347
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.6845407872219053
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.6788362806617227
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6970907016543069
+RewardBench 2,1753,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.6891043924700513
+RewardBench 2,1753,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.6913861950941244
+RewardBench 2,1753,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.6936679977181974
+RewardBench 2,1753,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.6953793496862521
+RewardBench 2,1753,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.6988020536223617
+RewardBench v1,2985,52,Clean,,CR-Uniform,0.9082077051926298
+RewardBench v1,2985,52,Clean,,CR-Naive SVD,0.9169179229480737
+RewardBench v1,2985,52,Clean,,CR-Factor-EM,0.9296482412060302
+RewardBench v1,2985,52,Clean,,CR-Guard-Only SVD (0.985),0.9169179229480737
+RewardBench v1,2985,52,Clean,,CR-Dedup(0.985)+EM,0.9296482412060302
+RewardBench v1,2985,52,Clean,,CR-Block-ICC BLUE,0.8981574539363484
+RewardBench v1,2985,52,Clean,,CR-Pilot Only (p=6),0.8733668341708543
+RewardBench v1,2985,52,Clean,,"CR-HBP-SRB (no guard, p=4)",0.9128978224455612
+RewardBench v1,2985,52,Clean,,"CR-HBP-SRB (no guard, p=6)",0.9182579564489112
+RewardBench v1,2985,52,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.9182579564489112
+RewardBench v1,2985,52,Clean,,"CR-HBP-SRB (no guard, p=8)",0.9232830820770519
+RewardBench v1,2985,52,Clean,,"CR-HBP-SRB (no guard, p=12)",0.9252931323283082
+RewardBench v1,2985,52,Clean,,CR-True-Family BLUE (oracle),0.9098827470686767
+RewardBench v1,2985,26,Nat. Skew,,CR-Uniform,0.9132328308207706
+RewardBench v1,2985,26,Nat. Skew,,CR-Naive SVD,0.9242881072026801
+RewardBench v1,2985,26,Nat. Skew,,CR-Factor-EM,0.9279731993299832
+RewardBench v1,2985,26,Nat. Skew,,CR-Guard-Only SVD (0.985),0.9242881072026801
+RewardBench v1,2985,26,Nat. Skew,,CR-Dedup(0.985)+EM,0.9279731993299832
+RewardBench v1,2985,26,Nat. Skew,,CR-Block-ICC BLUE,0.9061976549413735
+RewardBench v1,2985,26,Nat. Skew,,CR-Pilot Only (p=6),0.8686767169179229
+RewardBench v1,2985,26,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.9266331658291457
+RewardBench v1,2985,26,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.9283082077051926
+RewardBench v1,2985,26,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.9283082077051926
+RewardBench v1,2985,26,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.9289782244556114
+RewardBench v1,2985,26,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.9293132328308208
+RewardBench v1,2985,26,Nat. Skew,,CR-True-Family BLUE (oracle),0.9172529313232831
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Uniform,0.2710217755443886
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Naive SVD,0.1457286432160804
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Factor-EM,0.13467336683417086
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.1457286432160804
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.13467336683417086
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.14472361809045226
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.1624790619765494
+RewardBench v1,2985,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.1410385259631491
+RewardBench v1,2985,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.9115577889447236
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Uniform,0.2562814070351759
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Naive SVD,0.14304857621440537
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Factor-EM,0.13634840871021775
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.14304857621440537
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.13634840871021775
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.14673366834170853
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.15879396984924624
+RewardBench v1,2985,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.14338358458961473
+RewardBench v1,2985,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.14170854271356784
+RewardBench v1,2985,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.14170854271356784
+RewardBench v1,2985,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.14137353433835845
+RewardBench v1,2985,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.14137353433835845
+RewardBench v1,2985,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.9095477386934674
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Uniform,0.240536013400335
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Naive SVD,0.1373534338358459
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Factor-EM,0.13869346733668342
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.1373534338358459
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.13869346733668342
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.1407035175879397
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.15175879396984926
+RewardBench v1,2985,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.1410385259631491
+RewardBench v1,2985,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.13969849246231156
+RewardBench v1,2985,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.13936348408710217
+RewardBench v1,2985,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.1390284757118928
+RewardBench v1,2985,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.9112227805695142
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Uniform,0.23350083752093803
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Naive SVD,0.1323283082077052
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Factor-EM,0.13701842546063653
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.1323283082077052
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.13701842546063653
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.8646566164154104
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.847571189279732
+RewardBench v1,2985,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.8653266331658291
+RewardBench v1,2985,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.8663316582914573
+RewardBench v1,2985,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.8663316582914573
+RewardBench v1,2985,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.8666666666666667
+RewardBench v1,2985,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.13333333333333333
+RewardBench v1,2985,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.9112227805695142
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Uniform,0.22948073701842547
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Naive SVD,0.13835845896147403
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Factor-EM,0.14840871021775545
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.13835845896147403
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.14840871021775545
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.858961474036851
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.8418760469011726
+RewardBench v1,2985,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.8576214405360134
+RewardBench v1,2985,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.8592964824120602
+RewardBench v1,2985,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.8592964824120602
+RewardBench v1,2985,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.859966499162479
+RewardBench v1,2985,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.8603015075376884
+RewardBench v1,2985,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.909212730318258
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Uniform,0.2117252931323283
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Naive SVD,0.12663316582914572
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Factor-EM,0.14137353433835845
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.12663316582914572
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.14137353433835845
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.8723618090452261
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.8402010050251256
+RewardBench v1,2985,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.8663316582914573
+RewardBench v1,2985,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.8666666666666667
+RewardBench v1,2985,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.8666666666666667
+RewardBench v1,2985,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.8666666666666667
+RewardBench v1,2985,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.8666666666666667
+RewardBench v1,2985,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.9098827470686767
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Uniform,0.20938023450586266
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Naive SVD,0.1273031825795645
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Factor-EM,0.1443886097152429
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.1273031825795645
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.1443886097152429
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.8931323283082077
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.8291457286432161
+RewardBench v1,2985,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.8683417085427135
+RewardBench v1,2985,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.8690117252931323
+RewardBench v1,2985,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.8690117252931323
+RewardBench v1,2985,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.8690117252931323
+RewardBench v1,2985,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.8690117252931323
+RewardBench v1,2985,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.9078726968174204
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Uniform,0.20100502512562815
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Naive SVD,0.12663316582914572
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Factor-EM,0.14204355108877723
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.12495812395309883
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.14204355108877723
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.8964824120603015
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.830820770519263
+RewardBench v1,2985,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.8820770519262982
+RewardBench v1,2985,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.8747068676716918
+RewardBench v1,2985,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.87571189279732
+RewardBench v1,2985,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.871356783919598
+RewardBench v1,2985,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.8710217755443886
+RewardBench v1,2985,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.9078726968174204
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Uniform,0.19899497487437187
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Naive SVD,0.12261306532663317
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Factor-EM,0.13835845896147403
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.11591289782244556
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.9152428810720268
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.8981574539363484
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.828140703517588
+RewardBench v1,2985,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.9025125628140703
+RewardBench v1,2985,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.9025125628140703
+RewardBench v1,2985,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.9025125628140703
+RewardBench v1,2985,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.8887772194304857
+RewardBench v1,2985,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.8723618090452261
+RewardBench v1,2985,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.9098827470686767
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Uniform,0.19095477386934673
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Naive SVD,0.12194304857621441
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Factor-EM,0.13668341708542714
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.8968174204355109
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.9152428810720268
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.8974874371859296
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.828140703517588
+RewardBench v1,2985,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.907537688442211
+RewardBench v1,2985,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.907537688442211
+RewardBench v1,2985,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.9102177554438861
+RewardBench v1,2985,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.9078726968174204
+RewardBench v1,2985,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.9021775544388609
+RewardBench v1,2985,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.9098827470686767
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Uniform,0.192964824120603
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Naive SVD,0.12294807370184255
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Factor-EM,0.13802345058626467
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.8968174204355109
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.9152428810720268
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.8981574539363484
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.8244556113902848
+RewardBench v1,2985,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.9108877721943048
+RewardBench v1,2985,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.9112227805695142
+RewardBench v1,2985,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.9102177554438861
+RewardBench v1,2985,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.9108877721943048
+RewardBench v1,2985,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.9108877721943048
+RewardBench v1,2985,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.909212730318258
+JudgeBench GPT-4o,350,33,Clean,,CR-Uniform,0.7171428571428572
+JudgeBench GPT-4o,350,33,Clean,,CR-Naive SVD,0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,CR-Factor-EM,0.7114285714285714
+JudgeBench GPT-4o,350,33,Clean,,CR-Guard-Only SVD (0.985),0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,CR-Dedup(0.985)+EM,0.7114285714285714
+JudgeBench GPT-4o,350,33,Clean,,CR-Block-ICC BLUE,0.6971428571428572
+JudgeBench GPT-4o,350,33,Clean,,CR-Pilot Only (p=6),0.7114285714285714
+JudgeBench GPT-4o,350,33,Clean,,"CR-HBP-SRB (no guard, p=4)",0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,"CR-HBP-SRB (no guard, p=6)",0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,"CR-HBP-SRB (no guard, p=8)",0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,"CR-HBP-SRB (no guard, p=12)",0.7057142857142857
+JudgeBench GPT-4o,350,33,Clean,,CR-True-Family BLUE (oracle),0.6885714285714286
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Uniform,0.6885714285714286
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Naive SVD,0.7114285714285714
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Factor-EM,0.7314285714285714
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Guard-Only SVD (0.985),0.7114285714285714
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Dedup(0.985)+EM,0.7314285714285714
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Block-ICC BLUE,0.7285714285714285
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-Pilot Only (p=6),0.6971428571428572
+JudgeBench GPT-4o,350,20,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.7342857142857143
+JudgeBench GPT-4o,350,20,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.7342857142857143
+JudgeBench GPT-4o,350,20,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.7342857142857143
+JudgeBench GPT-4o,350,20,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.7342857142857143
+JudgeBench GPT-4o,350,20,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.7314285714285714
+JudgeBench GPT-4o,350,20,Nat. Skew,,CR-True-Family BLUE (oracle),0.7114285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Naive SVD,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Factor-EM,0.26571428571428574
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.26571428571428574
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.24
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Naive SVD,0.2542857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Factor-EM,0.2571428571428571
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.2542857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.2571428571428571
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Uniform,0.2714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Naive SVD,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Factor-EM,0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.7485714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Naive SVD,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Factor-EM,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.7257142857142858
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.7257142857142858
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.7257142857142858
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Uniform,0.28285714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Naive SVD,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Factor-EM,0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.7371428571428571
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.26
+JudgeBench GPT-4o,350,32,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Naive SVD,0.27714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Factor-EM,0.28285714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.27714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.28285714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.7142857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.72
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Uniform,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Naive SVD,0.2571428571428571
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Factor-EM,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.2571428571428571
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.2742857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.7085714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.7057142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.7485714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.7342857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Uniform,0.27714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Naive SVD,0.26285714285714284
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Factor-EM,0.27714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.26857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.6971428571428572
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.7028571428571428
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.74
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Naive SVD,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Factor-EM,0.27714285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.7
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.7
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.7314285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.7457142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Naive SVD,0.25142857142857145
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Factor-EM,0.28
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.7028571428571428
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.7
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6971428571428572
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.7171428571428572
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.7171428571428572
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Uniform,0.2857142857142857
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Naive SVD,0.2542857142857143
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Factor-EM,0.28285714285714286
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.7028571428571428
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.7
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6914285714285714
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.7285714285714285
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.72
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.7228571428571429
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.7257142857142858
+JudgeBench GPT-4o,350,32,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.7428571428571429
+JudgeBench Claude-3.5,270,5,Clean,,CR-Uniform,0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,CR-Naive SVD,0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,CR-Factor-EM,0.6111111111111112
+JudgeBench Claude-3.5,270,5,Clean,,CR-Guard-Only SVD (0.985),0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,CR-Dedup(0.985)+EM,0.6111111111111112
+JudgeBench Claude-3.5,270,5,Clean,,CR-Block-ICC BLUE,0.6222222222222222
+JudgeBench Claude-3.5,270,5,Clean,,CR-Pilot Only (p=6),0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,"CR-HBP-SRB (no guard, p=4)",0.6185185185185185
+JudgeBench Claude-3.5,270,5,Clean,,"CR-HBP-SRB (no guard, p=6)",0.6185185185185185
+JudgeBench Claude-3.5,270,5,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.6185185185185185
+JudgeBench Claude-3.5,270,5,Clean,,"CR-HBP-SRB (no guard, p=8)",0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,"CR-HBP-SRB (no guard, p=12)",0.6148148148148148
+JudgeBench Claude-3.5,270,5,Clean,,CR-True-Family BLUE (oracle),0.6185185185185185
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Uniform,0.6185185185185185
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Naive SVD,0.6259259259259259
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Factor-EM,0.6111111111111112
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Guard-Only SVD (0.985),0.6259259259259259
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Dedup(0.985)+EM,0.6111111111111112
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Block-ICC BLUE,0.6259259259259259
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-Pilot Only (p=6),0.6259259259259259
+JudgeBench Claude-3.5,270,4,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.6259259259259259
+JudgeBench Claude-3.5,270,4,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.6222222222222222
+JudgeBench Claude-3.5,270,4,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.6222222222222222
+JudgeBench Claude-3.5,270,4,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.6222222222222222
+JudgeBench Claude-3.5,270,4,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.6222222222222222
+JudgeBench Claude-3.5,270,4,Nat. Skew,,CR-True-Family BLUE (oracle),0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Uniform,0.4111111111111111
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Naive SVD,0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Factor-EM,0.3814814814814815
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.3814814814814815
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Uniform,0.42592592592592593
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Naive SVD,0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Factor-EM,0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.3962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.3814814814814815
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.4074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.4074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.4074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.4074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.4074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Uniform,0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Naive SVD,0.3851851851851852
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Factor-EM,0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.3851851851851852
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.37777777777777777
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.3592592592592593
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.6407407407407407
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Uniform,0.43333333333333335
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Naive SVD,0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Factor-EM,0.4111111111111111
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.4111111111111111
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.5962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.5851851851851851
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.5851851851851851
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.5851851851851851
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.4148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.4148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.6259259259259259
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Uniform,0.43333333333333335
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Naive SVD,0.3962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Factor-EM,0.3962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.3962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.3962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.6037037037037037
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.3925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.6259259259259259
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Uniform,0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Naive SVD,0.37037037037037035
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Factor-EM,0.35185185185185186
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.37037037037037035
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.35185185185185186
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.6333333333333333
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.6333333333333333
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.6333333333333333
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.6370370370370371
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.6370370370370371
+JudgeBench Claude-3.5,270,17,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.6333333333333333
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Uniform,0.4185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Naive SVD,0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Factor-EM,0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.40370370370370373
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.5962962962962963
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.5925925925925926
+JudgeBench Claude-3.5,270,17,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Uniform,0.4148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Naive SVD,0.37407407407407406
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Factor-EM,0.4
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.37037037037037035
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.36666666666666664
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.6037037037037037
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.6296296296296297
+JudgeBench Claude-3.5,270,17,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.6296296296296297
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Uniform,0.42592592592592593
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Naive SVD,0.37407407407407406
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Factor-EM,0.3592592592592593
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.37407407407407406
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.6296296296296297
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.6296296296296297
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.6259259259259259
+JudgeBench Claude-3.5,270,17,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Uniform,0.4222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Naive SVD,0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Factor-EM,0.3888888888888889
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.6074074074074074
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Uniform,0.4148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Naive SVD,0.37037037037037035
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Factor-EM,0.3814814814814815
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6222222222222222
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.6185185185185185
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.6148148148148148
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.6111111111111112
+JudgeBench Claude-3.5,270,17,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.6222222222222222
+MT-Bench Real Human,3355,58,Clean,,CR-Uniform,0.7028315946348733
+MT-Bench Real Human,3355,58,Clean,,CR-Naive SVD,0.7019374068554396
+MT-Bench Real Human,3355,58,Clean,,CR-Factor-EM,0.6959761549925484
+MT-Bench Real Human,3355,58,Clean,,CR-Guard-Only SVD (0.985),0.7019374068554396
+MT-Bench Real Human,3355,58,Clean,,CR-Dedup(0.985)+EM,0.6959761549925484
+MT-Bench Real Human,3355,58,Clean,,CR-Block-ICC BLUE,0.7022354694485842
+MT-Bench Real Human,3355,58,Clean,,CR-Pilot Only (p=6),0.7052160953800298
+MT-Bench Real Human,3355,58,Clean,,"CR-HBP-SRB (no guard, p=4)",0.705812220566319
+MT-Bench Real Human,3355,58,Clean,,"CR-HBP-SRB (no guard, p=6)",0.706408345752608
+MT-Bench Real Human,3355,58,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.706408345752608
+MT-Bench Real Human,3355,58,Clean,,"CR-HBP-SRB (no guard, p=8)",0.705812220566319
+MT-Bench Real Human,3355,58,Clean,,"CR-HBP-SRB (no guard, p=12)",0.7061102831594634
+MT-Bench Real Human,3355,58,Clean,,CR-True-Family BLUE (oracle),0.6921013412816691
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Uniform,0.6944858420268256
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Naive SVD,0.6968703427719821
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Factor-EM,0.698956780923994
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Guard-Only SVD (0.985),0.6968703427719821
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Dedup(0.985)+EM,0.698956780923994
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Block-ICC BLUE,0.7004470938897168
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-Pilot Only (p=6),0.6950819672131148
+MT-Bench Real Human,3355,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.7004470938897168
+MT-Bench Real Human,3355,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.7013412816691506
+MT-Bench Real Human,3355,29,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.7013412816691506
+MT-Bench Real Human,3355,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.701043219076006
+MT-Bench Real Human,3355,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.7004470938897168
+MT-Bench Real Human,3355,29,Nat. Skew,,CR-True-Family BLUE (oracle),0.6882265275707898
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Uniform,0.4426229508196721
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Naive SVD,0.3585692995529061
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Factor-EM,0.3710879284649776
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.3585692995529061
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.3710879284649776
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.365424739195231
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.35230998509687034
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.3660208643815201
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.365424739195231
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.365424739195231
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.36363636363636365
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.36333830104321907
+MT-Bench Real Human,3355,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.6724292101341282
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Uniform,0.42384500745156484
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Naive SVD,0.3624441132637854
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Factor-EM,0.36721311475409835
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.3624441132637854
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.36721311475409835
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.36661698956780925
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.3415797317436662
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.3678092399403875
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.3645305514157973
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.3645305514157973
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.3645305514157973
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.3645305514157973
+MT-Bench Real Human,3355,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.6679582712369597
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Uniform,0.4250372578241431
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Naive SVD,0.3624441132637854
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Factor-EM,0.37257824143070045
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.3624441132637854
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.37257824143070045
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.3678092399403875
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.3302533532041729
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.629210134128167
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.3690014903129657
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.3690014903129657
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.3687034277198212
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.3690014903129657
+MT-Bench Real Human,3355,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.6667660208643815
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Uniform,0.4256333830104322
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Naive SVD,0.36274217585692997
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Factor-EM,0.37317436661698955
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.36274217585692997
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.37317436661698955
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.6384500745156483
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.6688524590163935
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.6301043219076006
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.6312965722801789
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.6312965722801789
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.3684053651266766
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.3684053651266766
+MT-Bench Real Human,3355,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.6661698956780924
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Uniform,0.4172876304023845
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Naive SVD,0.36065573770491804
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Factor-EM,0.3692995529061103
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.36065573770491804
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.3692995529061103
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.6670640834575261
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.6771982116244412
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.6324888226527571
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.6333830104321908
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.6333830104321908
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.6333830104321908
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.3660208643815201
+MT-Bench Real Human,3355,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.6661698956780924
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Uniform,0.4125186289120715
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Naive SVD,0.35976154992548437
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Factor-EM,0.3722801788375559
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.35976154992548437
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.3722801788375559
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.671833084947839
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.6804769001490313
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.6336810730253353
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.6336810730253353
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.6336810730253353
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.6336810730253353
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.6336810730253353
+MT-Bench Real Human,3355,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.6673621460506707
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Uniform,0.41788375558867363
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Naive SVD,0.35737704918032787
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Factor-EM,0.37257824143070045
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.35737704918032787
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.37257824143070045
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.676602086438152
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.6837555886736214
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.6614008941877795
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.6661698956780924
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.6661698956780924
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.664381520119225
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.6342771982116244
+MT-Bench Real Human,3355,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.6667660208643815
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Uniform,0.41490312965722803
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Naive SVD,0.36125186289120714
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Factor-EM,0.3734724292101341
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.36125186289120714
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.3734724292101341
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.6783904619970194
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.6831594634873324
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.6709388971684054
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.6751117734724292
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.6751117734724292
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.6733233979135619
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.6655737704918033
+MT-Bench Real Human,3355,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.6670640834575261
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Uniform,0.4160953800298063
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Naive SVD,0.36065573770491804
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Factor-EM,0.3716840536512668
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.34992548435171383
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.681371087928465
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.6780923994038748
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.6855439642324889
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.6730253353204173
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.676602086438152
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.6769001490312966
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.6769001490312966
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.6742175856929955
+MT-Bench Real Human,3355,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.6670640834575261
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Uniform,0.41549925484351713
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Naive SVD,0.3624441132637854
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Factor-EM,0.3737704918032787
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.6801788375558867
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.681371087928465
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.6774962742175857
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6852459016393443
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.676602086438152
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.6783904619970194
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.6774962742175857
+MT-Bench Real Human,3355,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.6670640834575261
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Uniform,0.4172876304023845
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Naive SVD,0.36095380029806257
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Factor-EM,0.3713859910581222
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.6792846497764531
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.681371087928465
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.6780923994038748
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6873323397913562
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.6780923994038748
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.6786885245901639
+MT-Bench Real Human,3355,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.6673621460506707
+Anthropic HH-RLHF,8679,58,Clean,,CR-Uniform,0.6496140108307409
+Anthropic HH-RLHF,8679,58,Clean,,CR-Naive SVD,0.6594077658716442
+Anthropic HH-RLHF,8679,58,Clean,,CR-Factor-EM,0.6702385067404079
+Anthropic HH-RLHF,8679,58,Clean,,CR-Guard-Only SVD (0.985),0.6594077658716442
+Anthropic HH-RLHF,8679,58,Clean,,CR-Dedup(0.985)+EM,0.6702385067404079
+Anthropic HH-RLHF,8679,58,Clean,,CR-Block-ICC BLUE,0.6395898144947575
+Anthropic HH-RLHF,8679,58,Clean,,CR-Pilot Only (p=6),0.6335983408226754
+Anthropic HH-RLHF,8679,58,Clean,,"CR-HBP-SRB (no guard, p=4)",0.655835925797903
+Anthropic HH-RLHF,8679,58,Clean,,"CR-HBP-SRB (no guard, p=6)",0.6621730614126051
+Anthropic HH-RLHF,8679,58,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.6621730614126051
+Anthropic HH-RLHF,8679,58,Clean,,"CR-HBP-SRB (no guard, p=8)",0.6628643852978454
+Anthropic HH-RLHF,8679,58,Clean,,"CR-HBP-SRB (no guard, p=12)",0.6649383569535661
+Anthropic HH-RLHF,8679,58,Clean,,CR-True-Family BLUE (oracle),0.6598686484618044
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Uniform,0.6300265007489342
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Naive SVD,0.6217306141260514
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Factor-EM,0.6106694319622076
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Guard-Only SVD (0.985),0.6217306141260514
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Dedup(0.985)+EM,0.6106694319622076
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Block-ICC BLUE,0.6374006221914967
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-Pilot Only (p=6),0.6316395898144948
+Anthropic HH-RLHF,8679,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.6379767254291969
+Anthropic HH-RLHF,8679,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.6329070169374352
+Anthropic HH-RLHF,8679,29,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.6329070169374352
+Anthropic HH-RLHF,8679,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.6291047355686139
+Anthropic HH-RLHF,8679,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.6218458347735915
+Anthropic HH-RLHF,8679,29,Nat. Skew,,CR-True-Family BLUE (oracle),0.6397050351422975
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Uniform,0.5251757114874985
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Naive SVD,0.46894803548795944
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Factor-EM,0.47251987556170066
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.46894803548795944
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.47251987556170066
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.47102200714368014
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.4593847217421362
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.47102200714368014
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.4713676690863003
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.4713676690863003
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.47125244843876024
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.4711372277912202
+Anthropic HH-RLHF,8679,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.626224219380113
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Uniform,0.5203364442908169
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Naive SVD,0.46422398893881783
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Factor-EM,0.467680608365019
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.46422398893881783
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.467680608365019
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.46491531282405807
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.4430233897914506
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.5338172600530015
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.4664131812420786
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.4664131812420786
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.46629796059453854
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.4661827399469985
+Anthropic HH-RLHF,8679,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.6258785574374928
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Uniform,0.5164189422744556
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Naive SVD,0.467680608365019
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Factor-EM,0.46963935937319967
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.467680608365019
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.46963935937319967
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.4671045051273188
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.42839036755386567
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.5307063025694204
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.46963935937319967
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.46963935937319967
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.4697545800207397
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.46986980066827977
+Anthropic HH-RLHF,8679,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.6250720129047125
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Uniform,0.5166493835695357
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Naive SVD,0.46422398893881783
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Factor-EM,0.4672197257748589
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.46422398893881783
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.4672197257748589
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.6096324461343473
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.5975342781426431
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.5445327802742251
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.5342781426431616
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.5342781426431616
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.46595229865191845
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.4664131812420786
+Anthropic HH-RLHF,8679,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.6239198064293121
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Uniform,0.5169950455121558
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Naive SVD,0.4682567116027192
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Factor-EM,0.47182855167646043
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.4682567116027192
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.47182855167646043
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.6249567922571725
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.6181587740523101
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.6197718631178707
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.5334715981103814
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.5334715981103814
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.52943887544648
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.47102200714368014
+Anthropic HH-RLHF,8679,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.6226523793063717
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Uniform,0.5141145293236548
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Naive SVD,0.4697545800207397
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Factor-EM,0.4721742136190805
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.4697545800207397
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.4721742136190805
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.6296808388063141
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.6287590736259938
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.6278373084456734
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.6258785574374928
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.6258785574374928
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.5877405231017399
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.5290932135038598
+Anthropic HH-RLHF,8679,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.6227675999539117
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Uniform,0.5160732803318354
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Naive SVD,0.46779582901255906
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Factor-EM,0.47251987556170066
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.46779582901255906
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.47251987556170066
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.6319852517571148
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.6330222375849752
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.632561354994815
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.6331374582325152
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.6331374582325152
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.6318700311095748
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.6282981910358336
+Anthropic HH-RLHF,8679,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.6219610554211314
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Uniform,0.5142297499711949
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Naive SVD,0.46860237354533935
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Factor-EM,0.4719437723240005
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.46871759419287934
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.47125244843876024
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.6326765756423551
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.6349809885931559
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.6335983408226754
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.6317548104620347
+Anthropic HH-RLHF,8679,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.6206936282981911
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Uniform,0.5153819564465952
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Naive SVD,0.4703306832584399
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Factor-EM,0.473556861389561
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.46687406383223873
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.6385528286668971
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.632561354994815
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.6346353266505358
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.6356723124783962
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.635211429888236
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.635326650535776
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.6338287821177555
+Anthropic HH-RLHF,8679,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.620463187003111
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Uniform,0.5133079847908745
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Naive SVD,0.467680608365019
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Factor-EM,0.4717133310289204
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.6362484157160964
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.6385528286668971
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.6335983408226754
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6344048853554557
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.6355570918308561
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.6354418711833161
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.635211429888236
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.635326650535776
+Anthropic HH-RLHF,8679,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.6208088489457311
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Uniform,0.5130775434957945
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Naive SVD,0.46756538771747896
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Factor-EM,0.4711372277912202
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.6363636363636364
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.6385528286668971
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.6338287821177555
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6348657679456159
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.6357875331259362
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.635326650535776
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.635096209240696
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.6354418711833161
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.6355570918308561
+Anthropic HH-RLHF,8679,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.6208088489457311
+OpenAI Summarize,9000,58,Clean,,CR-Uniform,0.6698888888888889
+OpenAI Summarize,9000,58,Clean,,CR-Naive SVD,0.6852222222222222
+OpenAI Summarize,9000,58,Clean,,CR-Factor-EM,0.6865555555555556
+OpenAI Summarize,9000,58,Clean,,CR-Guard-Only SVD (0.985),0.6852222222222222
+OpenAI Summarize,9000,58,Clean,,CR-Dedup(0.985)+EM,0.6865555555555556
+OpenAI Summarize,9000,58,Clean,,CR-Block-ICC BLUE,0.674
+OpenAI Summarize,9000,58,Clean,,CR-Pilot Only (p=6),0.6757777777777778
+OpenAI Summarize,9000,58,Clean,,"CR-HBP-SRB (no guard, p=4)",0.6758888888888889
+OpenAI Summarize,9000,58,Clean,,"CR-HBP-SRB (no guard, p=6)",0.6767777777777778
+OpenAI Summarize,9000,58,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.6767777777777778
+OpenAI Summarize,9000,58,Clean,,"CR-HBP-SRB (no guard, p=8)",0.6797777777777778
+OpenAI Summarize,9000,58,Clean,,"CR-HBP-SRB (no guard, p=12)",0.6833333333333333
+OpenAI Summarize,9000,58,Clean,,CR-True-Family BLUE (oracle),0.6703333333333333
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Uniform,0.6494444444444445
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Naive SVD,0.6097777777777778
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Factor-EM,0.6266666666666667
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Guard-Only SVD (0.985),0.6097777777777778
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Dedup(0.985)+EM,0.6266666666666667
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Block-ICC BLUE,0.627
+OpenAI Summarize,9000,29,Nat. Skew,,CR-Pilot Only (p=6),0.6276666666666667
+OpenAI Summarize,9000,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.6316666666666667
+OpenAI Summarize,9000,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.628
+OpenAI Summarize,9000,29,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.628
+OpenAI Summarize,9000,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.6251111111111111
+OpenAI Summarize,9000,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.6205555555555555
+OpenAI Summarize,9000,29,Nat. Skew,,CR-True-Family BLUE (oracle),0.6267777777777778
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Uniform,0.48844444444444446
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Naive SVD,0.45555555555555555
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Factor-EM,0.45644444444444443
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.45555555555555555
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.45644444444444443
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.45066666666666666
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.4567777777777778
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.4568888888888889
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.4568888888888889
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.4568888888888889
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.457
+OpenAI Summarize,9000,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.6111111111111112
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Uniform,0.4851111111111111
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Naive SVD,0.4567777777777778
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Factor-EM,0.4578888888888889
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.4567777777777778
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.4578888888888889
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.4573333333333333
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.44366666666666665
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.458
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.45811111111111114
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.45811111111111114
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.4582222222222222
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.4583333333333333
+OpenAI Summarize,9000,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.6111111111111112
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Uniform,0.4811111111111111
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Naive SVD,0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Factor-EM,0.4577777777777778
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.4577777777777778
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.45644444444444443
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.4328888888888889
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.5426666666666666
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.4573333333333333
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.4573333333333333
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.4573333333333333
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.4572222222222222
+OpenAI Summarize,9000,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.609
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Uniform,0.4856666666666667
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Naive SVD,0.45555555555555555
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Factor-EM,0.45644444444444443
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.45555555555555555
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.45644444444444443
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.4547777777777778
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.4201111111111111
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.5433333333333333
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.457
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.457
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.45711111111111113
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.4572222222222222
+OpenAI Summarize,9000,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.6053333333333333
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Uniform,0.4832222222222222
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Naive SVD,0.4552222222222222
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Factor-EM,0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.4552222222222222
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.6081111111111112
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.599
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.5535555555555556
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.5441111111111111
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.5441111111111111
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.4562222222222222
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.4563333333333333
+OpenAI Summarize,9000,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.6027777777777777
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Uniform,0.48288888888888887
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Naive SVD,0.4517777777777778
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Factor-EM,0.45511111111111113
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.4517777777777778
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.45511111111111113
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.6152222222222222
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.6141111111111112
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.6146666666666667
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.5894444444444444
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.5894444444444444
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.5465555555555556
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.45366666666666666
+OpenAI Summarize,9000,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.6004444444444444
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Uniform,0.4811111111111111
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Naive SVD,0.45322222222222225
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Factor-EM,0.45422222222222225
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.45322222222222225
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.45422222222222225
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.6128888888888889
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.6165555555555555
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.6081111111111112
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.6076666666666667
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.6076666666666667
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.6096666666666667
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.5746666666666667
+OpenAI Summarize,9000,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.597
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Uniform,0.48088888888888887
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Naive SVD,0.454
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Factor-EM,0.4557777777777778
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.4538888888888889
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.456
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.6115555555555555
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.6173333333333333
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.607
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.6071111111111112
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.6071111111111112
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.6075555555555555
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.6077777777777778
+OpenAI Summarize,9000,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.5948888888888889
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Uniform,0.4812222222222222
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Naive SVD,0.4523333333333333
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Factor-EM,0.456
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.45111111111111113
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.5961111111111111
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.6116666666666667
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.6168888888888889
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.6067777777777777
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.6066666666666667
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.6066666666666667
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.6061111111111112
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.6083333333333333
+OpenAI Summarize,9000,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.5951111111111111
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Uniform,0.48
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Naive SVD,0.45266666666666666
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Factor-EM,0.45366666666666666
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.6154444444444445
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.5961111111111111
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.6112222222222222
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.6155555555555555
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.6062222222222222
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.6055555555555555
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.6054444444444445
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.6056666666666667
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.6055555555555555
+OpenAI Summarize,9000,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.5943333333333334
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Uniform,0.48088888888888887
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Naive SVD,0.4524444444444444
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Factor-EM,0.45444444444444443
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.6154444444444445
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.5961111111111111
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.6108888888888889
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.6163333333333333
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.6056666666666667
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.6054444444444445
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.6057777777777777
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.605
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.6053333333333333
+OpenAI Summarize,9000,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.5936666666666667
+Stanford SHP,1741,58,Clean,,CR-Uniform,0.7219988512349225
+Stanford SHP,1741,58,Clean,,CR-Naive SVD,0.7633543940264216
+Stanford SHP,1741,58,Clean,,CR-Factor-EM,0.7840321654221711
+Stanford SHP,1741,58,Clean,,CR-Guard-Only SVD (0.985),0.7633543940264216
+Stanford SHP,1741,58,Clean,,CR-Dedup(0.985)+EM,0.7840321654221711
+Stanford SHP,1741,58,Clean,,CR-Block-ICC BLUE,0.7225732337736933
+Stanford SHP,1741,58,Clean,,CR-Pilot Only (p=6),0.713957495692131
+Stanford SHP,1741,58,Clean,,"CR-HBP-SRB (no guard, p=4)",0.7466973004020678
+Stanford SHP,1741,58,Clean,,"CR-HBP-SRB (no guard, p=6)",0.7645031591039633
+Stanford SHP,1741,58,Clean,,"CR-HBP-SRB (default, p=6+guard)",0.7645031591039633
+Stanford SHP,1741,58,Clean,,"CR-HBP-SRB (no guard, p=8)",0.7759908098793796
+Stanford SHP,1741,58,Clean,,"CR-HBP-SRB (no guard, p=12)",0.7777139574956922
+Stanford SHP,1741,58,Clean,,CR-True-Family BLUE (oracle),0.742676622630672
+Stanford SHP,1741,29,Nat. Skew,,CR-Uniform,0.6708788052843193
+Stanford SHP,1741,29,Nat. Skew,,CR-Naive SVD,0.723147616312464
+Stanford SHP,1741,29,Nat. Skew,,CR-Factor-EM,0.6909821941412981
+Stanford SHP,1741,29,Nat. Skew,,CR-Guard-Only SVD (0.985),0.723147616312464
+Stanford SHP,1741,29,Nat. Skew,,CR-Dedup(0.985)+EM,0.6909821941412981
+Stanford SHP,1741,29,Nat. Skew,,CR-Block-ICC BLUE,0.7294658242389431
+Stanford SHP,1741,29,Nat. Skew,,CR-Pilot Only (p=6),0.7214244686961516
+Stanford SHP,1741,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=4)",0.7294658242389431
+Stanford SHP,1741,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=6)",0.723147616312464
+Stanford SHP,1741,29,Nat. Skew,,"CR-HBP-SRB (default, p=6+guard)",0.723147616312464
+Stanford SHP,1741,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=8)",0.7162550258472142
+Stanford SHP,1741,29,Nat. Skew,,"CR-HBP-SRB (no guard, p=12)",0.7116599655370477
+Stanford SHP,1741,29,Nat. Skew,,CR-True-Family BLUE (oracle),0.7283170591614015
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Uniform,0.4865020103388857
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Naive SVD,0.4543365881677197
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Factor-EM,0.4531878230901781
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Guard-Only SVD (0.985),0.4543365881677197
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Dedup(0.985)+EM,0.4531878230901781
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Block-ICC BLUE,0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-Pilot Only (p=6),0.43710511200459506
+Stanford SHP,1741,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=4)",0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=6)",0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,"CR-HBP-SRB (default, p=6+guard)",0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=8)",0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,"CR-HBP-SRB (no guard, p=12)",0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.6,0.6,CR-True-Family BLUE (oracle),0.7242963813900057
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Uniform,0.48535324526134405
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Naive SVD,0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Factor-EM,0.45893164847788626
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Guard-Only SVD (0.985),0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Dedup(0.985)+EM,0.45893164847788626
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Block-ICC BLUE,0.456634118322803
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-Pilot Only (p=6),0.4302125215393452
+Stanford SHP,1741,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=4)",0.45720850086157383
+Stanford SHP,1741,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=6)",0.45720850086157383
+Stanford SHP,1741,36,Flood rho=0.7,0.7,"CR-HBP-SRB (default, p=6+guard)",0.45720850086157383
+Stanford SHP,1741,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=8)",0.45720850086157383
+Stanford SHP,1741,36,Flood rho=0.7,0.7,"CR-HBP-SRB (no guard, p=12)",0.45720850086157383
+Stanford SHP,1741,36,Flood rho=0.7,0.7,CR-True-Family BLUE (oracle),0.7214244686961516
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Uniform,0.48535324526134405
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Naive SVD,0.45089029293509475
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Factor-EM,0.45835726593911547
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Guard-Only SVD (0.985),0.45089029293509475
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Dedup(0.985)+EM,0.45835726593911547
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Block-ICC BLUE,0.45261344055140723
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-Pilot Only (p=6),0.41585295807007466
+Stanford SHP,1741,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=4)",0.5445146467547387
+Stanford SHP,1741,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=6)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.75,0.75,"CR-HBP-SRB (default, p=6+guard)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=8)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.75,0.75,"CR-HBP-SRB (no guard, p=12)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.75,0.75,CR-True-Family BLUE (oracle),0.7237219988512349
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Uniform,0.4842044801838024
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Naive SVD,0.45376220562894887
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Factor-EM,0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Guard-Only SVD (0.985),0.45376220562894887
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Dedup(0.985)+EM,0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Block-ICC BLUE,0.5858701895462378
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-Pilot Only (p=6),0.5829982768523837
+Stanford SHP,1741,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=4)",0.5577254451464676
+Stanford SHP,1741,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=6)",0.539919586444572
+Stanford SHP,1741,36,Flood rho=0.8,0.8,"CR-HBP-SRB (default, p=6+guard)",0.539919586444572
+Stanford SHP,1741,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=8)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.8,0.8,"CR-HBP-SRB (no guard, p=12)",0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.8,0.8,CR-True-Family BLUE (oracle),0.7219988512349225
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Uniform,0.4784606547960942
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Naive SVD,0.4543365881677197
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Factor-EM,0.4595060310166571
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Guard-Only SVD (0.985),0.4543365881677197
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Dedup(0.985)+EM,0.4595060310166571
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Block-ICC BLUE,0.7099368179207353
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-Pilot Only (p=6),0.6800689259046525
+Stanford SHP,1741,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=4)",0.697874784606548
+Stanford SHP,1741,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=6)",0.5709362435381964
+Stanford SHP,1741,36,Flood rho=0.85,0.85,"CR-HBP-SRB (default, p=6+guard)",0.5709362435381964
+Stanford SHP,1741,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=8)",0.5416427340608846
+Stanford SHP,1741,36,Flood rho=0.85,0.85,"CR-HBP-SRB (no guard, p=12)",0.4577828834003446
+Stanford SHP,1741,36,Flood rho=0.85,0.85,CR-True-Family BLUE (oracle),0.7197013210798392
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Uniform,0.47214244686961515
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Naive SVD,0.4480183802412407
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Factor-EM,0.45261344055140723
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Guard-Only SVD (0.985),0.4480183802412407
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Dedup(0.985)+EM,0.45261344055140723
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Block-ICC BLUE,0.7294658242389431
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-Pilot Only (p=6),0.7168294083859851
+Stanford SHP,1741,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=4)",0.7271682940838599
+Stanford SHP,1741,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=6)",0.7219988512349225
+Stanford SHP,1741,36,Flood rho=0.9,0.9,"CR-HBP-SRB (default, p=6+guard)",0.7219988512349225
+Stanford SHP,1741,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=8)",0.6771970132107984
+Stanford SHP,1741,36,Flood rho=0.9,0.9,"CR-HBP-SRB (no guard, p=12)",0.5445146467547387
+Stanford SHP,1741,36,Flood rho=0.9,0.9,CR-True-Family BLUE (oracle),0.7219988512349225
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Uniform,0.4704192992533027
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Naive SVD,0.45031591039632396
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Factor-EM,0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Guard-Only SVD (0.985),0.45031591039632396
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Dedup(0.985)+EM,0.45548535324526135
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Block-ICC BLUE,0.7288914417001723
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-Pilot Only (p=6),0.7151062607696727
+Stanford SHP,1741,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=4)",0.7283170591614015
+Stanford SHP,1741,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=6)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.95,0.95,"CR-HBP-SRB (default, p=6+guard)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=8)",0.7242963813900057
+Stanford SHP,1741,36,Flood rho=0.95,0.95,"CR-HBP-SRB (no guard, p=12)",0.7185525560022975
+Stanford SHP,1741,36,Flood rho=0.95,0.95,CR-True-Family BLUE (oracle),0.7156806433084434
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Uniform,0.4761631246410109
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Naive SVD,0.45089029293509475
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Factor-EM,0.45376220562894887
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Guard-Only SVD (0.985),0.4514646754738656
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Dedup(0.985)+EM,0.4577828834003446
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Block-ICC BLUE,0.7260195290063182
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-Pilot Only (p=6),0.7151062607696727
+Stanford SHP,1741,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=4)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=6)",0.7283170591614015
+Stanford SHP,1741,36,Flood rho=0.97,0.97,"CR-HBP-SRB (default, p=6+guard)",0.7283170591614015
+Stanford SHP,1741,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=8)",0.7260195290063182
+Stanford SHP,1741,36,Flood rho=0.97,0.97,"CR-HBP-SRB (no guard, p=12)",0.7237219988512349
+Stanford SHP,1741,36,Flood rho=0.97,0.97,CR-True-Family BLUE (oracle),0.713957495692131
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Uniform,0.47673750717978175
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Naive SVD,0.45089029293509475
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Factor-EM,0.45605973578403214
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Guard-Only SVD (0.985),0.4497415278575531
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Dedup(0.985)+EM,0.7128087306145893
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Block-ICC BLUE,0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-Pilot Only (p=6),0.7179781734635267
+Stanford SHP,1741,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=4)",0.7277426766226307
+Stanford SHP,1741,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=6)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.98,0.98,"CR-HBP-SRB (default, p=6+guard)",0.7260195290063182
+Stanford SHP,1741,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=8)",0.7260195290063182
+Stanford SHP,1741,36,Flood rho=0.98,0.98,"CR-HBP-SRB (no guard, p=12)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.98,0.98,CR-True-Family BLUE (oracle),0.7145318782309018
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Uniform,0.4732912119471568
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Naive SVD,0.4497415278575531
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Factor-EM,0.4531878230901781
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Guard-Only SVD (0.985),0.7174037909247559
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Dedup(0.985)+EM,0.7128087306145893
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Block-ICC BLUE,0.7260195290063182
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-Pilot Only (p=6),0.7151062607696727
+Stanford SHP,1741,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=4)",0.7294658242389431
+Stanford SHP,1741,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=6)",0.7271682940838599
+Stanford SHP,1741,36,Flood rho=0.99,0.99,"CR-HBP-SRB (default, p=6+guard)",0.7277426766226307
+Stanford SHP,1741,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=8)",0.7254451464675474
+Stanford SHP,1741,36,Flood rho=0.99,0.99,"CR-HBP-SRB (no guard, p=12)",0.726593911545089
+Stanford SHP,1741,36,Flood rho=0.99,0.99,CR-True-Family BLUE (oracle),0.7145318782309018
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Uniform,0.4744399770246984
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Naive SVD,0.4531878230901781
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Factor-EM,0.4549109707064905
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Guard-Only SVD (0.985),0.7174037909247559
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Dedup(0.985)+EM,0.7128087306145893
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Block-ICC BLUE,0.7254451464675474
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-Pilot Only (p=6),0.7156806433084434
+Stanford SHP,1741,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=4)",0.7294658242389431
+Stanford SHP,1741,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=6)",0.7277426766226307
+Stanford SHP,1741,36,Flood rho=0.997,0.997,"CR-HBP-SRB (default, p=6+guard)",0.7277426766226307
+Stanford SHP,1741,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=8)",0.7248707639287766
+Stanford SHP,1741,36,Flood rho=0.997,0.997,"CR-HBP-SRB (no guard, p=12)",0.7254451464675474
+Stanford SHP,1741,36,Flood rho=0.997,0.997,CR-True-Family BLUE (oracle),0.7133831131533601

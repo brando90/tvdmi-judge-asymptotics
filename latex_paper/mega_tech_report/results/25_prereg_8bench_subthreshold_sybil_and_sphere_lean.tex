@@ -1,0 +1,37 @@
+%% title: Pre-Registered All-8-Benchmark Sub-Threshold Clone and Block-ICC BLUE Suite, 12-Integer Sybil Transition, and Lean 4 Sphere-Projected Contraction (12-29-2026)
+%% result-date: 12-29-2026
+%% result-time: 19:50
+%% experiment: 25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026
+%% headline: 151 Lean thms (SphereContractionAndSign.lean); H25-A1 6/6 confirmed across 8 benchmarks (28,133 items, +30.4 to +35.6 pp, $p_{\mathrm{Holm}}=0.0469$); Sybil $F_a^\star=10$ (B1) / $7$ (B2); 16/16 panels inside sphere trust ball.
+
+\subsection*{Bottom line}
+Following ICML~2027 Rigor~12, Experiment~25 prospectively froze \texttt{PREREG.md} on \texttt{origin/main} at commit \texttt{ed625a6} (\texttt{2026-12-30T01:39:32Z}) prior to executing three decisive analyses and formalizing Lean~4.29.0 Module~\#10 (\texttt{SphereContractionAndSign.lean}, $+12$ theorems $\to 151$ total across $10$ modules, $3{,}296$ \texttt{lake build} jobs, $0$ \texttt{sorry}):
+(1)~\textbf{All-8-benchmark sub-threshold clone \& \texttt{CR-Block-ICC BLUE} suite ($N=28{,}133$ items):} All $6/6$ pre-registered sub-threshold hypotheses (\texttt{H25-A1}, $\rho_{\mathrm{clone}}\in\{0.95,0.90,0.85\}<0.985$) passed ($8/8$ benchmark wins on every pair, 8-benchmark Wilcoxon $p_{\mathrm{Holm}}=0.0469\le 0.05$, $28{,}133$-item paired Wilcoxon $p\le 8.5\times 10^{-267}$): \emph{guard-free} \texttt{CR-HBP-SRB (no guard, $p=6$)} achieved $0.6935 / 0.6859 / 0.6484$ vs.\ collapsed \texttt{CR-Guard-Only SVD (0.985)} ($0.3378 / 0.3360 / 0.3385$, $+31.0$ to $+35.6$~pp) and \texttt{CR-Dedup(0.985)+EM} ($0.3469 / 0.3404 / 0.3447$, $+30.4$ to $+34.7$~pp), while beating Stage-1 \texttt{CR-Pilot Only} on Clean by $+2.09$~pp macro ($[+0.62,+3.52]$ cluster CI; $+1.98$~pp pooled, $p=2.75\times 10^{-34}$, \texttt{H25-A2}) and beating discrete \texttt{CR-Block-ICC BLUE} on Clean by $+1.31$~pp ($0.7273$ vs.\ $0.7143$, $p=0.0234$, \texttt{H25-A3}).
+(2)~\textbf{Exact 12-integer Sybil transition ($F_a\in\{1..12\}\times 5$ seeds on \textsc{RB2}, $F_h=11$):} Pinpointed the previously untested $(8,12]$ flip to $F_a^\star=10$ on Exp-23's grid ($0.708\pm 0.004 \to 0.388\pm 0.118 \to 0.048\pm 0.002$) and $F_a^\star=7$ under train-standardized non-reused latents ($0.700\pm 0.002 \to 0.046\pm 0.002$), confirming T4's loading-strength-weighted threshold.
+(3)~\textbf{Unit-sphere post-standardization contraction (\texttt{SphereContractionAndSign.lean}):} Proved $\kappa_{\mathbb{S}} = \frac{1-\gamma(1-L)}{1-e_{\max}^2/2} < 1$ on $e_{\max}^2 < 2\gamma(1-L)$ and verified $16/16$ real panels ($8$ Clean $+$ $8$ $\rho=0.90$ Flood) lie strictly inside the Lean trust ball with monotone 10-step decay.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+8-Bench Macro \texttt{CR-} Acc.\ ($N=28{,}133$) & Clean & Nat.\ Skew & $\rho{=}0.997$ & $\rho{=}0.95$ & $\rho{=}0.90$ & $\rho{=}0.85$ & $\rho{=}0.75$ \\ \midrule
+\texttt{CR-Naive SVD} & 0.7267 & 0.7131 & 0.3334 & 0.3378 & 0.3360 & 0.3385 & 0.3368 \\
+\texttt{CR-Guard-Only SVD (0.985)} & 0.7268 & 0.7135 & 0.6960 & 0.3378 & 0.3360 & 0.3385 & 0.3368 \\
+\texttt{CR-Dedup(0.985)+EM} & \textbf{0.7280} & 0.7113 & 0.6960 & 0.3469 & 0.3404 & 0.3447 & 0.3433 \\
+\texttt{CR-Block-ICC BLUE} & 0.7143 & 0.7176 & 0.6934 & \textbf{0.6938} & \textbf{0.6902} & \textbf{0.6859} & 0.4039 \\
+\texttt{CR-Pilot Only ($p=6$, Stage 1)} & 0.7064 & 0.7038 & 0.6862 & 0.6882 & 0.6900 & 0.6833 & 0.3787 \\
+\texttt{CR-HBP-SRB (no guard, $p=4$)} & 0.7235 & \textbf{0.7228} & \textbf{0.6990} & 0.6923 & 0.6894 & 0.6753 & \textbf{0.5592} \\
+\textbf{\texttt{CR-HBP-SRB (no guard, $p=6$)}} & 0.7273 & 0.7207 & 0.6985 & 0.6935 & 0.6859 & 0.6484 & 0.3699 \\
+\texttt{CR-True-Family BLUE (oracle)} & 0.7136 & 0.7036 & 0.6960 & 0.6961 & 0.7000 & 0.6984 & 0.7021 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item At $\rho_{\mathrm{clone}} = 0.75$, $24$ clones overpower $K_h \le 12$ honest families across all $8$ Study~25-A panels under $p=6$ ($0.3699$ 8-bench macro vs.\ $0.5592$ for smoother $p=4$, whereas retaining all $K_h=20$ honest families on 4-suite \textsc{Pref-Sets} in Exp~24 holds $0.7162$). Study~25-D ($16$-panel trust-ball check) is a post-formalization deterministic diagnostic of \texttt{SphereContractionAndSign.lean}.
+  \item Study~25-C (3-seed \texttt{Qwen/Qwen2.5-7B-Instruct} online GRPO) was hardware-validated on \texttt{mercury2} ($2.21\text{s}$/step across $2\times$ A4000, $21.53\,\text{GB}$ peak VRAM, explicit left-pad \texttt{position\_ids} \texttt{bf16} TV diff $0.0184$) and staged when sibling Wave-2 jobs occupied $10/10$ \texttt{mercury2} GPUs alongside $24/24$ busy 80\,GB+ SNAP GPUs and $100/100$ Sherlock GPU QOS tasks.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness: Python~3.11 CPU (\texttt{run\_exp25\_8bench\_subthreshold\_and\_sybil.py}, 117.7s, \texttt{seed=42}, \$0.00 spend) + Lean~4.29.0 (\texttt{SphereContractionAndSign.lean}, 151 total); Pre-reg commit \texttt{ed625a6}; \nolinkurl{experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/results.md}.
+\end{itemize}

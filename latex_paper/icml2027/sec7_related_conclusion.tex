@@ -7,12 +7,12 @@ Multi-judge ensembles improve evaluation \citep{zheng2023judging,dubois2023alpac
 Classical crowdsourcing methods \citep{condorcet1785,nitzan1982optimal,dawid1979maximum,karger2011iterative,ghosh2011moderates,zhang2014spectral,parisi2014ranking,huber1964robust} assume independent workers, while \citet{jaffe2015estimating} analyze dependent classifiers and \citet{ledoit2004well} shrink covariances (accommodating correlation but not cloned sign flips); our Lean~4 proofs \citep{mathlib2020} build on Davis--Kahan \citep{davis1970rotation}.
 
 \textbf{Limitations.}
-(1)~When an overrepresented family is strongest (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for flood immunity, and soft-thresholded \texttt{CR-HBP} beats power-$p$ on \textsc{Summarize} ($0.693$ vs.\ $0.677$).
-(2)~Without anchors or extra structure, imperfect proxies ($r^2<1$) retain $(1-r^2)c^2v_W$, second moments cannot certify $F=0$, heuristic $\mathrm{sign}(\sum v_{0,j})$ can flip under adversarial residual blocks (Appendix~\ref{app:exp24}), and low-correlation elites (\texttt{o1-preview}) incur convex weighting gaps.
-(3)~Corrected multi-seed $7\text{B}$+ online RLHF and end-to-end non-local normalized contraction remain future work.
+(1)~When an overrepresented family is strongest (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for flood immunity, and soft-thr \texttt{CR-HBP} beats power-$p$ on \textsc{Summarize} ($0.693$ vs.\ $0.677$).
+(2)~Without anchors, proxies ($r^2{<}1$) keep $(1-r^2)c^2v_W$, second moments cannot certify $F{=}0$, $\|b\|_2^2 {<} \|D_0\Sigma_E D_0\|_2$ can flip $\mathrm{sign}(\sum v_{0,j})$ (App.~\ref{app:exp24}), and elites (\texttt{o1-preview}) face convex gaps.
+(3)~$7\text{B}$+ online RLHF and global non-local $L{<}1$ remain future work.
 
 \textbf{Conclusion.}
-Separating statistical convergence from semantic validity clarifies judge-ensemble limits: double-centering removes additive shifts, oriented peer contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} pairs $139$ Lean~4 theorems with sub-threshold clone immunity where near-duplicate guards collapse.
+Separating statistical convergence from semantic validity clarifies judge-ensemble limits: double-centering removes additive shifts, oriented peer contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} pairs $151$ Lean~4 theorems with 8-benchmark sub-threshold clone immunity where near-duplicate guards collapse.
 
 \clearpage
 \section*{Impact Statement}

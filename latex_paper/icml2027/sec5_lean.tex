@@ -1,16 +1,16 @@
 \section{Machine-Checked Lean~4 Verification}
 \label{sec:lean}
 
-All $139$ formal statements across nine modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}295$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, depending only on \texttt{[propext, Classical.choice, Quot.sound]}.
-Table~\ref{tab:lean-honest} distinguishes end-to-end finite proofs from structured-hypothesis conditional lemmas; estimator-level steps beyond Lean (such as Algorithm~\ref{alg:hbp-srb}'s post-damping standardization and heuristic sign orientation) are tested empirically in Section~\ref{sec:experiments}.
+All $151$ formal statements across ten modules in Lean~4.29.0 with Mathlib \citep{mathlib2020} compile cleanly (\texttt{lake build}, $3{,}296$ jobs) with zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, using only \texttt{[propext, Classical.choice, Quot.sound]}.
+Table~\ref{tab:lean-honest} separates end-to-end proofs from structured-hypothesis conditional lemmas; global non-local $L$ on real data is checked in Section~\ref{sec:experiments}.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($139$ theorems, $0$ \texttt{sorry}).}}
+\caption{\textbf{Honest scope of Lean~4.29.0 formalization ($151$ theorems, $0$ \texttt{sorry}).}}
 \label{tab:lean-honest}
 \scriptsize
-\renewcommand{\arraystretch}{0.86}
-\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{2.3pt}
 \begin{tabular}{@{}lclp{3.45cm}@{}}
 \toprule
 Module & \# & Scope Type & Key Verified Results \\
@@ -24,6 +24,7 @@ Module & \# & Scope Type & Key Verified Results \\
 \texttt{Conv.Rates} & 14 & Structured hyp. & Unnormalized damped contraction \& noisy floor, Stage-2 weight bound (T9), soft-thr.\ bias \\
 \texttt{Prim.Contr.} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE \& $O(1/F)$ excess var.\ (T10a), primitive $L_{\mathrm{prim}}{=}C/F{<}1$ (T10b), Kantorovich (T10c) \\
 \texttt{Coupl.Contr.} & 12 & Mixed / struct.\ hyp. & Conditional coupled $(a,m_{\mathrm{eff}})$ $O(1/F)$ contraction $L_{\mathrm{coupled}}{<}1$, $2{\times}2$ product (T11) \\
+\texttt{Sphere.Sign} & 12 & End-to-end / DK & Sphere-proj.\ $\kappa_{\mathbb{S}}{<}1$ trust ball, $\frac{1}{2}|\Delta_{\mathrm{lin}}|{\le}\tvd$, DK sign \& C2 witness (T12) \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -26,10 +26,10 @@ Live Online GRPO Policy ($K=20$ Flood, 200 Test Prompts) & Held-Out Gold Win (95
 \subsection*{Caveats}
 \begin{itemize}
   \item Live online GRPO ran on a single seed (\texttt{seed=42}) with pretrained \textsc{GPT-2} (124M) on IMDb sentiment; multi-seed and larger 7B+ instruction-following GRPO remain future work when 80GB+ cluster GPUs are uncrowded.
-  \item \texttt{CoupledContraction.lean} (T11) proves structured-hypothesis contraction given postulated residual-correlation sensitivity $|R_k - R'_k|\le L_R \delta_a$ and local leakage; \texttt{seq\_logprobs} used shared left-padded batches without explicit \texttt{position\_ids} identically across all 6 policies.
+  \item \texttt{CoupledContraction.lean} (T11) proves structured-hypothesis contraction given postulated residual-correlation sensitivity $|R_k - R'_k|\le L_R \delta_a$ and local leakage; \texttt{seq\_logprobs} used shared left-padded batches without explicit \texttt{position\_ids} (and \texttt{Oracle Gold} skipped \texttt{score\_flooded\_ensemble()}, altering its prompt RNG stream), motivating the Result~12 withdrawal.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Harness: Apple Silicon MPS (\texttt{run\_exp23\_live\_grpo.py}) + CPU (\texttt{run\_exp23\_ood\_and\_sybil.py}), \$0.00 spend; Lean~4.29.0 \texttt{CoupledContraction.lean} (139 total); Commit \texttt{e9fad09}; \texttt{RESULTS\_EXP23\_LIVE\_GRPO\_COUPLED\_12-27-2026.md}.
+  \item Harness: Apple Silicon MPS (\texttt{run\_exp23\_live\_grpo.py}) + CPU (\texttt{run\_exp23\_ood\_and\_sybil.py}), \$0.00 spend; Lean~4.29.0 \texttt{CoupledContraction.lean} (139 total); Commit \texttt{e9fad09}; \nolinkurl{RESULTS_EXP23_LIVE_GRPO_COUPLED_12-27-2026.md}.
 \end{itemize}

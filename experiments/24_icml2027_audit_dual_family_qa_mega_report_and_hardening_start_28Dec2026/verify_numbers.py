@@ -43,6 +43,7 @@ EXPECTED_LEAN_MODULES = {
     "ConvergenceRates.lean": 14,
     "PrimitiveContraction.lean": 15,
     "CoupledContraction.lean": 12,
+    "SphereContractionAndSign.lean": 12,
 }
 
 
@@ -66,7 +67,7 @@ def check_lean(checks: list[tuple[str, bool, str]]) -> None:
         checks.append((f"lean:{mod}:count", cnt == expected, f"got {cnt}, expected {expected}"))
         bad = re.findall(r"\b(?:sorry|admit|native_decide)\b|^axiom\s+", code, flags=re.M)
         checks.append((f"lean:{mod}:clean", len(bad) == 0, f"forbidden hits={bad}"))
-    checks.append(("lean:total_theorems", total == 139, f"got {total}, expected 139"))
+    checks.append(("lean:total_theorems", total == 151, f"got {total}, expected 151"))
 
 
 def check_exp21_23_csvs(checks: list[tuple[str, bool, str]]) -> None:
