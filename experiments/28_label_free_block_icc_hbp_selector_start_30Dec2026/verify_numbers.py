@@ -23,7 +23,8 @@ def main() -> None:
     checks.append(("n_folds", summary["n_folds_total"] == 240, str(summary["n_folds_total"])))
     checks.append(("H28-1_not_confirmed", summary["H28"]["H28-1"]["confirmed"] is False, "H28-1"))
     checks.append(("H28-2_not_confirmed", summary["H28"]["H28-2"]["confirmed"] is False, "H28-2"))
-    checks.append(("H28-3_confirmed", summary["H28"]["H28-3"]["confirmed"] is True, "H28-3"))
+    checks.append(("H28-3_not_confirmed", summary["H28"]["H28-3"]["confirmed"] is False, "H28-3"))
+    checks.append(("H28-3_ci_lo", summary["H28"]["H28-3"]["bench_cluster_ci_lo"] < -0.005, f"{summary['H28']['H28-3']['bench_cluster_ci_lo']:.6f}"))
     h1 = summary["H28"]["H28-1"]
     checks.append(("H28-1_macros", abs(h1["macro_a"] - 0.6840205553797393) < 1e-12 and abs(h1["macro_b"] - 0.6483898069681606) < 1e-12, f"{h1['macro_a']:.4f} vs {h1['macro_b']:.4f}"))
     h2 = summary["H28"]["H28-2"]

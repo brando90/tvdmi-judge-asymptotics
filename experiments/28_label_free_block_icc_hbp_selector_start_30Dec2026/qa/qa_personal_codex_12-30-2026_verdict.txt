@@ -1,0 +1,13 @@
+**FAIL**
+
+1. **Major — [run.py:316](/Users/brandomiranda/tvdmi-judge-asymptotics/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/run.py:316): H28-3 incorrectly marked confirmed.** [PREREG.md:44](/Users/brandomiranda/tvdmi-judge-asymptotics/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/PREREG.md:44) requires the cluster interval. The reproduced interval is **[−0.0125885, +0.0069444]**, whose lower bound breaches −0.005. The implementation checks only the point estimate.
+   
+   **Exact fix:** Set confirmation to `bool(tests["H28-3"]["bench_cluster_ci_lo"] >= -0.005)`. Change H28-3 to **NOT CONFIRMED** in the JSON, verifier, results, README, disclosures, and report; replace “two of three” with “all three” in the paper/report and rebuild PDFs. Describe proximity to clustering as a point estimate only. Preserve the frozen plan.
+
+2. **Minor — [results.md:29](/Users/brandomiranda/tvdmi-judge-asymptotics/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/results.md:29): Incorrect clean-panel loss count.** The CSV shows **5 losses and 3 ties**, not 8 losses. Both JudgeBench panels and OpenAI Summarize tie.
+   
+   **Exact fix:** Replace “the switch loses on 8/8 clean benchmarks” with “the switch loses on 5/8 clean benchmarks and ties on 3/8.”
+
+Otherwise, freeze history, unchanged thresholds, headline accuracies, Holm m=3, and all 96 replay rows check out. Study 25-C remains 0/21 and 0/4,200. PDF anonymity/page placement and the README’s qualified 6.5/10, Award NO, and Study 25-C blocker are consistent with the evidence.
+
+**TLDR-end:** [tvdmi-judge-asymptotics: Light QA] 1 model, 1 stage; 1 Major and 1 Minor finding. No files changed.

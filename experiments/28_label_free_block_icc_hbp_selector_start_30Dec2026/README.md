@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/README.md>
 
-**TLDR:** The frozen switch scores 0.6840 at correlation 0.85 and 0.7152 on clean panels against 0.7273. H28-1 and H28-2 fail. Study 25-C remains unrun.
+**TLDR:** The frozen switch scores 0.6840 at correlation 0.85 and 0.7152 on clean panels against 0.7273. All three confirmatory tests fail. Study 25-C remains unrun.
 
 This experiment tests the project goal that adding judges helps only when the aggregator respects dependence. Study 25-A already showed that residual clustering (`CR-Block-ICC BLUE`) beats guard-free power-six refinement at clone correlation 0.85, while power-six wins on clean panels. The selector uses only training-fold residual clusters.
 

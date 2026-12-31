@@ -313,7 +313,7 @@ def main() -> dict:
     tests["H28-2"]["p_holm_m3"] = holm["H28-2"]
     tests["H28-2"]["confirmed"] = bool(tests["H28-2"]["bench_cluster_ci_lo"] > -0.005)
     tests["H28-3"]["p_holm_m3"] = holm["H28-3"]
-    tests["H28-3"]["confirmed"] = bool(tests["H28-3"]["macro_a"] >= tests["H28-3"]["macro_b"] - 0.005)
+    tests["H28-3"]["confirmed"] = bool(tests["H28-3"]["bench_cluster_ci_lo"] >= -0.005)
 
     descriptive = {}
     for rkey in ["Clean", "Nat. Skew"] + [f"Flood rho={rho}" for rho in RHO_GRID]:

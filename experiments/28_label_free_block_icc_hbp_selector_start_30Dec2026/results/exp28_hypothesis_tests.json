@@ -60,7 +60,7 @@
       "p_wilcoxon_8bench": 1.0,
       "p_wilcoxon_28133items": 3.1468710945228432e-06,
       "p_holm_m3": 1.0,
-      "confirmed": true
+      "confirmed": false
     }
   },
   "descriptive": {

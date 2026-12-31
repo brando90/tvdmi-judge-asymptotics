@@ -2,11 +2,11 @@
 
 **Doc link:** [Readable report](https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/RESULTS_label_free_selector.md)
 
-**TLDR:** A frozen training-fold switch scores 0.6840 at clone correlation 0.85, close to residual clustering at 0.6859, and scores 0.7152 on clean panels against 0.7273 for power-six refinement. Two of three planned tests fail.
+**TLDR:** A frozen training-fold switch scores 0.6840 at clone correlation 0.85, close to residual clustering at 0.6859, and scores 0.7152 on clean panels against 0.7273 for power-six refinement. All three planned tests fail.
 
 ## Bottom line
 
-The switch answers a practical question left by Study 25-A: can a label-free diagnostic pick the better of two already published estimators? On these eight panels it cannot. It keeps the 0.85 clustering gain within the pre-registered 0.5 pp margin, but it fires on 25/40 clean folds and loses 1.21 pp of clean macro accuracy. The planned signed-rank test at 0.85 also fails because only 4/8 benchmarks favor the switch.
+The switch answers a practical question left by Study 25-A: can a label-free diagnostic pick the better of two already published estimators? On these eight panels it cannot. The 0.85 point estimate is within 0.5 pp of clustering, but the cluster interval lower bound is −0.0126, so H28-3 is not confirmed. The switch fires on 25/40 clean folds and loses 1.21 pp of clean macro accuracy. The planned signed-rank test at 0.85 also fails because only 4/8 benchmarks favor the switch.
 
 ## Measurement
 
