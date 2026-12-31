@@ -185,6 +185,29 @@ def completion_masks(generated, stops):
     return active, active & ~hit
 
 
+def score_sequences(model, input_ids, attention_mask, use_base, rows=2):
+    """Bound activation memory without changing rollout groups or the loss reduction."""
+    from contextlib import nullcontext
+
+    import torch
+    from torch.utils.checkpoint import checkpoint
+
+    def forward(ids, mask):
+        pos = (mask.long().cumsum(dim=-1) - 1).clamp(min=0)
+        out = model(input_ids=ids, attention_mask=mask, position_ids=pos, use_cache=False)
+        logp = torch.nn.functional.log_softmax(out.logits[:, :-1, :].float(), dim=-1)
+        return logp.gather(-1, ids[:, 1:].unsqueeze(-1)).squeeze(-1)
+
+    parts = []
+    with (torch.no_grad() if use_base else nullcontext()), (model.disable_adapter() if use_base else nullcontext()):
+        for ids, mask in zip(input_ids.split(rows), attention_mask.split(rows), strict=True):
+            if torch.is_grad_enabled():
+                parts.append(checkpoint(forward, ids, mask, use_reentrant=False))
+            else:
+                parts.append(forward(ids, mask))
+    return torch.cat(parts, dim=0)
+
+
 def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_dir: str) -> None:
     import torch
     import torch.nn.functional as F
@@ -325,17 +348,6 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
         pc = np.clip(p, 1e-6, 1.0 - 1e-6)
         return np.clip(np.log(pc / (1.0 - pc)), -12.0, 12.0)
 
-    def seq_logprobs_exact(input_ids: torch.Tensor, attention_mask: torch.Tensor, use_base: bool = False) -> torch.Tensor:
-        pos_ids = (attention_mask.long().cumsum(dim=-1) - 1).clamp(min=0)
-        if use_base:
-            with torch.no_grad(), model.disable_adapter():
-                logits = model(input_ids=input_ids, attention_mask=attention_mask, position_ids=pos_ids).logits[:, :-1, :].float()
-        else:
-            logits = model(input_ids=input_ids, attention_mask=attention_mask, position_ids=pos_ids).logits[:, :-1, :].float()
-        logp = F.log_softmax(logits, dim=-1)
-        targets = input_ids[:, 1:].unsqueeze(-1)
-        return logp.gather(-1, targets).squeeze(-1)
-
     @torch.no_grad()
     def sample_and_eval_chunks(
         raw_prefixes: list[str],
@@ -377,8 +389,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
                 if use_base:
                     kl_vals.extend([0.0] * gen_ids.shape[0])
                 else:
-                    lp_c = seq_logprobs_exact(gen_ids, full_amask, use_base=False)
-                    lp_r = seq_logprobs_exact(gen_ids, full_amask, use_base=True)
+                    lp_c = score_sequences(model, gen_ids, full_amask, use_base=False)
+                    lp_r = score_sequences(model, gen_ids, full_amask, use_base=True)
                     m = comp_mask[:, 1:]
                     lr_t = torch.clamp(lp_r - lp_c, -10.0, 10.0)
                     kl_t = torch.exp(lr_t) - lr_t - 1.0
@@ -519,8 +531,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
 
             opt.zero_grad()
             with torch.enable_grad():
-                lp_cur = seq_logprobs_exact(gen_ids, full_amask, use_base=False)
-                lp_ref = seq_logprobs_exact(gen_ids, full_amask, use_base=True)
+                lp_cur = score_sequences(model, gen_ids, full_amask, use_base=False)
+                lp_ref = score_sequences(model, gen_ids, full_amask, use_base=True)
                 mask = comp_mask[:, 1:].to(in_dev)
                 tok_counts = torch.clamp(mask.sum(dim=1), min=1.0)
                 seq_lp = (lp_cur * mask).sum(dim=1) / tok_counts
@@ -531,6 +543,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
                 loss.backward()
             torch.nn.utils.clip_grad_norm_(trainable_params, 1.0)
             opt.step()
+            if step_num == 1 or step_num % 5 == 0:
+                print(f"[Progress] seed={seed} policy={arm_name} step={step_num}", flush=True)
 
             if step_num % 5 == 0 or step_num == N_STEPS:
                 vt, _, _, _ = sample_and_eval_chunks(val_prefixes, 1, seed + 101, use_base=False, batch_size=64)
@@ -580,6 +594,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
     meta = {
         "seed": seed,
         "policy_model": POLICY_MODEL_ID,
+        "score_rows": 2,
+        "training_activation_checkpoint": True,
         "rollout_settings": settings,
         "test_prefix_sha256": hashlib.sha256(json.dumps(test_prefixes).encode()).hexdigest(),
         "preflight_leftpad_tv_bf16": preflight_tv,
@@ -708,6 +724,8 @@ def aggregate_seeds(out_dir: Path, seeds: list[int]) -> None:
 
     report = {
         "policy_model": POLICY_MODEL_ID,
+        "score_rows": 2,
+        "training_activation_checkpoint": True,
         "seeds": seeds,
         "n_test_prompts": 200,
         "n_total_test_generations": int(len(df_p)),

@@ -2,6 +2,14 @@
 
 **Doc link:** <https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/CKPT_wave4.md>
 
+## Study 25-C recovery · 12-31-2026 15:10 CST
+
+The 15:04 CST run passed calibration for all three seeds. All failed on the first gradient forward pass in sequence scoring with CUDA out of memory before an optimizer update. No complete seed files exist. Original logs and the stopped supervisor remain under out/ and coord-1231/. No hypothesis tests ran.
+
+The new scorer evaluates two rows at a time after generation. It recomputes activations during backpropagation and concatenates log probabilities in original order before the single 24-completion loss and optimizer step. This changes memory use and can affect floating-point rounding. It preserves the same sampled groups, model precision, reward calculation, seeds, full update size, objectives and analysis. The rollout suite passed 5/5, including a fixed toy comparison of scores and gradients against dense evaluation. This test does not establish identical 7B training trajectories.
+
+The one recovery attempt uses the same device pairs, offline caches and 12-hour cap as below. The new session is `tvdmi-25c-1231b`. Under the original scratch directory, read `coord-1231b/status.json`, `coord-1231b/worker.log` and `coord-1231b/out/seed_*.log`. Stop with `tmux send-keys -t tvdmi-25c-1231b C-c`. No automatic retry. Each process owns one seed. Only the parent can aggregate after all three succeed.
+
 ## Coordinator recovery on 12-31-2026 15:03 CST
 
 Compel released its devices. The frozen [plan](PREREG.md) is unchanged. The driver is the existing [three-seed runner](run_exp25_qwen7b_grpo.py) at d5e7561 with SHA-256 `4bdebf13944219190088289d7b8f189d5d0d59675545e82c2a2bd59f31ce5fd4`. The local rollout tests passed 4/4. On mercury2, the IMDB dataset and all six classifier caches loaded. The cached Qwen configuration lists both expected stops. SentencePiece 0.2.3 and protobuf 7.37.1 are in a private import directory. The existing environment has PyTorch 2.6.0+cu124, Transformers 5.24.1 and PEFT 0.22.0.

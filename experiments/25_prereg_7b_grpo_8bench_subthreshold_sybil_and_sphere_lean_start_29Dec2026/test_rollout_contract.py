@@ -49,3 +49,51 @@ def test_paired_keys_and_summary_contract():
     meta[0]["test_prefix_sha256"] = "different"
     with pytest.raises(ValueError, match="Unmatched"):
         validate_receipts(records, summaries, meta)
+
+
+def test_scoring_preserves_order_loss_and_gradients():
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from run_exp25_qwen7b_grpo import score_sequences
+
+    torch = pytest.importorskip("torch")
+
+    class Toy(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.delta = torch.nn.Parameter(torch.randn(11, 11))
+            self.active = True
+
+        @contextmanager
+        def disable_adapter(self):
+            self.active = False
+            try:
+                yield
+            finally:
+                self.active = True
+
+        def forward(self, input_ids, attention_mask, position_ids, use_cache=False):
+            logits = self.delta[input_ids] * position_ids[..., None] * attention_mask[..., None]
+            return SimpleNamespace(logits=logits if self.active else torch.zeros_like(logits))
+
+    torch.manual_seed(55)
+    model = Toy()
+    ids = torch.randint(0, 11, (24, 9))
+    mask = torch.ones_like(ids)
+    mask[::3, :2] = 0
+    pos = (mask.cumsum(-1) - 1).clamp(min=0)
+    dense = model(ids, mask, pos).logits[:, :-1].log_softmax(-1).gather(-1, ids[:, 1:, None]).squeeze(-1)
+    weights = torch.randn_like(dense)
+    (dense * weights).mean().backward()
+    grad = model.delta.grad.clone()
+    model.zero_grad()
+    scores = score_sequences(model, ids, mask, False)
+    base = score_sequences(model, ids, mask, True)
+    assert not base.requires_grad and model.active
+    torch.testing.assert_close(base, torch.full_like(base, -torch.tensor(11.).log().item()))
+    torch.testing.assert_close(scores, dense)
+    (scores * weights).mean().backward()
+    torch.testing.assert_close(model.delta.grad, grad)
+    with torch.no_grad():
+        torch.testing.assert_close(score_sequences(model, ids, mask, False, rows=5), dense)
