@@ -179,7 +179,7 @@ We froze the designs of Studies~25-A and 25-B before running their full grids on
 The plan specified up to $12$ families but overstated the available count on \textsc{JudgeBench} GPT-4o ($8$).
 We used $12$ on the other six large panels, so the $24$ copies made up two thirds of those panels, below the stated $70\%$.
 The grid contained $11$ attack levels plus clean and skewed panels ($13$ regimes).
-Study~25-C remains unrun.
+Study~25-C is reported in Appendix~\ref{app:study25c}.
 Study~25-D (Fig.~\ref{fig:decisive-sybil-jac}C) is a post-formalization diagnostic.
 Experiments~26 and 27 each froze a deterministic procedure before execution, after the earlier evidence was known.
 Experiment~28 froze a label-free switch at \texttt{07111cb}: use residual clustering when the largest residual cluster has size at least $8$ and the largest absolute residual correlation is at least $0.80$, otherwise keep power-six refinement.
@@ -249,6 +249,43 @@ Claude-3.5 flooded & 17 & $2^{-20}$ & 0.815 & 22 \\
 This proves eventual convergence from these four fixed inputs in real arithmetic.
 It does not certify the floating-point execution, the accuracy of the five-step estimator or other panels.
 The box dimensions depend on the basis, so entry times are specific to the chosen enclosures.
+
+\subsection{Online training under correlated judge errors}
+\label{app:study25c}
+We trained Qwen2.5-7B-Instruct to continue IMDb reviews with group relative policy optimization (GRPO).
+Five sentiment models supplied scores. We added 15 noisy copies of the first model's score with the sign reversed, targeting pairwise correlation 0.90.
+The primary method used HBP-SRB with power six and no guard.
+The endpoint was the fraction of outputs that a separate sentiment classifier rated positive (probability above 0.5) on 200 held-out prompts.
+Only the two diagnostic oracle policies used this classifier as a training reward.
+
+The classifier rated 68.00\% of outputs positive with power-six weighting, 70.33\% with equal weighting and 73.50\% with the base model. 0/4 comparisons met both registered criteria. The study did not establish superiority over all four comparators.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Comparator & Gain & 95\% interval & Seeds $+$ & Holm $p$ \\
+\midrule
+Uniform mean & \(\hspace{0pt}-2.33\) & \([-4.67, +0.00]\) & 0/3 & 0.14226 \\
+Naive SVD & \(\hspace{0pt}+0.50\) & \([-1.50, +2.50]\) & 2/3 & 1 \\
+Guarded SVD & \(\hspace{0pt}+0.50\) & \([-1.33, +2.50]\) & 2/3 & 1 \\
+Base model & \(\hspace{0pt}-5.50\) & \([-8.67, -2.67]\) & 0/3 & 0.0022121 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Each row compares power six with the named policy in percentage points.
+We averaged the three binary outcomes per prompt, performed two-sided paired signed-rank tests and applied Holm correction across four comparisons.
+A comparison required adjusted \(p\leq 0.05\) and a gain on all three seeds.
+The 95\% intervals resample 200 prompt clusters 2,000 times, conditional on those seeds.
+Positive sentiment does not establish broader human preference.
+
+Mean pairwise clone correlations ranged from 0.8995 to 0.9036 across seeds. The largest absolute calibration correlation was 0.9567, below the 0.985 guard threshold. The guard never activated. Both singular value decomposition (SVD) policies have identical outcomes on all 600 seed-prompt pairs. Separate bootstrap draws explain their slightly different interval endpoints.
+The first attempt ran out of memory after calibration and base evaluation but before an optimizer update.
+We restarted all seeds with two-row scoring and activation recomputation.
+Each update still used all 24 samples.
+The change can alter floating-point rounding.
 
 \section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}
 \label{app:exp12-15}

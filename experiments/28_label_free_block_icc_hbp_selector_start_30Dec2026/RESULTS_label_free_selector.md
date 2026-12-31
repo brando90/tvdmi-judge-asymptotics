@@ -1,5 +1,7 @@
 # Label-free switch between clustering and power-six refinement · 12-30-2026
 
+**Update · 12-31-2026.** [Study 25-C](../25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/results.md) now has all 21 policy evaluations. The offline switch results below are unchanged.
+
 **Doc link:** [Readable report](https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/RESULTS_label_free_selector.md)
 
 **TLDR:** A frozen training-fold switch scores 0.6840 at clone correlation 0.85, close to residual clustering at 0.6859, and scores 0.7152 on clean panels against 0.7273 for power-six refinement. All three planned tests fail.
@@ -16,6 +18,6 @@ A fold chooses residual clustering only when the largest residual cluster has si
 
 ## What this does not show
 
-It does not repair Study 25-C. Online Qwen2.5-7B-Instruct evidence remains 0/21. It does not license a new threshold search. Any later selector would need a new freeze.
+It does not repair Study 25-C. At this cutoff there were zero of 21 policy evaluations. It does not license a new threshold search. Any later selector would need a new freeze.
 
 Table: [results.md](results.md) · [JSON](results/exp28_hypothesis_tests.json) · [fold choices](results/exp28_fold_choices.csv)

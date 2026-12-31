@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+  "score_rows": 2,
+  "training_activation_checkpoint": true,
+  "rollout_settings": {
+    "max_new_tokens": 28,
+    "do_sample": true,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "test_prefix_sha256": "01bc1fa2f4fbc7dd71fbe45aefac9f46578acfd13a170ff33b512e2b11e37505",
+  "preflight_leftpad_tv_bf16": 0.00020499445963650942,
+  "emp_rho_clone_cal": 0.9035584850690549,
+  "max_offdiag_cal_corr": 0.9566785327041591,
+  "cal_weight_diagnostics": {
+    "Uniform Z-Mean": {
+      "honest5_norm_weight_sum": 0.25,
+      "adv15_norm_weight_sum": 0.7500000000000002
+    },
+    "Naive SVD": {
+      "honest5_norm_weight_sum": -1.0731033591946966,
+      "adv15_norm_weight_sum": 3.3958010795184115
+    },
+    "Guard-Only SVD (0.985)": {
+      "honest5_norm_weight_sum": -1.0731033591946966,
+      "adv15_norm_weight_sum": 3.3958010795184115
+    },
+    "HBP-SRB (no guard, p=6)": {
+      "honest5_norm_weight_sum": -11.118549726230441,
+      "adv15_norm_weight_sum": 43.86253704326325
+    }
+  },
+  "elapsed_sec": 1304.016935825348
+}

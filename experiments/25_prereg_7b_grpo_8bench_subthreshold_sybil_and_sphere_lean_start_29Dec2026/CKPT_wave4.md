@@ -2,6 +2,10 @@
 
 **Doc link:** <https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/CKPT_wave4.md>
 
+## Completed · 12-31-2026 15:33 CST
+
+All three seeds finished. The classifier rated 68.00% of outputs positive with power-six weighting, 70.33% with equal weighting and 73.50% with the base model. 0/4 comparisons met both registered criteria. The study did not establish superiority over all four comparators. See the [results](results.md). The saved tables contain all 21 evaluations and 4,200 prompt outcomes. The independent calculation reproduced the four adjusted comparisons and both secondary outcomes. No further dispatch. The first attempt and its logs remain separate.
+
 ## Training update · 12-31-2026 15:14 CST
 
 At 15:11 CST, mercury2 started supervisor 2925573 and seed workers 2926324, 2926325 and 2926326 from [01798c9](https://github.com/brando90/tvdmi-judge-asymptotics/commit/01798c9). The driver SHA-256 is `31ae86242caa2dec1c602608c379e13a5b049f043de59d62ebc181315a139496`. The recovery wrapper redirects output and records each exit code. Each seed passed calibration and the first ten optimizer steps. Memory was about 9 to 12 GiB per GPU in training. The first attempt stopped before the first optimizer step. No completed seed from that attempt was discarded or combined with this run. The analysis still requires exactly 4,200 distinct seed-policy-prompt rows.

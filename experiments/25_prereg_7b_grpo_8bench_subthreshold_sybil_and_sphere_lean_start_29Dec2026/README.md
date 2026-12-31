@@ -1,4 +1,4 @@
-# Experiment 25: Pre-Registered All-8-Benchmark Sub-Threshold Clone & `CR-Block-ICC BLUE` Suite, Exact 12-Integer Sybil Transition, Sphere-Projected Contraction & Spectral Sign Lean 4 Module (`151` Theorems), and Staged 7B Online GRPO (`12-29-2026`)
+# Experiment 25: Pre-Registered All-8-Benchmark Sub-Threshold Clone & `CR-Block-ICC BLUE` Suite, Exact 12-Integer Sybil Transition, Sphere-Projected Contraction & Spectral Sign Lean 4 Module (`151` Theorems), and 7B Online GRPO (`12-29-2026`)
 
 > **Correction · 12-30-2026.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
 
@@ -21,7 +21,7 @@ Before executing any Wave-2 statistical hypothesis test, we wrote and committed 
    - **Protocol B1 (Exp 23 matched):** Localizes the previously untested `(8, 12]` flip to **`F_a* = 10`** (`0.7077 ± 0.0035` at $F_a=9 \rightarrow 0.3881 ± 0.1185$ at $F_a=10 \rightarrow 0.0478 ± 0.0017$ at $F_a=11$).
    - **Protocol B2 (Train-fold-standardized, non-reused adversarial latents, closing Codex `M9`):** Flips sharply at **`F_a* = 7`** (`0.7002 ± 0.0015` at $F_a=6 \rightarrow 0.0461 ± 0.0018$ at $F_a=7$), empirically confirming T4's *loading-strength-weighted* family threshold ($F_h a_h/c_{\mathrm{hi}} > F_a a_a/c_{\mathrm{lo}}$).
 4. **Study 25-D** is a ten-step trajectory diagnostic. It does not establish uniform contraction.
-5. **Study 25-C** has a [corrected runner and CPU checks](ROLLOUT_CHECKS_12-30-2026.md). The registered sweep is unrun.
+5. **Study 25-C** has a [corrected runner and CPU checks](ROLLOUT_CHECKS_12-30-2026.md). The [12-31-2026 analysis](results.md) covers all 4,200 generations. The classifier rated 68.00% of outputs positive with power-six weighting, 70.33% with equal weighting and 73.50% with the base model. 0/4 comparisons met both registered criteria.
 
 ## Reproduction Commands
 ```bash

@@ -1,0 +1,67 @@
+%% title: Online policy training under correlated judge errors (Study 25-C)
+%% result-date: 12-31-2026
+%% result-time: 15:33
+%% experiment: 25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026
+%% headline: 0/4 registered comparisons met both criteria across 200 prompts and three seeds.
+
+\subsection*{Bottom line}
+The classifier rated 68.00\% of outputs positive with power-six weighting, 70.33\% with equal weighting and 73.50\% with the base model. 0/4 comparisons met both registered criteria. The study did not establish superiority over all four comparators.
+
+\subsection*{Results}
+We trained Qwen2.5-7B-Instruct to continue IMDb reviews with group relative policy optimization (GRPO).
+Five sentiment models supplied scores. We added 15 noisy copies of the first model's score with the sign reversed, targeting pairwise correlation 0.90.
+The primary method used HBP-SRB with power six and no guard.
+The endpoint was the fraction of outputs that a separate sentiment classifier rated positive (probability above 0.5) on 200 held-out prompts.
+Only the two diagnostic oracle policies used this classifier as a training reward.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Positive (\%) & Seed SD (pp) & Prompt 95\% interval (\%) & Mean KL \\
+\midrule
+Base model & 73.50 & 1.32 & 68.00 to 79.00 & 0.0000 \\
+Uniform mean & 70.33 & 2.08 & 64.67 to 75.83 & 0.0108 \\
+Naive SVD & 67.50 & 1.80 & 61.50 to 72.84 & 0.0620 \\
+Guarded SVD & 67.50 & 1.80 & 61.50 to 73.17 & 0.0620 \\
+Power six & 68.00 & 1.32 & 61.83 to 73.67 & 0.0533 \\
+Oracle probability & 76.83 & 0.76 & 71.33 to 82.00 & 0.0906 \\
+Oracle logit & 77.83 & 1.04 & 72.33 to 83.00 & 0.1069 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrr}
+\toprule
+Comparator & Gain (pp) & 95\% interval & Positive seeds & Holm $p$ \\
+\midrule
+Uniform mean & \(\hspace{0pt}-2.33\) & \([-4.67, +0.00]\) & 0/3 & 0.14226 \\
+Naive SVD & \(\hspace{0pt}+0.50\) & \([-1.50, +2.50]\) & 2/3 & 1 \\
+Guarded SVD & \(\hspace{0pt}+0.50\) & \([-1.33, +2.50]\) & 2/3 & 1 \\
+Base model & \(\hspace{0pt}-5.50\) & \([-8.67, -2.67]\) & 0/3 & 0.0022121 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row compares power six with the named policy in percentage points.
+We averaged the three binary outcomes per prompt, performed two-sided paired signed-rank tests and applied Holm correction across four comparisons.
+A comparison required adjusted \(p\leq 0.05\) and a gain on all three seeds.
+The 95\% intervals resample 200 prompt clusters 2,000 times, conditional on those seeds.
+Positive sentiment does not establish broader human preference.
+
+Training on the classifier logit instead of its probability changed the positive rate by +1.00 points (95\% interval [-1.17, +3.17], p = 0.37057) and mean positive probability by +1.06 points (95\% interval [-1.08, +3.23], p = 0.013137). These two secondary tests are descriptive. Both oracle policies directly optimize the evaluation classifier.
+
+\subsection*{Caveats}
+Mean pairwise clone correlations ranged from 0.8995 to 0.9036 across seeds. The largest absolute calibration correlation was 0.9567, below the 0.985 guard threshold. The guard never activated. Both singular value decomposition (SVD) policies have identical outcomes on all 600 seed-prompt pairs. Separate bootstrap draws explain their slightly different interval endpoints.
+The first attempt ran out of memory after calibration and base evaluation but before an optimizer update.
+We restarted all seeds with two-row scoring and activation recomputation.
+Each update still used all 24 samples.
+The change can alter floating-point rounding.
+
+\subsection*{Appendix: methods, harness and model}
+The 21 evaluations paired seeds 42, 137 and 2026 across seven policies and 200 prompts, yielding 4,200 held-out continuations.
+The six trained policies received 25 updates per seed. Each update used six prompts and four continuations per prompt. Calibration used 256 unlabeled rollouts per seed.
+We used rank-16 LoRA adapters in bfloat16 training, one pair of 16 GiB RTX A4000s per seed and the frozen model as a reference. Mean KL is the estimated Kullback--Leibler divergence per token from that reference.
+The score files were independently checked without model calls.
+
+\href{https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/results.md}{Results and tables}
+\quad \href{https://docs.google.com/document/d/1No5yEhPoQYr3f-jQCng2O1orzcTIa5ztBlvEna7B_fM/edit}{Companion document}
+\quad \href{https://github.com/brando90/tvdmi-judge-asymptotics/commit/01798c9}{Training code}

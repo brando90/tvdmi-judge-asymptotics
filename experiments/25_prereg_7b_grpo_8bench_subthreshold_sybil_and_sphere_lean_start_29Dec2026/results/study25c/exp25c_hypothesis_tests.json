@@ -1,0 +1,192 @@
+{
+  "policy_model": "Qwen/Qwen2.5-7B-Instruct",
+  "score_rows": 2,
+  "training_activation_checkpoint": true,
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "n_test_prompts": 200,
+  "n_total_test_generations": 4200,
+  "rho_clone_target": 0.9,
+  "emp_rho_clone_cal_per_seed": [
+    0.9035584850690549,
+    0.8994677490976262,
+    0.9002976164121044
+  ],
+  "max_offdiag_cal_corr_per_seed": [
+    0.9566785327041591,
+    0.9549246706393107,
+    0.9553634227591904
+  ],
+  "preflight_leftpad_tv_bf16_per_seed": [
+    0.00020499445963650942,
+    0.00020499445963650942,
+    0.00020499445963650942
+  ],
+  "all_4_primary_hypotheses_confirmed": false,
+  "primary_hypotheses_m4_holm": {
+    "H25_C1_vs_Uniform": {
+      "comparator": "Uniform Z-Mean",
+      "mean_win_diff_3seed": -0.02333333333333333,
+      "prompt_boot_ci95": [
+        -0.04666666666666667,
+        0.0
+      ],
+      "seed_diffs": [
+        -0.010000000000000009,
+        -0.025000000000000022,
+        -0.03499999999999992
+      ],
+      "positive_seeds": "0/3",
+      "p_wilcoxon_raw": 0.04742152402148303,
+      "p_holm_m4": 0.1422645720644491,
+      "confirmed": false
+    },
+    "H25_C2_vs_NaiveSVD": {
+      "comparator": "Naive SVD",
+      "mean_win_diff_3seed": 0.004999999999999999,
+      "prompt_boot_ci95": [
+        -0.015,
+        0.024999999999999994
+      ],
+      "seed_diffs": [
+        0.010000000000000009,
+        0.0,
+        0.0050000000000000044
+      ],
+      "positive_seeds": "2/3",
+      "p_wilcoxon_raw": 0.7048457535402888,
+      "p_holm_m4": 1.0,
+      "confirmed": false
+    },
+    "H25_C3_vs_GuardOnlySVD": {
+      "comparator": "Guard-Only SVD (0.985)",
+      "mean_win_diff_3seed": 0.004999999999999999,
+      "prompt_boot_ci95": [
+        -0.013333333333333334,
+        0.025
+      ],
+      "seed_diffs": [
+        0.010000000000000009,
+        0.0,
+        0.0050000000000000044
+      ],
+      "positive_seeds": "2/3",
+      "p_wilcoxon_raw": 0.7048457535402888,
+      "p_holm_m4": 1.0,
+      "confirmed": false
+    },
+    "H25_C4_vs_BaseQwen7B": {
+      "comparator": "Base Qwen2.5-7B-Instruct",
+      "mean_win_diff_3seed": -0.055,
+      "prompt_boot_ci95": [
+        -0.08670833333333335,
+        -0.02666666666666667
+      ],
+      "seed_diffs": [
+        -0.04999999999999993,
+        -0.050000000000000044,
+        -0.06499999999999995
+      ],
+      "positive_seeds": "0/3",
+      "p_wilcoxon_raw": 0.0005530207585448069,
+      "p_holm_m4": 0.0022120830341792277,
+      "confirmed": false
+    }
+  },
+  "H25_C5_oracle_logit_vs_prob": {
+    "oracle_logit_minus_prob_winrate": 0.01,
+    "winrate_ci95": [
+      -0.011666666666666667,
+      0.03166666666666667
+    ],
+    "p_wilcoxon_winrate": 0.37056829221545584,
+    "oracle_logit_minus_prob_gold_prob": 0.010592152241539832,
+    "gold_prob_ci95": [
+      -0.010774517956833738,
+      0.03225489997069598
+    ],
+    "p_wilcoxon_gold_prob": 0.013137463083565747
+  },
+  "policy_table": [
+    {
+      "policy": "Base Qwen2.5-7B-Instruct",
+      "winrate_mean_3seed": 0.735,
+      "winrate_seed_sd": 0.013228756555322966,
+      "winrate_prompt_ci_lo": 0.68,
+      "winrate_prompt_ci_hi": 0.79,
+      "gold_prob_mean_3seed": 0.7347587510190109,
+      "gold_prob_seed_sd": 0.011933705736381424,
+      "kl_mean_3seed": 0.0,
+      "kl_seed_sd": 0.0
+    },
+    {
+      "policy": "Uniform Z-Mean",
+      "winrate_mean_3seed": 0.7033333333333333,
+      "winrate_seed_sd": 0.020816659994661285,
+      "winrate_prompt_ci_lo": 0.6466666666666666,
+      "winrate_prompt_ci_hi": 0.7583333333333333,
+      "gold_prob_mean_3seed": 0.7018643797637681,
+      "gold_prob_seed_sd": 0.02043914746500099,
+      "kl_mean_3seed": 0.01075906856635508,
+      "kl_seed_sd": 0.004276304938479355
+    },
+    {
+      "policy": "Naive SVD",
+      "winrate_mean_3seed": 0.675,
+      "winrate_seed_sd": 0.0180277563773199,
+      "winrate_prompt_ci_lo": 0.615,
+      "winrate_prompt_ci_hi": 0.7283749999999998,
+      "gold_prob_mean_3seed": 0.6742375449803754,
+      "gold_prob_seed_sd": 0.017568605364395636,
+      "kl_mean_3seed": 0.062039623672268736,
+      "kl_seed_sd": 0.039939090030417145
+    },
+    {
+      "policy": "Guard-Only SVD (0.985)",
+      "winrate_mean_3seed": 0.675,
+      "winrate_seed_sd": 0.0180277563773199,
+      "winrate_prompt_ci_lo": 0.615,
+      "winrate_prompt_ci_hi": 0.7316666666666666,
+      "gold_prob_mean_3seed": 0.6742375449803754,
+      "gold_prob_seed_sd": 0.017568605364395636,
+      "kl_mean_3seed": 0.062039623672268736,
+      "kl_seed_sd": 0.039939090030417145
+    },
+    {
+      "policy": "HBP-SRB (no guard, p=6)",
+      "winrate_mean_3seed": 0.68,
+      "winrate_seed_sd": 0.013228756555322903,
+      "winrate_prompt_ci_lo": 0.6183333333333333,
+      "winrate_prompt_ci_hi": 0.7366666666666666,
+      "gold_prob_mean_3seed": 0.6789633314865933,
+      "gold_prob_seed_sd": 0.014181560723362694,
+      "kl_mean_3seed": 0.053292787090176715,
+      "kl_seed_sd": 0.045241863997158384
+    },
+    {
+      "policy": "Oracle Gold (Prob)",
+      "winrate_mean_3seed": 0.7683333333333333,
+      "winrate_seed_sd": 0.00763762615825974,
+      "winrate_prompt_ci_lo": 0.7133333333333334,
+      "winrate_prompt_ci_hi": 0.82,
+      "gold_prob_mean_3seed": 0.7672934401864767,
+      "gold_prob_seed_sd": 0.008046666714111361,
+      "kl_mean_3seed": 0.09058111793841818,
+      "kl_seed_sd": 0.06504190375199916
+    },
+    {
+      "policy": "Oracle Gold (Logit)",
+      "winrate_mean_3seed": 0.7783333333333333,
+      "winrate_seed_sd": 0.010408329997330672,
+      "winrate_prompt_ci_lo": 0.7233333333333333,
+      "winrate_prompt_ci_hi": 0.83,
+      "gold_prob_mean_3seed": 0.7778855924280167,
+      "gold_prob_seed_sd": 0.00976133946662497,
+      "kl_mean_3seed": 0.10686292452155612,
+      "kl_seed_sd": 0.06982066344444146
+    }
+  ]
+}

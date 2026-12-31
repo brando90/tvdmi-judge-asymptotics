@@ -28,7 +28,7 @@ Following ICML~2027 Rigor~12, Experiment~25 prospectively froze \texttt{PREREG.m
 \subsection*{Caveats}
 \begin{itemize}
   \item At $\rho_{\mathrm{clone}} = 0.75$, flooding with $24$ copies ($12$ for the five-judge panel) lowers average accuracy below chance across the eight panels under $p=6$ ($0.3699$ 8-bench macro vs.\ $0.5592$ for smoother $p=4$, whereas retaining all $K_h=20$ honest families on 4-suite \textsc{Pref-Sets} in Exp~24 holds $0.7162$). Study~25-D ($16$-panel trajectory check) is a post-formalization deterministic diagnostic of \texttt{SphereContractionAndSign.lean}.
-  \item Study~25-C (3-seed \texttt{Qwen/Qwen2.5-7B-Instruct} online GRPO) was hardware-validated on \texttt{mercury2} ($2.21\text{s}$/step across $2\times$ A4000, $21.53\,\text{GB}$ peak VRAM, explicit left-pad \texttt{position\_ids} \texttt{bf16} TV diff $0.0184$) and staged when sibling Wave-2 jobs occupied $10/10$ \texttt{mercury2} GPUs alongside $24/24$ busy 80\,GB+ SNAP GPUs and $100/100$ Sherlock GPU QOS tasks.
+  \item Study~25-C was deferred at this cutoff. The separate online study dated 12-31-2026 reports the completed comparison.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}

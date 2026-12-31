@@ -64,8 +64,8 @@ Across all `16` real panels (`8` Clean + `8` `Flood rho=0.90` in `results/exp25d
 
 ---
 
-## 4. Caveats, Harness, & Deferred Study 25-C Status
+## 4. Caveats, Harness, & Study 25-C Status
 
 - **Harness & Compute:** Python 3.11 CPU (`run_exp25_8bench_subthreshold_and_sybil.py`, `117.7s`, `seed=42`, `$0.00` paid API spend) + Lean 4.29.0 (`lake build`, `3,296` jobs).
 - **Cross-Benchmark $\rho_{\mathrm{clone}} \le 0.75$ Caveat:** When retaining all $K_h = 20$ honest `Pref-Sets` families against $24$ clones (`K = 44`, Exp 24), `CR-HBP-SRB (no guard, p=6)` holds down to $\rho=0.75$ (`0.7162`). In Study 25-A's uniform 12-family core (`K_h \le 12` honest families $+$ $24$ clones across all 8 suites), $24$ clones at $\rho=0.75$ overpower $K_h \le 12$ honest families across all 8 panels under $p=6$ (`8`-bench macro `0.3699` at $\rho=0.75$), whereas smoother $p=4$ holds `0.5592`.
-- **Deferred Study 25-C (3-Seed `Qwen/Qwen2.5-7B-Instruct` Online GRPO):** Pre-registered in `PREREG.md` (`ed625a6`), verified via zero-data hardware benchmark on `mercury2` (`2.21s`/step across 2× A4000, `21.53 GB` peak VRAM, explicit left-pad `position_ids` `bf16` TV diff `0.0184`), and deferred at launch when sibling Wave-2 jobs occupied `10/10` `mercury2` GPUs alongside `24/24` busy 80 GB+ SNAP GPUs and `100/100` Sherlock GPU QOS tasks. Ready 1-line launcher: `bash experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/launch_mercury2_7b_grpo.sh`.
+- **Study 25-C · 12-31-2026.** [All 21 evaluations](results.md) are now complete. The classifier rated 68.00% of outputs positive with power-six weighting, 70.33% with equal weighting and 73.50% with the base model. 0/4 comparisons met both registered criteria.

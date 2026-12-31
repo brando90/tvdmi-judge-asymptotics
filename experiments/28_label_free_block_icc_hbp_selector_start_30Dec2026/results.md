@@ -1,5 +1,7 @@
 # Experiment 28 results · 12-30-2026
 
+**Update · 12-31-2026.** [Study 25-C](../25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/results.md) now has all 21 policy evaluations. The offline switch results below are unchanged.
+
 **Doc link:** [Experiment 28](https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/28_label_free_block_icc_hbp_selector_start_30Dec2026/results.md)
 
 [Dated results in Google Docs](https://docs.google.com/document/d/1No5yEhPoQYr3f-jQCng2O1orzcTIa5ztBlvEna7B_fM/edit)
@@ -7,7 +9,7 @@
 **Status:** COMPLETE (started 12-30-2026 23:43 PST). The frozen switch is not a usable replacement for the two estimators.
 **Last updated:** 12-30-2026 23:58 PST
 
-As of 12-30-2026, the pre-registered label-free switch has a point estimate of 0.6840 at clone correlation 0.85, close to residual clustering at 0.6859, and fails all three confirmatory tests. Study 25-C remains unrun: 0/21 evaluations and 0/4,200 held-out generations.
+As of 12-30-2026, the pre-registered label-free switch has a point estimate of 0.6840 at clone correlation 0.85, close to residual clustering at 0.6859, and fails all three confirmatory tests. At the 12-30-2026 cutoff, Study 25-C was unrun: 0/21 evaluations and 0/4,200 held-out generations.
 
 | Phase | Work | Status | Notes |
 |---|---|---|---|
@@ -49,4 +51,4 @@ At rho=0.75 the switch never fires, so it inherits the power-six failure already
 
 The eight panels share judges. The attacks are constructed. The switch was motivated by the already known Study 25-A gap at 0.85. This is an internal dated plan, not an anonymous prospective registration. Local CPU, `$0.00`.
 
-**TLDR-end:** [tvdmi: Wave 4] Frozen switch point estimate 0.6840 at 0.85 and 0.7152 clean. All three confirmatory tests fail. Study 25-C remains 0/21.
+**TLDR-end:** [tvdmi: Wave 4] Frozen switch point estimate 0.6840 at 0.85 and 0.7152 clean. All three confirmatory tests fail. Study 25-C was then at 0/21.
