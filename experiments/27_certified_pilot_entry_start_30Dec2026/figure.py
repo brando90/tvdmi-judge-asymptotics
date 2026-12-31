@@ -1,4 +1,4 @@
-"""Appendix figure. Only plot existing receipts. No model fitting or inference."""
+"""Main Figure 3. Only plot existing receipts. No model fitting or inference."""
 import json
 from pathlib import Path
 

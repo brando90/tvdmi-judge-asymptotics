@@ -19,3 +19,11 @@ python3 -m pytest -q "$e"
 ```
 
 The runner verifies the frozen input checksum, rechecks each local certificate, then encloses the trajectory using a separate implementation of the update. The tests compare every saved bound and the earlier Git object.
+
+Run the paper checks from the repository root with Python 3.11. Full Git history is needed for the frozen-plan and ranked commit checks. The plot also requires pandas and matplotlib.
+
+```bash
+python3 "$e/verify_wave3.py"
+python3 "$e/figure.py"
+make -C latex_paper/icml2027 all
+```
