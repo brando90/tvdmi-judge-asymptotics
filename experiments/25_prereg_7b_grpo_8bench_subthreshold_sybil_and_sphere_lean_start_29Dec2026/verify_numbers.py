@@ -78,8 +78,12 @@ def check_prereg_and_hygiene(checks: list[tuple[str, bool, str]]) -> None:
     icml_form = REPO_ROOT / "docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md"
     checks.append(("prereg:exp25_prereg_exists", prereg.exists(), str(prereg)))
     checks.append(("prereg:icml2027_form_doc_exists", icml_form.exists(), str(icml_form)))
-    glog = subprocess.check_output(["git", "-C", str(REPO_ROOT), "log", "--oneline", "-20"], text=True)
-    checks.append(("prereg:freeze_commit_ed625a6_in_history", "ed625a6" in glog, "ed625a6 found in git log"))
+    freeze = "ed625a6e672235ab80b7a78744b5b4ff87934073"
+    git = ["git", "-C", str(REPO_ROOT)]
+    ancestor = subprocess.run(git + ["merge-base", "--is-ancestor", freeze, "HEAD"]).returncode == 0
+    original = subprocess.check_output(git + ["show", f"{freeze}:{prereg.relative_to(REPO_ROOT)}"])
+    checks.append(("prereg:freeze_commit_ed625a6_in_history", ancestor and original == prereg.read_bytes(),
+                   "ed625a6 ancestry and exact PREREG bytes"))
 
     # Check zero hardcoded author username across tracked .py and .tex files
     tracked = subprocess.check_output(["git", "-C", str(REPO_ROOT), "ls-files", "*.py", "*.tex"], text=True).splitlines()
@@ -167,9 +171,9 @@ def check_csvs_and_jsons(checks: list[tuple[str, bool, str]]) -> None:
 
     # Exp 25-D: Sphere-projected trust-ball & eigengap diagnostics across 16 real panels
     s25d = json.loads((EXP25_RES / "exp25d_sphere_trustball_summary.json").read_text())
-    checks.append(("exp25d:sphere_trustball_16panels",
+    checks.append(("exp25d:pointwise_proxy_16panels",
                    s25d["n_panels"] == 16 and s25d["n_inside_lean_trust_ball"] == 16 and s25d["n_monotone_contraction_10steps"] == 16,
-                   f"inside_ball={s25d['n_inside_lean_trust_ball']}/16, monotone={s25d['n_monotone_contraction_10steps']}/16, max_e5={s25d['max_e5_across_16']:.4f}"))
+                   f"pointwise_proxy_pass={s25d['n_inside_lean_trust_ball']}/16, monotone={s25d['n_monotone_contraction_10steps']}/16, max_e5={s25d['max_e5_across_16']:.4f}"))
 
     # Light QA M1-M4 regression guards
     app_tex = (PAPER_DIR / "appendix_proofs_and_results.tex").read_text()

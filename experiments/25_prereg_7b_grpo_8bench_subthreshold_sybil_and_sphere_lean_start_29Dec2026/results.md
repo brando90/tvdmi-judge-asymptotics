@@ -1,5 +1,7 @@
 # Experiment 25 Live Results Ledger
 
+> **Correction · 12-30-2026.** All 16 trajectories decrease. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
+
 **Status:** COMPLETE (`Studies 25-A, 25-B, 25-D` & `Lean Module #10` DONE; `Study 25-C` pre-registered, hardware-validated, and staged/deferred per no-crowding guardrails; `$0.00` paid API spend)
 **Last updated:** 12-29-2026 19:52 CST
 **Pre-Registration Freeze Commit (ICML Rigor 12):** `ed625a6e672235ab80b7a78744b5b4ff87934073` (`2026-12-30T01:39:32Z`, committed to `origin/main` prior to `results/` generation)

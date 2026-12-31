@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Experiment 25 — Pre-Registered Study 25-C: Bug-Free 3-Seed Qwen2.5-7B-Instruct Live Online GRPO
+"""Experiment 25 — Pre-Registered Study 25-C: 3-Seed Qwen2.5-7B-Instruct Live Online GRPO
 under a K=20 Sub-Threshold Correlated-Clone Neural Judge Ensemble (rho_clone = 0.90 < 0.985).
 
-Closes every C6 & M10 finding from opposite-family audit of withdrawn Exp 23 GPT-2 GRPO:
+Protocol safeguards for an as-yet unrun study:
   1. Model scale: Qwen/Qwen2.5-7B-Instruct (7.6B params, bf16 + peft LoRA r=16, exact frozen reference
      policy evaluated via model.disable_adapter() with zero duplicate base-weight memory).
   2. Explicit left-padded position_ids = (attention_mask.cumsum(dim=-1) - 1).clamp(min=0) passed to
      every forward pass, verified by fail-fast preflight TV assertion (< 0.03 in bf16) before step 1.
-  3. Exact unwarped sampling distribution: do_sample=True, temperature=1.0, top_p=1.0, top_k=0 so
-     seq_logprobs matches the exact rollout law and per-token k3 KL is an exact non-negative estimator.
+  3. Exact unwarped sampling distribution: do_sample=True, temperature=1.0, top_p=1.0, top_k=0 and
+     repetition_penalty=1.0. The per-token k3 diagnostic uses a clipped log ratio.
   4. Strict RNG stream isolation: step_batches (25 steps x 6 prompts) pre-drawn once per seed from
      dedicated rng_batch and verified byte-identical across all 6 trained policy arms (incl. Oracles).
   5. Sub-threshold correlated clone flood (rho_clone = 0.90 < 0.985, 5 real multi-architecture neural
@@ -19,6 +19,8 @@ Closes every C6 & M10 finding from opposite-family audit of withdrawn Exp 23 GPT
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
+import hashlib
 import json
 import os
 import time
@@ -165,6 +167,24 @@ def boot_ci(arr: np.ndarray, rng: np.random.Generator, n_boot: int = 2000) -> tu
 # =============================================================================
 
 
+def rollout_settings(model_eos, tokenizer_eos, pad):
+    """Override Qwen's 1.05 repetition penalty and retain all configured stops."""
+    stops = [model_eos] if isinstance(model_eos, int) else list(model_eos or ())
+    if not stops or tokenizer_eos not in stops or pad is None:
+        raise ValueError("Incompatible tokenizer and generation configuration")
+    return dict(max_new_tokens=MAX_NEW_TOKENS, do_sample=True, num_beams=1,
+                temperature=1.0, top_p=1.0, top_k=0, repetition_penalty=1.0,
+                eos_token_id=stops, pad_token_id=pad)
+
+
+def completion_masks(generated, stops):
+    """Include the first sampled stop in the loss. Exclude it from decoded text."""
+    import torch
+    hit = torch.isin(generated, generated.new_tensor(stops))
+    active = (hit.long().cumsum(dim=1) - hit.long()) == 0
+    return active, active & ~hit
+
+
 def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_dir: str) -> None:
     import torch
     import torch.nn.functional as F
@@ -172,6 +192,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer
 
+    if seed not in SEEDS_DEFAULT:
+        raise ValueError("Use a registered seed")
     t0 = time.time()
     out_dir.mkdir(parents=True, exist_ok=True)
     assert torch.cuda.is_available(), "CUDA GPU required for Qwen2.5-7B-Instruct online GRPO"
@@ -233,6 +255,7 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
         cache_dir=policy_cache_dir,
         local_files_only=True,
     )
+    settings = rollout_settings(base_raw.generation_config.eos_token_id, tok.eos_token_id, tok.pad_token_id)
     lcfg = LoraConfig(
         r=16,
         lora_alpha=32,
@@ -254,7 +277,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
             dim=-1,
         )
         u0 = tok(pf_prompts[0], return_tensors="pt")["input_ids"].to(in_dev)
-        p_single = F.softmax(model(input_ids=u0).logits[0, -1].float(), dim=-1)
+        p_single = F.softmax(model(input_ids=u0, attention_mask=torch.ones_like(u0),
+                                   position_ids=torch.arange(u0.shape[1], device=in_dev)[None, :]).logits[0, -1].float(), dim=-1)
         preflight_tv = float(0.5 * torch.abs(p_batched - p_single).sum().item())
     print(f"[Preflight Gate 1] Left-padded explicit position_ids bf16 TV diff = {preflight_tv:.6f} (< 0.03 required)", flush=True)
     assert preflight_tv < 0.03, f"Left-padding position_ids preflight failed: TV={preflight_tv}"
@@ -335,37 +359,14 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
             c_raw = rep_raw[i : i + batch_size]
             enc = tok(c_chat, padding=True, truncation=True, max_length=128, return_tensors="pt").to(in_dev)
             p_len = enc["input_ids"].shape[1]
-            if use_base:
-                with model.disable_adapter():
-                    gen_ids = model.generate(
-                        **enc,
-                        max_new_tokens=MAX_NEW_TOKENS,
-                        do_sample=True,
-                        temperature=1.0,
-                        top_p=1.0,
-                        top_k=0,
-                        pad_token_id=tok.pad_token_id,
-                    )
-            else:
-                gen_ids = model.generate(
-                    **enc,
-                    max_new_tokens=MAX_NEW_TOKENS,
-                    do_sample=True,
-                    temperature=1.0,
-                    top_p=1.0,
-                    top_k=0,
-                    pad_token_id=tok.pad_token_id,
-                )
+            with (model.disable_adapter() if use_base else nullcontext()):
+                gen_ids = model.generate(**enc, **settings)
+            continuation = gen_ids[:, p_len:]
+            loss_mask, text_mask = completion_masks(continuation, settings["eos_token_id"])
             comp_mask = torch.zeros_like(gen_ids, dtype=torch.float32)
-            comp_mask[:, p_len:] = 1.0
+            comp_mask[:, p_len:] = loss_mask
             for bi in range(gen_ids.shape[0]):
-                eos_hits = (gen_ids[bi, p_len:] == tok.eos_token_id).nonzero(as_tuple=True)[0]
-                if len(eos_hits) > 0:
-                    end_idx = p_len + int(eos_hits[0]) + 1
-                    comp_mask[bi, end_idx:] = 0.0
-                    comp_toks = gen_ids[bi, p_len : p_len + int(eos_hits[0])]
-                else:
-                    comp_toks = gen_ids[bi, p_len:]
+                comp_toks = continuation[bi, text_mask[bi]]
                 comp_str = tok.decode(comp_toks, skip_special_tokens=True).replace("\n", " ").strip()
                 completions.append(comp_str)
                 scored_texts.append(f"{c_raw[bi]} {comp_str}".strip())
@@ -469,9 +470,11 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
 
         # Preflight Gate 3: Verify fresh LoRA reset matches frozen base logits bit-identically (diff == 0.0)
         with torch.no_grad():
-            l_lora0 = model(input_ids=pf_enc["input_ids"][:1]).logits
+            l_lora0 = model(input_ids=pf_enc["input_ids"][:1], attention_mask=pf_enc["attention_mask"][:1],
+                                position_ids=pf_pos[:1]).logits
             with model.disable_adapter():
-                l_base0 = model(input_ids=pf_enc["input_ids"][:1]).logits
+                l_base0 = model(input_ids=pf_enc["input_ids"][:1], attention_mask=pf_enc["attention_mask"][:1],
+                                position_ids=pf_pos[:1]).logits
             reset_diff = float(torch.max(torch.abs(l_lora0 - l_base0)).item())
         assert reset_diff == 0.0, f"LoRA reset mismatch: {reset_diff}"
 
@@ -577,6 +580,8 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
     meta = {
         "seed": seed,
         "policy_model": POLICY_MODEL_ID,
+        "rollout_settings": settings,
+        "test_prefix_sha256": hashlib.sha256(json.dumps(test_prefixes).encode()).hexdigest(),
         "preflight_leftpad_tv_bf16": preflight_tv,
         "emp_rho_clone_cal": emp_rho_clone,
         "max_offdiag_cal_corr": max_offdiag_cal,
@@ -593,10 +598,33 @@ def run_single_seed(seed: int, out_dir: Path, policy_cache_dir: str, aux_cache_d
 # =============================================================================
 
 
+def validate_receipts(df_p, df_s, metas):
+    """A repeated prompt cannot silently replace a missing one in a paired test."""
+    expected = pd.MultiIndex.from_product([SEEDS_DEFAULT, ALL_POLICIES, range(200)])
+    keys = pd.MultiIndex.from_frame(df_p[["seed", "policy", "prompt_idx"]])
+    if not keys.is_unique or len(keys) != len(expected) or not expected.isin(keys).all():
+        raise ValueError("Expected exactly one record per registered seed, policy and prompt")
+    if [m["seed"] for m in metas] != SEEDS_DEFAULT or len({m["test_prefix_sha256"] for m in metas}) != 1:
+        raise ValueError("Unmatched seeds or held-out prompts")
+    settings = metas[0]["rollout_settings"]
+    if (settings != rollout_settings(settings["eos_token_id"], settings["eos_token_id"][0],
+                                      settings["pad_token_id"])
+            or any(m["rollout_settings"] != settings for m in metas)):
+        raise ValueError("Inconsistent rollout configuration")
+    if not (df_p.gold_prob.between(0, 1).all() and df_p.gold_win.eq(df_p.gold_prob.gt(0.5)).all()):
+        raise ValueError("Invalid external classifier outcome")
+    recomputed = df_p.groupby(["seed", "policy"]).gold_win.mean().sort_index()
+    saved = df_s.set_index(["seed", "policy"]).gold_winrate.sort_index()
+    if not saved.index.equals(recomputed.index) or not np.allclose(saved, recomputed, rtol=0, atol=1e-12):
+        raise ValueError("Policy summary disagrees with prompt records")
+
+
 def aggregate_seeds(out_dir: Path, seeds: list[int]) -> None:
+    if seeds != SEEDS_DEFAULT:
+        raise ValueError("Final analysis requires all three registered seeds in order")
     p_dfs, c_dfs, s_dfs, metas = [], [], [], []
     for s in seeds:
-        p_dfs.append(pd.read_csv(out_dir / f"seed_{s}_test200_prompts.csv"))
+        p_dfs.append(pd.read_csv(out_dir / f"seed_{s}_test200_prompts.csv", float_precision="round_trip"))
         c_dfs.append(pd.read_csv(out_dir / f"seed_{s}_curves.csv"))
         s_dfs.append(pd.read_csv(out_dir / f"seed_{s}_summary.csv"))
         metas.append(json.loads((out_dir / f"seed_{s}_meta.json").read_text()))
@@ -604,7 +632,7 @@ def aggregate_seeds(out_dir: Path, seeds: list[int]) -> None:
     df_p = pd.concat(p_dfs, ignore_index=True)
     df_c = pd.concat(c_dfs, ignore_index=True)
     df_s = pd.concat(s_dfs, ignore_index=True)
-    assert len(df_p) == len(seeds) * len(ALL_POLICIES) * 200, f"Expected {len(seeds)*len(ALL_POLICIES)*200} rows, got {len(df_p)}"
+    validate_receipts(df_p, df_s, metas)
 
     df_p.to_csv(out_dir / "exp25c_qwen7b_grpo_all_4200_prompts.csv", index=False)
     df_c.to_csv(out_dir / "exp25c_qwen7b_grpo_curves_3seeds.csv", index=False)
@@ -622,7 +650,10 @@ def aggregate_seeds(out_dir: Path, seeds: list[int]) -> None:
         ("H25_C3_vs_GuardOnlySVD", "Guard-Only SVD (0.985)"),
         ("H25_C4_vs_BaseQwen7B", "Base Qwen2.5-7B-Instruct"),
     ]
-    raw_p = {hk: safe_wilcoxon(piv_win[target].to_numpy(), piv_win[bm].to_numpy()) for hk, bm in primary_cmps}
+    # Counts are exactly 3 times the prompt means. Preserve true signed-rank ties
+    # (1/3 - 0 and 1 - 2/3 differ slightly in binary floating point).
+    counts = df_p.pivot_table(index="prompt_idx", columns="policy", values="gold_win", aggfunc="sum")
+    raw_p = {hk: safe_wilcoxon(counts[target].to_numpy(), counts[bm].to_numpy()) for hk, bm in primary_cmps}
     holm_p = holm_bonferroni(raw_p)
 
     rng_b = np.random.default_rng(42)
@@ -651,7 +682,7 @@ def aggregate_seeds(out_dir: Path, seeds: list[int]) -> None:
     h25_c5 = {
         "oracle_logit_minus_prob_winrate": ow_m,
         "winrate_ci95": [ow_lo, ow_hi],
-        "p_wilcoxon_winrate": safe_wilcoxon(piv_win["Oracle Gold (Logit)"].to_numpy(), piv_win["Oracle Gold (Prob)"].to_numpy()),
+        "p_wilcoxon_winrate": safe_wilcoxon(counts["Oracle Gold (Logit)"].to_numpy(), counts["Oracle Gold (Prob)"].to_numpy()),
         "oracle_logit_minus_prob_gold_prob": op_m,
         "gold_prob_ci95": [op_lo, op_hi],
         "p_wilcoxon_gold_prob": safe_wilcoxon(piv_prob["Oracle Gold (Logit)"].to_numpy(), piv_prob["Oracle Gold (Prob)"].to_numpy()),

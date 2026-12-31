@@ -1,5 +1,7 @@
 # Experiment 25: Pre-Registered All-8-Benchmark Sub-Threshold Clone & `CR-Block-ICC BLUE` Suite, Exact 12-Integer Sybil Transition, Sphere-Projected Contraction & Spectral Sign Lean 4 Module (`151` Theorems), and Staged 7B Online GRPO (`12-29-2026`)
 
+> **Correction · 12-30-2026.** All 16 trajectories decrease. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
+
 ## Goal & Pre-Registration Audit Trail (ICML 2027 Rigor 12)
 Before executing any Wave-2 statistical hypothesis test, we wrote and committed [`PREREG.md`](PREREG.md) and [`docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md`](../../docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md) to `origin/main` at freeze commit **`ed625a6e672235ab80b7a78744b5b4ff87934073`** (`2026-12-30T01:39:32Z`, prior to `results/` creation).
 
@@ -15,10 +17,8 @@ Before executing any Wave-2 statistical hypothesis test, we wrote and committed 
 3. **Study 25-B (Exact 12-Integer Multi-Cluster Sybil Grid $F_a \in \{1..12\} \times 5$ Attack Seeds on `RewardBench 2`, $F_h = 11$):**
    - **Protocol B1 (Exp 23 matched):** Localizes the previously untested `(8, 12]` flip to **`F_a* = 10`** (`0.7077 ± 0.0035` at $F_a=9 \rightarrow 0.3881 ± 0.1185$ at $F_a=10 \rightarrow 0.0478 ± 0.0017$ at $F_a=11$).
    - **Protocol B2 (Train-fold-standardized, non-reused adversarial latents, closing Codex `M9`):** Flips sharply at **`F_a* = 7`** (`0.7002 ± 0.0015` at $F_a=6 \rightarrow 0.0461 ± 0.0018$ at $F_a=7$), empirically confirming T4's *loading-strength-weighted* family threshold ($F_h a_h/c_{\mathrm{hi}} > F_a a_a/c_{\mathrm{lo}}$).
-4. **Study 25-D (Direct 16-Panel Empirical Verification of Lean 4 `SphereContractionAndSign.lean`):**
-   - **`16/16` (`100%`) real panels** (`8` Clean + `8` `Flood rho=0.90`) satisfy $e_0 = \|z^{(0)} - z^\star\|_2 < \sqrt{2\gamma(1 - \rho(J_{\mathrm{col}}))}$ and exhibit **strictly monotone unit-sphere contraction** across `10` steps.
-5. **Study 25-C (`run_exp25_qwen7b_grpo.py` + `launch_mercury2_7b_grpo.sh` — Pre-Registered, Hardware-Validated, & Staged for Uncrowded GPUs):**
-   - Validated on `mercury2` (`Qwen/Qwen2.5-7B-Instruct` `bf16` + `peft` LoRA `r=16` across 2× A4000: `2.21s`/step, `21.53 GB` peak VRAM, explicit left-padded `position_ids` `bf16` TV diff `0.0184` vs. `0.651–0.974` in withdrawn Exp 23). Deferred at launch (`exit 2` pre-launch `nvidia-smi` guard) when sibling Wave-2 jobs occupied `10/10` `mercury2` GPUs (`0/24` 80 GB+ SNAP GPUs and `100/100` Sherlock GPU QOS also saturated).
+4. **Study 25-D** records monotone decreases on 16 trajectories. It does not establish uniform contraction.
+5. **Study 25-C** has a [corrected runner and CPU checks](ROLLOUT_CHECKS_12-30-2026.md). The registered sweep is unrun.
 
 ## Reproduction Commands
 ```bash
