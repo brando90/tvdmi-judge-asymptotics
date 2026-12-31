@@ -1,0 +1,78 @@
+[
+  {
+    "panel": "JudgeBench GPT-4o",
+    "regime": "Clean",
+    "radius": 5.960464477539063e-08,
+    "q_upper": 0.6761944006625521,
+    "attempts": [
+      [
+        2048,
+        "entered"
+      ]
+    ],
+    "entry": {
+      "t": 30,
+      "previous_lower": 7.646999628437515e-08,
+      "entry_upper": 4.950181814249484e-08,
+      "all_previous_outside": true,
+      "by_five": false
+    }
+  },
+  {
+    "panel": "JudgeBench GPT-4o",
+    "regime": "Flood rho=0.90",
+    "radius": 5.960464477539063e-08,
+    "q_upper": 0.5844030848409754,
+    "attempts": [
+      [
+        2048,
+        "entered"
+      ]
+    ],
+    "entry": {
+      "t": 27,
+      "previous_lower": 8.606631519039279e-08,
+      "entry_upper": 4.5103509928116444e-08,
+      "all_previous_outside": true,
+      "by_five": false
+    }
+  },
+  {
+    "panel": "JudgeBench Claude-3.5",
+    "regime": "Clean",
+    "radius": 9.5367431640625e-07,
+    "q_upper": 0.8859751888063188,
+    "attempts": [
+      [
+        2048,
+        "entered"
+      ]
+    ],
+    "entry": {
+      "t": 89,
+      "previous_lower": 1.0763888899780524e-06,
+      "entry_upper": 9.388490462010788e-07,
+      "all_previous_outside": true,
+      "by_five": false
+    }
+  },
+  {
+    "panel": "JudgeBench Claude-3.5",
+    "regime": "Flood rho=0.90",
+    "radius": 9.5367431640625e-07,
+    "q_upper": 0.8141165809140362,
+    "attempts": [
+      [
+        2048,
+        "entered"
+      ]
+    ],
+    "entry": {
+      "t": 22,
+      "previous_lower": 1.6975457120642215e-06,
+      "entry_upper": 8.954932955619798e-07,
+      "all_previous_outside": true,
+      "by_five": false
+    }
+  }
+]

@@ -132,6 +132,9 @@ def verify_case(case):
     G = arb_mat(case["G"])
     K = G.nrows()
     require(G == G.transpose() and all(G[i, i] == 1 for i in range(K)), "Gram structure")
+    # Sylvester's criterion certifies a genuine norm for the rounded input.
+    require(all(arb_mat([row[:i] for row in case["G"][:i]]).det() > 0
+                for i in range(1, K+1)), "Gram positive definiteness")
     pilot, c, P = column(case["pilot"]), column(case["center"]), arb_mat(case["basis"])
     # arb_mat.inv raises on an unverified inverse.
     inv = P.inv()

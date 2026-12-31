@@ -1,6 +1,6 @@
 # Wave 3 checkpoint · 12-30-2026
 Created: 12-30-2026 19:09 CST
-Last updated: 12-30-2026 19:12 CST
+Last updated: 12-30-2026 19:17 CST
 
 ## Goal
 Check the reported rate and certify local convergence for fixed judge panels.
@@ -17,3 +17,4 @@ None.
 ## Log
 12-30-2026 19:09 CST -- Capacity inspected, CPU protocol ready for freeze.
 12-30-2026 19:12 CST -- 72e4cbf frozen, both checks complete, 9/9 regression tests passed.
+12-30-2026 19:17 CST -- Lean 4.29.0 compiled Hemisphere. Both declarations passed the axiom audit. See Experiment 27 for entry.

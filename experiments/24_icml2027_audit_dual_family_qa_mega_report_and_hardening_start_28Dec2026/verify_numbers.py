@@ -2,7 +2,7 @@
 """Deterministic paper-to-artifact & Lean 4 verification gate for tvdmi-judge-asymptotics.
 
 Checks:
-  1. Lean 4 formalization: exact theorem counts across all 9 modules (total = 139),
+  1. Lean 4 formalization: exact theorem counts across all 11 modules (total = 153),
      zero sorry / admit / native_decide / custom axiom in non-comment code.
   2. Raw CSV / JSON headline numbers from Exps 21, 22, 23 match every reported value
      in latex_paper/icml2027/ (main.tex, sec5_lean.tex, sec6_experiments.tex,
@@ -44,6 +44,7 @@ EXPECTED_LEAN_MODULES = {
     "PrimitiveContraction.lean": 15,
     "CoupledContraction.lean": 12,
     "SphereContractionAndSign.lean": 12,
+    "Hemisphere.lean": 2,
 }
 
 
@@ -67,7 +68,7 @@ def check_lean(checks: list[tuple[str, bool, str]]) -> None:
         checks.append((f"lean:{mod}:count", cnt == expected, f"got {cnt}, expected {expected}"))
         bad = re.findall(r"\b(?:sorry|admit|native_decide)\b|^axiom\s+", code, flags=re.M)
         checks.append((f"lean:{mod}:clean", len(bad) == 0, f"forbidden hits={bad}"))
-    checks.append(("lean:total_theorems", total == 151, f"got {total}, expected 151"))
+    checks.append(("lean:total_theorems", total == 153, f"got {total}, expected 153"))
 
 
 def check_exp21_23_csvs(checks: list[tuple[str, bool, str]]) -> None:

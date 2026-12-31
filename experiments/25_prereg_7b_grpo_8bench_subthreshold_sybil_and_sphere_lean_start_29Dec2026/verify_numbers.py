@@ -2,7 +2,7 @@
 """Deterministic paper-to-artifact & Lean 4 verification gate for tvdmi-judge-asymptotics (Exp 25).
 
 Checks:
-  1. Lean 4.29.0 formalization: exact theorem counts across all 10 modules (total = 151),
+  1. Lean 4.29.0 formalization: exact theorem counts across all 11 modules (total = 153),
      zero sorry / admit / native_decide / custom axiom in non-comment code.
   2. Pre-registration integrity: PREREG.md, ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md,
      and pre-execution freeze commit ed625a6 in git history.
@@ -48,6 +48,7 @@ EXPECTED_LEAN_MODULES = {
     "PrimitiveContraction.lean": 15,
     "CoupledContraction.lean": 12,
     "SphereContractionAndSign.lean": 12,
+    "Hemisphere.lean": 2,
 }
 
 
@@ -69,7 +70,7 @@ def check_lean(checks: list[tuple[str, bool, str]]) -> None:
         checks.append((f"lean:{mod}:count", cnt == expected, f"got {cnt}, expected {expected}"))
         bad = re.findall(r"\b(?:sorry|admit|native_decide)\b|^axiom\s+", code, flags=re.M)
         checks.append((f"lean:{mod}:clean", len(bad) == 0, f"forbidden hits={bad}"))
-    checks.append(("lean:total_theorems", total == 151, f"got {total}, expected 151"))
+    checks.append(("lean:total_theorems", total == 153, f"got {total}, expected 153"))
 
 
 def check_prereg_and_hygiene(checks: list[tuple[str, bool, str]]) -> None:

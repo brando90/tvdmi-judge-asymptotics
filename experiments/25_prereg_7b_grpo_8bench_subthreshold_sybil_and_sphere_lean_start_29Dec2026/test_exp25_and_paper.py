@@ -20,7 +20,11 @@ for d in (EXP19_DIR, EXP21_DIR, EXP24_DIR, EXP25_DIR):
 import run_exp19_suite as e19
 import run_exp24_decisive_ablations as e24
 import run_exp25_8bench_subthreshold_and_sybil as e25
-import verify_numbers as vn
+# Avoid reusing Experiment 24's module of the same name in a joint pytest run.
+from importlib.util import module_from_spec, spec_from_file_location
+_spec = spec_from_file_location("exp25_verify_numbers", EXP25_DIR / "verify_numbers.py")
+vn = module_from_spec(_spec)
+_spec.loader.exec_module(vn)
 
 
 def test_variational_linear_bridge_bound_and_scheffe_attainment():
@@ -120,5 +124,5 @@ def test_subthreshold_clone_flood_guard_vs_noguard_and_block_icc():
 
 
 def test_all_deterministic_gates():
-    """Run full verify_numbers suite (151 Lean theorems, pre-reg, CSV/JSONs, and PDFs)."""
+    """Run full verify_numbers suite (153 Lean theorems, pre-reg, CSV/JSONs, and PDFs)."""
     assert vn.main() == 0

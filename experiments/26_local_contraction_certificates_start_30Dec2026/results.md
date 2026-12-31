@@ -4,7 +4,7 @@
 
 **Status:** RUNNING (started 12-30-2026 19:09 CST)
 
-**Last updated:** 12-30-2026 19:12 CST
+**Last updated:** 12-30-2026 19:17 CST
 
 As of 12-30-2026, **two of 16 trajectories violate the predicted five-step rate**. A separate interval calculation certifies a neighborhood on each of four JudgeBench panels. No pilot lies in its certified box. [Plan frozen at 72e4cbf](PREREG.md).
 
@@ -13,7 +13,7 @@ As of 12-30-2026, **two of 16 trajectories violate the predicted five-step rate*
 | Capacity | DONE | 0/24 direct large GPUs and 0/16 visible Sherlock H100s free. No jobs to harvest or release. |
 | A. Archived rates | DONE | [All windows](results/windows.csv), 2/32 primary violations |
 | B. Local certificates | DONE | [All 36 attempts](results/boxes.csv), [inputs](results/inputs.json), [summary](results/summary.json) |
-| Proof and review | IN PROGRESS | 9/9 regression checks passed |
+| Proof | DONE | 9/9 regression checks and both new Lean declarations passed |
 
 ## A. Why the previous inference fails
 
@@ -39,6 +39,10 @@ All four reconstructed initial errors agree with the archive to within 2.2 × 10
 | Claude-3.5 clean | 5 | 2⁻²⁰ | 0.886 | 4.19 × 10⁻¹⁷ |
 | Claude-3.5 flooded | 17 | 2⁻²⁰ | 0.815 | 2.00 × 10⁻¹⁷ |
 
-Each derivative bound q is below one and the center displacement is below (1 − q)r. The mean value inequality makes each box invariant. The contraction mapping theorem gives a unique fixed point within each box. This result applies to the exact real update defined by the stored rounded correlations and pilot. It establishes neither accuracy nor convergence from initialization. Study 27 separately addresses entry. Local CPU, no GPU, no model calls, $0.00 paid spend.
+Each derivative bound q is below one and the center displacement is below (1 − q)r. The mean value inequality makes each box invariant. The contraction mapping theorem gives a unique fixed point within each box. This result applies to the exact real update defined by the stored rounded correlations and pilot. It establishes neither accuracy nor convergence from initialization. [Study 27](../27_certified_pilot_entry_start_30Dec2026/results.md) separately addresses entry. Local CPU, no GPU, no model calls, $0.00 paid spend.
+
+## Analytic result
+
+[Hemisphere.lean](../00_lean_formalization/lean/TvdmiJudge/Hemisphere.lean) proves a separate conditional result. For a unit target, unit current vector and unit proposal, suppose the current squared distance is at most two and the proposal reduces distance by a factor L < 1. With damping 0 < g ≤ 1, normalization leaves squared distance at most (1 − g + gL²) times its previous value. The premise must hold at each step. This extends the permitted initial cap, without establishing that premise from a point Jacobian. Lean 4.29.0 checked the step and a boundary witness using only propext, Classical.choice and Quot.sound.
 
 **TLDR-end:** [tvdmi-judge-asymptotics: Wave 3] The rate fails on two panels. Four smaller, explicitly bounded neighborhoods certify.

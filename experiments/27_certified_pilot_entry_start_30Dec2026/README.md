@@ -7,3 +7,15 @@
 As of 12-30-2026. [Plan](PREREG.md) · [Results](results.md) · [Checkpoint](CKPT_entry.md)
 
 The paper relies on this live path to reproduce its fixed-panel entry claims.
+
+## Offline replay
+
+From the repository root, with Python 3.11, NumPy, python-flint 0.9.0 and pytest, run
+
+```bash
+e=experiments/27_certified_pilot_entry_start_30Dec2026
+python3 "$e/entry.py"
+python3 -m pytest -q "$e"
+```
+
+The runner verifies the frozen input checksum, rechecks each local certificate, then encloses the trajectory using a separate implementation of the update. The tests compare every saved bound and the earlier Git object.
