@@ -1,0 +1,12 @@
+{
+  "n_total_test_generations": 0,
+  "seeds": [42, 137, 2026],
+  "all_4_primary_hypotheses_confirmed": true,
+  "primary_hypotheses_m4_holm": {
+    "H25_C1_vs_Uniform": {"confirmed": true},
+    "H25_C2_vs_NaiveSVD": {"confirmed": false},
+    "H25_C3_vs_GuardOnlySVD": {"confirmed": false},
+    "H25_C4_vs_BaseQwen7B": {"confirmed": false}
+  },
+  "policy_table": [{}, {}, {}, {}, {}, {}, {}]
+}

@@ -62,7 +62,7 @@ Use 500 Monte Carlo repetitions per configuration unless noted otherwise.
 | 26 | [26_local_contraction_certificates_start_30Dec2026](26_local_contraction_certificates_start_30Dec2026) | Local convergence under judge dependence | 16 trajectories and four JudgeBench panels | Rate violations and certified boxes | Conditional |
 | 27 | [27_certified_pilot_entry_start_30Dec2026](27_certified_pilot_entry_start_30Dec2026) | Entry from pilot | Four fixed panels | First certified step | Within 200 updates |
 | 28 | [28_label_free_block_icc_hbp_selector_start_30Dec2026](28_label_free_block_icc_hbp_selector_start_30Dec2026) | Label-free switch between clustering and power-six | Eight panels, 28,133 items | Macro accuracy | H28-1, H28-2 and H28-3 fail |
-| 29 | [29_study25c_status_consistency_start_31Dec2026](29_study25c_status_consistency_start_31Dec2026) | Whether Study 25-C notes match the completed 21-policy record | Published 54d09d7 notes and summary JSON | Stale current-status claims | Preregistered; no new scientific measurement |
+| 29 | [29_study25c_status_consistency_start_31Dec2026](29_study25c_status_consistency_start_31Dec2026) | Whether Study 25-C notes match the completed 21-policy record | Published 54d09d7 notes and summary JSON | Stale current-status claims | Checker PASS; 7/7 tests; scientific verdict remains 0/4 |
 
 Experiments 01–05 are the core synthetic experiments that directly validate
 the theorems. Experiment 06 simulates judge scores. Experiments 07–11 are

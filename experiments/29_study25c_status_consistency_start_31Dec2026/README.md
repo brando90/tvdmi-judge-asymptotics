@@ -22,4 +22,12 @@ The check passes only when current-status text no longer claims that Study 25-C 
 
 ## Plan
 
-See [PREREG.md](PREREG.md). Results will be recorded in [results.md](results.md).
+See [PREREG.md](PREREG.md). Results: [results.md](results.md).
+
+## Reproduction
+
+```bash
+cd experiments/29_study25c_status_consistency_start_31Dec2026
+python3 check_study25c_status.py
+python3 -m pytest -q test_study25c_status.py
+```

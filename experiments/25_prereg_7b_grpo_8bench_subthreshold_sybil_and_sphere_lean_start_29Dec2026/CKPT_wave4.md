@@ -32,8 +32,8 @@ The session is `tvdmi-25c-1231` in `/dfs/scratch0/brando9/tvdmi_exp25_grpo`. Rea
 - **Last updated:** 12-30-2026 23:35 PST
 - **Goal:** Run the frozen Study 25-C three-seed Qwen2.5-7B-Instruct online GRPO sweep with the corrected runner.
 - **What ran:** Capacity audit and a staged runner. Launch aborted before any training step.
-- **Results:** none. Evidence remains 0/21 evaluations and 0/4,200 held-out generations.
-- **Stuck / blocked:** At 12-30-2026 23:35 PST, mercury2 10/10 A4000s are occupied by Compel Experiment 10 at 15,626 MiB and 99–100% utilization. skampere1/2/3 have 0 idle 80 GB+ GPUs. mercury1 10/10 occupied. skampere2 GPU 5 still holds `train_e29.py` at 5,161 MiB and 0% utilization; left untouched. Corrected runner is staged on mercury2 (`sha256 4bdebf13944219190088289d7b8f189d5d0d59675545e82c2a2bd59f31ce5fd4`). No tvdmi GPU job is running.
+- **Results:** none at this cutoff. Evidence was 0/21 evaluations and 0/4,200 held-out generations as of 12-30-2026.
+- **Stuck / blocked:** At 12-30-2026 23:35 PST, mercury2 10/10 A4000s were occupied by Compel Experiment 10 at 15,626 MiB and 99–100% utilization. skampere1/2/3 have 0 idle 80 GB+ GPUs. mercury1 10/10 occupied. skampere2 GPU 5 still holds `train_e29.py` at 5,161 MiB and 0% utilization; left untouched. Corrected runner is staged on mercury2 (`sha256 4bdebf13944219190088289d7b8f189d5d0d59675545e82c2a2bd59f31ce5fd4`). No tvdmi GPU job is running.
 - **Next steps:**
   1. Recheck SNAP occupancy. Launch only if at least six empty A4000s or one idle 80 GB+ GPU appear, without touching Compel or rl-4-code-verification jobs.
   2. Harvest with the Wave 4 worker only after all three seeds finish.

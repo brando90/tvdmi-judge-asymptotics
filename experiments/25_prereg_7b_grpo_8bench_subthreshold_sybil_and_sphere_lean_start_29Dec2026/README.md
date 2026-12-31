@@ -1,6 +1,8 @@
 # Experiment 25: Pre-Registered All-8-Benchmark Sub-Threshold Clone & `CR-Block-ICC BLUE` Suite, Exact 12-Integer Sybil Transition, Sphere-Projected Contraction & Spectral Sign Lean 4 Module (`151` Theorems), and 7B Online GRPO (`12-29-2026`)
 
-> **Correction · 12-30-2026.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
+> **Correction · 12-30-2026 capacity snapshot.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. As of 12-30-2026, [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) was unrun and its corrected runner had only CPU checks. This supersedes the earlier trust region and runner claims.
+>
+> **Study 25-C status · 12-31-2026.** The completed record at `54d09d7` reports 21/21 policy evaluations and 4,200/4,200 held-out outcomes. 0/4 primary comparisons were confirmed. See [results.md](results.md).
 
 ## Goal & Pre-Registration Audit Trail (ICML 2027 Rigor 12)
 
