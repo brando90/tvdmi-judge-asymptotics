@@ -1,0 +1,146 @@
+{
+  "rates": {
+    "hemisphere_norm2_coupled": {
+      "panels": 4,
+      "windows": 4,
+      "worst": {
+        "benchmark": "OpenAI Summarize",
+        "regime": "Flood rho=0.90",
+        "proxy": "norm2_coupled",
+        "rule": "hemisphere",
+        "start_step": 0,
+        "factor": 0.5005768051659604,
+        "predicted_max": 0.025330809860963508,
+        "observed": 0.285039332809292,
+        "excess": 0.25970852294832847,
+        "violation": true
+      }
+    },
+    "hemisphere_rho_coupled": {
+      "panels": 4,
+      "windows": 4,
+      "worst": {
+        "benchmark": "OpenAI Summarize",
+        "regime": "Flood rho=0.90",
+        "proxy": "rho_coupled",
+        "rule": "hemisphere",
+        "start_step": 0,
+        "factor": 0.5005768040747874,
+        "predicted_max": 0.02533080958487906,
+        "observed": 0.285039332809292,
+        "excess": 0.25970852322441296,
+        "violation": true
+      }
+    },
+    "original_norm2_coupled": {
+      "panels": 3,
+      "windows": 4,
+      "worst": {
+        "benchmark": "OpenAI Summarize",
+        "regime": "Flood rho=0.90",
+        "proxy": "norm2_coupled",
+        "rule": "original",
+        "start_step": 0,
+        "factor": 0.865913936185248,
+        "predicted_max": 0.4370401923567766,
+        "observed": 0.533890749881745,
+        "excess": 0.0968505575249684,
+        "violation": true
+      }
+    },
+    "original_rho_coupled": {
+      "panels": 2,
+      "windows": 2,
+      "worst": {
+        "benchmark": "OpenAI Summarize",
+        "regime": "Flood rho=0.90",
+        "proxy": "rho_coupled",
+        "rule": "original",
+        "start_step": 0,
+        "factor": 0.8659139092802373,
+        "predicted_max": 0.43704012445989987,
+        "observed": 0.533890749881745,
+        "excess": 0.09685062542184514,
+        "violation": true
+      }
+    }
+  },
+  "panels": [
+    {
+      "panel": "JudgeBench GPT-4o",
+      "regime": "Clean",
+      "K": 33,
+      "e0_diff": 2.1094237467877974e-15,
+      "matches": true,
+      "largest": {
+        "panel": "JudgeBench GPT-4o",
+        "regime": "Clean",
+        "j": 24,
+        "radius": 5.960464477539063e-08,
+        "defect_upper": 2.5026713111623452e-17,
+        "pilot_in": false,
+        "pilot_out": true,
+        "q_upper": 0.6761944006625521,
+        "certified": true,
+        "reason": ""
+      }
+    },
+    {
+      "panel": "JudgeBench GPT-4o",
+      "regime": "Flood rho=0.90",
+      "K": 32,
+      "e0_diff": 1.1102230246251565e-16,
+      "matches": true,
+      "largest": {
+        "panel": "JudgeBench GPT-4o",
+        "regime": "Flood rho=0.90",
+        "j": 24,
+        "radius": 5.960464477539063e-08,
+        "defect_upper": 2.937539338150681e-17,
+        "pilot_in": false,
+        "pilot_out": true,
+        "q_upper": 0.5844030848409754,
+        "certified": true,
+        "reason": ""
+      }
+    },
+    {
+      "panel": "JudgeBench Claude-3.5",
+      "regime": "Clean",
+      "K": 5,
+      "e0_diff": 1.5265566588595902e-15,
+      "matches": true,
+      "largest": {
+        "panel": "JudgeBench Claude-3.5",
+        "regime": "Clean",
+        "j": 20,
+        "radius": 9.5367431640625e-07,
+        "defect_upper": 4.1871130815902813e-17,
+        "pilot_in": false,
+        "pilot_out": true,
+        "q_upper": 0.8859751888063188,
+        "certified": true,
+        "reason": ""
+      }
+    },
+    {
+      "panel": "JudgeBench Claude-3.5",
+      "regime": "Flood rho=0.90",
+      "K": 17,
+      "e0_diff": 1.2212453270876722e-15,
+      "matches": true,
+      "largest": {
+        "panel": "JudgeBench Claude-3.5",
+        "regime": "Flood rho=0.90",
+        "j": 20,
+        "radius": 9.5367431640625e-07,
+        "defect_upper": 1.9945597926044143e-17,
+        "pilot_in": false,
+        "pilot_out": true,
+        "q_upper": 0.8141165809140362,
+        "certified": true,
+        "reason": ""
+      }
+    }
+  ]
+}
