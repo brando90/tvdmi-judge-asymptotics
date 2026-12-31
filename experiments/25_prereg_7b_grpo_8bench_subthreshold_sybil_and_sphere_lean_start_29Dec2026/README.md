@@ -3,6 +3,9 @@
 > **Correction · 12-30-2026.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
 
 ## Goal & Pre-Registration Audit Trail (ICML 2027 Rigor 12)
+
+Study 25-C tests whether correcting for correlated judges helps a trained policy agree with a held-out sentiment classifier when 15 of 20 judges are correlated copies. [Current run record](CKPT_wave4.md)
+
 Before executing any Wave-2 statistical hypothesis test, we wrote and committed [`PREREG.md`](PREREG.md) and [`docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md`](../../docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md) to `origin/main` at freeze commit **`ed625a6e672235ab80b7a78744b5b4ff87934073`** (`2026-12-30T01:39:32Z`, prior to `results/` creation).
 
 ## Executed & Verified Components (`$0.00` Paid API Spend)

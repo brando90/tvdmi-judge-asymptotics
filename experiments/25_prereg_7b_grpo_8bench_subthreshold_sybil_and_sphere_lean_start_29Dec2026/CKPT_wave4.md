@@ -2,6 +2,16 @@
 
 **Doc link:** <https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/CKPT_wave4.md>
 
+## Coordinator recovery on 12-31-2026 15:03 CST
+
+Compel released its devices. The frozen [plan](PREREG.md) is unchanged. The driver is the existing [three-seed runner](run_exp25_qwen7b_grpo.py) at d5e7561 with SHA-256 `4bdebf13944219190088289d7b8f189d5d0d59675545e82c2a2bd59f31ce5fd4`. The local rollout tests passed 4/4. On mercury2, the IMDB dataset and all six classifier caches loaded. The cached Qwen configuration lists both expected stops. SentencePiece 0.2.3 and protobuf 7.37.1 are in a private import directory. The existing environment has PyTorch 2.6.0+cu124, Transformers 5.24.1 and PEFT 0.22.0.
+
+Codex owns recovery. This is a single bounded Python training run with three seeds, no billed calls and no model-agent retries. Mercury2 has ten RTX A4000s with 16 GiB each. The estimate is 9–16 GiB per card with intermittent generation and dense training. The policy alone takes about 14 GiB, so each seed needs two devices including classifiers and activations. Pairs 0/2, 3/4 and 5/6 serve 42, 137 and 2026 respectively. Wall time is uncertain, capped at 12 hours. Local and shared free space measured 224 and 363 GiB. The low percentage warnings were checked against the cached inputs and under 1 GiB expected output of tables, logs and metadata. The Claude configuration check is unrelated to this Python run.
+
+The session is `tvdmi-25c-1231` in `/dfs/scratch0/brando9/tvdmi_exp25_grpo`. Read `coord-1231/status.json` and `coord-1231/worker.log` before taking any action. The supervisor checks the child process, time limit and final artifacts. Never start a second writer. The launch requires an empty output directory and six empty devices. Stop with `tmux send-keys -t tvdmi-25c-1231 C-c` on mercury2. The supervisor owns the completion email. No human decision required.
+
+## Earlier status at the Wave 4 cutoff
+
 - **Created:** 12-30-2026 23:26 PST
 - **Last updated:** 12-30-2026 23:35 PST
 - **Goal:** Run the frozen Study 25-C three-seed Qwen2.5-7B-Instruct online GRPO sweep with the corrected runner.
@@ -13,7 +23,7 @@
   2. Harvest with the Wave 4 worker only after all three seeds finish.
 - **Brando to-do:** none
 
-## Capacity · 12-30-2026 23:35 PST
+## Historical capacity · 12-30-2026 23:35 PST
 
 | Host | Idle eligible devices | Notes |
 |---|---|---|
@@ -29,3 +39,4 @@
 - 12-30-2026 23:26 PST -- Wave 4 started. Pulled origin/main at 8318cf7. Study 25-C still unrun. A4000 launch planned.
 - 12-30-2026 23:27 PST -- Corrected runner staged. Launch aborted: Compel filled mercury2 GPUs 0–9.
 - 12-30-2026 23:35 PST -- Rechecked all SNAP hosts. Still 0 eligible idle GPUs. CPU Experiment 28 started as the next derisk.
+- 12-31-2026 15:03 CST -- Verified the frozen worker, dependencies, hardware and empty output directory. No new score yet.
