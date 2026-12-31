@@ -61,6 +61,7 @@ Use 500 Monte Carlo repetitions per configuration unless noted otherwise.
 | 25 | [25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026](25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026) | Clone attacks, Sybil grid, recorded trajectories and proposed 7B run | Eight benchmarks and five attack seeds | Accuracy and distances | Six primary clone comparisons passed. See 26 for the rate correction. Study 25-C is unrun. |
 | 26 | [26_local_contraction_certificates_start_30Dec2026](26_local_contraction_certificates_start_30Dec2026) | Local convergence under judge dependence | 16 trajectories and four JudgeBench panels | Rate violations and certified boxes | Conditional |
 | 27 | [27_certified_pilot_entry_start_30Dec2026](27_certified_pilot_entry_start_30Dec2026) | Entry from pilot | Four fixed panels | First certified step | Within 200 updates |
+| 28 | [28_label_free_block_icc_hbp_selector_start_30Dec2026](28_label_free_block_icc_hbp_selector_start_30Dec2026) | Label-free switch between clustering and power-six | Eight panels, 28,133 items | Macro accuracy | H28-1 and H28-2 fail; H28-3 holds |
 
 Experiments 01–05 are the core synthetic experiments that directly validate
 the theorems. Experiment 06 simulates judge scores. Experiments 07–11 are

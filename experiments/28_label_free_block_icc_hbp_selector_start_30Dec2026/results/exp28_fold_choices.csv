@@ -1,0 +1,241 @@
+benchmark,regime,fold,k_max,rho_max,choice
+RewardBench 2,Clean,0,36,0.984373885633385,CR-Block-ICC BLUE
+RewardBench 2,Clean,1,31,0.983530289447126,CR-Block-ICC BLUE
+RewardBench 2,Clean,2,31,0.9832283724859783,CR-Block-ICC BLUE
+RewardBench 2,Clean,3,31,0.9830372949739221,CR-Block-ICC BLUE
+RewardBench 2,Clean,4,31,0.9844494711293412,CR-Block-ICC BLUE
+RewardBench 2,Nat. Skew,0,12,0.9805837257632304,CR-Block-ICC BLUE
+RewardBench 2,Nat. Skew,1,12,0.979793759491549,CR-Block-ICC BLUE
+RewardBench 2,Nat. Skew,2,12,0.9794864179091731,CR-Block-ICC BLUE
+RewardBench 2,Nat. Skew,3,12,0.9790439768870516,CR-Block-ICC BLUE
+RewardBench 2,Nat. Skew,4,12,0.9784364340006066,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.75,0,29,0.7898341869268242,"CR-HBP-SRB (no guard, p=6)"
+RewardBench 2,Flood rho=0.75,1,30,0.7958667035348819,"CR-HBP-SRB (no guard, p=6)"
+RewardBench 2,Flood rho=0.75,2,29,0.7879019524873796,"CR-HBP-SRB (no guard, p=6)"
+RewardBench 2,Flood rho=0.75,3,29,0.7876450767888605,"CR-HBP-SRB (no guard, p=6)"
+RewardBench 2,Flood rho=0.75,4,30,0.7872350140060316,"CR-HBP-SRB (no guard, p=6)"
+RewardBench 2,Flood rho=0.85,0,25,0.9133347821904279,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.85,1,25,0.9145131436293239,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.85,2,25,0.9127123993114464,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.85,3,25,0.9122770006013818,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.85,4,25,0.9133888251445906,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.9,0,25,0.9456677792188101,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.9,1,25,0.944828377741232,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.9,2,25,0.9440084378395466,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.9,3,25,0.9443276480404987,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.9,4,25,0.9446799974675882,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.95,0,25,0.9732363411274607,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.95,1,25,0.9736599663335119,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.95,2,25,0.9727111903134872,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.95,3,25,0.9731472966137062,CR-Block-ICC BLUE
+RewardBench 2,Flood rho=0.95,4,25,0.9734666396841859,CR-Block-ICC BLUE
+RewardBench v1,Clean,0,14,0.9345581701831375,CR-Block-ICC BLUE
+RewardBench v1,Clean,1,13,0.9338717048307219,CR-Block-ICC BLUE
+RewardBench v1,Clean,2,12,0.931394621421371,CR-Block-ICC BLUE
+RewardBench v1,Clean,3,13,0.9326845242465243,CR-Block-ICC BLUE
+RewardBench v1,Clean,4,13,0.9337576016602273,CR-Block-ICC BLUE
+RewardBench v1,Nat. Skew,0,8,0.8374127617328945,CR-Block-ICC BLUE
+RewardBench v1,Nat. Skew,1,7,0.830179344776115,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Nat. Skew,2,7,0.8443445544994655,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Nat. Skew,3,7,0.8416937129397091,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Nat. Skew,4,7,0.8388575426912107,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.75,0,2,0.55021771512416,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.75,1,2,0.5344881225582938,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.75,2,2,0.5252443653733789,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.75,3,2,0.5231775756574505,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.75,4,2,0.5264991565721883,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.85,0,2,0.5836449972227511,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.85,1,2,0.591811437989517,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.85,2,2,0.5791566566294127,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.85,3,2,0.5874941142479515,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.85,4,2,0.5846371229170989,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.9,0,16,0.7148371195993742,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.9,1,17,0.7177970285184886,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.9,2,14,0.713084391689891,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.9,3,21,0.7213589111633525,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.9,4,15,0.7121911097056662,"CR-HBP-SRB (no guard, p=6)"
+RewardBench v1,Flood rho=0.95,0,25,0.8552468659867176,CR-Block-ICC BLUE
+RewardBench v1,Flood rho=0.95,1,25,0.8600962215992551,CR-Block-ICC BLUE
+RewardBench v1,Flood rho=0.95,2,25,0.8574290235552787,CR-Block-ICC BLUE
+RewardBench v1,Flood rho=0.95,3,25,0.862668825287928,CR-Block-ICC BLUE
+RewardBench v1,Flood rho=0.95,4,25,0.8597216461734516,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Clean,0,2,0.5461637101054498,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Clean,1,1,0.48936719443472937,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Clean,2,2,0.5038253083845077,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Clean,3,2,0.5005899918352125,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Clean,4,1,0.44853300558357645,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Nat. Skew,0,1,0.3053703177349278,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Nat. Skew,1,1,0.28625651916116707,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Nat. Skew,2,1,0.2963670541439703,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Nat. Skew,3,1,0.346042560273152,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Nat. Skew,4,1,0.3397978719240443,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.75,0,3,0.6099860855353574,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.75,1,2,0.6226358166513788,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.75,2,2,0.6087591464432331,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.75,3,2,0.6184134980239254,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.75,4,2,0.61418210614895,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench GPT-4o,Flood rho=0.85,0,25,0.8321467736838162,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.85,1,25,0.8294605471036715,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.85,2,25,0.8159188211843571,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.85,3,25,0.8280344204249618,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.85,4,25,0.8241715997606264,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.9,0,25,0.9051994917933607,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.9,1,25,0.8995932748282066,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.9,2,25,0.8939352097282637,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.9,3,25,0.8999698424296059,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.9,4,25,0.8944323733951428,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.95,0,25,0.9576048530396505,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.95,1,25,0.9531406140381995,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.95,2,25,0.9546685265590075,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.95,3,25,0.9570708004798536,CR-Block-ICC BLUE
+JudgeBench GPT-4o,Flood rho=0.95,4,25,0.953640413657193,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Clean,0,1,0.4583090147176579,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Clean,1,1,0.4204954940135477,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Clean,2,1,0.43464898974323835,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Clean,3,1,0.37372939499399493,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Clean,4,1,0.40108594969660905,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Nat. Skew,0,1,0.43933091310909095,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Nat. Skew,1,1,0.4474264020167572,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Nat. Skew,2,1,0.4470878155227262,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Nat. Skew,3,1,0.41347090960814703,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Nat. Skew,4,1,0.45189202917823035,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.75,0,3,0.6595391714418636,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.75,1,3,0.6384216032279462,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.75,2,3,0.6557341440475282,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.75,3,3,0.6399088531891748,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.75,4,2,0.6365846928270888,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.85,0,13,0.8250963888446154,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.85,1,13,0.807441092831755,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.85,2,13,0.792961960047958,"CR-HBP-SRB (no guard, p=6)"
+JudgeBench Claude-3.5,Flood rho=0.85,3,13,0.8233090917513867,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.85,4,13,0.8118877616545216,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.9,0,13,0.9003480568291174,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.9,1,13,0.8953375114383582,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.9,2,13,0.8991232259432717,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.9,3,13,0.9064237978098737,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.9,4,13,0.9067731372103907,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.95,0,13,0.9631927544917757,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.95,1,13,0.9589211590010287,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.95,2,13,0.9633631687959168,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.95,3,13,0.9663011727537679,CR-Block-ICC BLUE
+JudgeBench Claude-3.5,Flood rho=0.95,4,13,0.9615920465572952,CR-Block-ICC BLUE
+MT-Bench Real Human,Clean,0,9,0.9449152672938145,CR-Block-ICC BLUE
+MT-Bench Real Human,Clean,1,9,0.9431191535105918,CR-Block-ICC BLUE
+MT-Bench Real Human,Clean,2,9,0.9447600569811708,CR-Block-ICC BLUE
+MT-Bench Real Human,Clean,3,9,0.9452244248282814,CR-Block-ICC BLUE
+MT-Bench Real Human,Clean,4,9,0.9448868741547911,CR-Block-ICC BLUE
+MT-Bench Real Human,Nat. Skew,0,2,0.7466868586001462,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Nat. Skew,1,2,0.7590407869162097,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Nat. Skew,2,2,0.7490741901003777,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Nat. Skew,3,2,0.7573318364029553,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Nat. Skew,4,2,0.7546265133706657,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.75,0,4,0.5890442748308115,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.75,1,3,0.5912500650719447,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.75,2,3,0.5908810396962739,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.75,3,3,0.5734560980512947,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.75,4,3,0.6021671608822545,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.85,0,25,0.7428800833474527,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.85,1,25,0.7438516856491674,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.85,2,25,0.7484175164875855,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.85,3,25,0.7415181136249942,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.85,4,25,0.7455783254244731,"CR-HBP-SRB (no guard, p=6)"
+MT-Bench Real Human,Flood rho=0.9,0,25,0.845850606063794,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.9,1,25,0.8505326666174426,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.9,2,25,0.8456219410737489,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.9,3,25,0.8454704008639399,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.9,4,25,0.8491938668798618,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.95,0,25,0.9303659366989425,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.95,1,25,0.9306418343504066,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.95,2,25,0.9311015519604824,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.95,3,25,0.9291303077785088,CR-Block-ICC BLUE
+MT-Bench Real Human,Flood rho=0.95,4,25,0.931081887343048,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Clean,0,8,0.9030203691573008,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Clean,1,8,0.9036200862906653,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Clean,2,8,0.90476917343653,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Clean,3,8,0.9058233662852037,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Clean,4,8,0.9032877501941834,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Nat. Skew,0,2,0.8149724221461886,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Nat. Skew,1,2,0.8123403600763881,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Nat. Skew,2,2,0.815581096969683,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Nat. Skew,3,2,0.813163438972044,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Nat. Skew,4,2,0.8145201842837074,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.75,0,3,0.6649487919706648,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.75,1,3,0.6643345497435031,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.75,2,3,0.6601687683345279,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.75,3,3,0.6657277021332633,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.75,4,3,0.6620115872174558,"CR-HBP-SRB (no guard, p=6)"
+Anthropic HH-RLHF,Flood rho=0.85,0,25,0.8852210969313034,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.85,1,25,0.8846099566107657,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.85,2,25,0.8812758403893693,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.85,3,25,0.8853426650540315,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.85,4,25,0.8863234260295929,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.9,0,25,0.936753533969733,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.9,1,25,0.9355536369062981,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.9,2,25,0.934478853036536,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.9,3,25,0.9365224724803716,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.9,4,25,0.9350966681002078,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.95,0,25,0.9706941556037423,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.95,1,25,0.970543112943726,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.95,2,25,0.9702066905615125,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.95,3,25,0.9706509099949182,CR-Block-ICC BLUE
+Anthropic HH-RLHF,Flood rho=0.95,4,25,0.9703477406270827,CR-Block-ICC BLUE
+OpenAI Summarize,Clean,0,6,0.8982852353327762,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Clean,1,6,0.9000539111449337,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Clean,2,6,0.9001635732757873,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Clean,3,6,0.9001451071738263,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Clean,4,6,0.900605355477705,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Nat. Skew,0,2,0.8117846812855654,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Nat. Skew,1,2,0.8136849694672855,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Nat. Skew,2,2,0.8108771005659626,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Nat. Skew,3,2,0.8165651356696365,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Nat. Skew,4,2,0.8112541409099605,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.75,0,3,0.6279850679499495,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.75,1,3,0.6400167884544445,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.75,2,3,0.6403336892551295,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.75,3,3,0.6203795405179117,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.75,4,3,0.6116144203475508,"CR-HBP-SRB (no guard, p=6)"
+OpenAI Summarize,Flood rho=0.85,0,26,0.8328478061578395,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.85,1,25,0.8374969767718009,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.85,2,25,0.8398613954087352,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.85,3,25,0.8304278516208629,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.85,4,25,0.8264663061055966,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.9,0,25,0.9276985785312762,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.9,1,25,0.9287553448100982,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.9,2,25,0.9275605784674724,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.9,3,25,0.9259758537521047,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.9,4,25,0.9272604677202274,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.95,0,25,0.970095067334157,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.95,1,25,0.9699302194502404,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.95,2,25,0.9699126385383795,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.95,3,25,0.9697788515643307,CR-Block-ICC BLUE
+OpenAI Summarize,Flood rho=0.95,4,25,0.969721204398618,CR-Block-ICC BLUE
+Stanford SHP,Clean,0,9,0.9147318858082552,CR-Block-ICC BLUE
+Stanford SHP,Clean,1,9,0.9187084143509043,CR-Block-ICC BLUE
+Stanford SHP,Clean,2,9,0.9193620874509371,CR-Block-ICC BLUE
+Stanford SHP,Clean,3,9,0.9192527613376853,CR-Block-ICC BLUE
+Stanford SHP,Clean,4,9,0.9198467008893104,CR-Block-ICC BLUE
+Stanford SHP,Nat. Skew,0,3,0.7919759404215861,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Nat. Skew,1,3,0.8082828461183534,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Nat. Skew,2,3,0.7925775349954988,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Nat. Skew,3,3,0.8020262277695803,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Nat. Skew,4,3,0.7978347043521735,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.75,0,3,0.6495817691438557,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.75,1,4,0.6925270188954542,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.75,2,2,0.6719710916903512,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.75,3,4,0.7074718857208271,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.75,4,2,0.6479651482090246,"CR-HBP-SRB (no guard, p=6)"
+Stanford SHP,Flood rho=0.85,0,25,0.8622515926749126,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.85,1,25,0.9027556202159209,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.85,2,25,0.9026750431001962,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.85,3,25,0.8971508541897122,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.85,4,25,0.8962181077708103,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.9,0,25,0.932435803662006,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.9,1,25,0.9469718398755985,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.9,2,25,0.9482278954834994,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.9,3,25,0.9441947786569402,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.9,4,25,0.9425172110797828,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.95,0,25,0.971221560164571,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.95,1,25,0.9760504934155992,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.95,2,25,0.9763066046034375,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.95,3,25,0.9747454964701948,CR-Block-ICC BLUE
+Stanford SHP,Flood rho=0.95,4,25,0.9744052393335368,CR-Block-ICC BLUE
