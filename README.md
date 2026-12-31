@@ -7,6 +7,8 @@
 
 [Experiment 26](experiments/26_local_contraction_certificates_start_30Dec2026) tests whether iterative judge aggregation converges locally under dependence by bounding the full damped update.
 
+[Experiment 27](experiments/27_certified_pilot_entry_start_30Dec2026) tests whether iteration from the pilot reaches the certified neighborhoods.
+
 ## Ranked Experiment Impact Leaderboard (Sorted Highest-to-Lowest by ICML 2027 Paper Value)
 
 > **Purpose (Vacation Decision Guide):** Every experiment (`Exp 00`–`Exp 25`) is ranked and strictly sorted highest-to-lowest by marginal acceptance/award impact for the strict 8-page ICML 2027 submission so you can decide at a glance what stays in the main body, what belongs in the appendix/rebuttal, and what is superseded or withdrawn.
