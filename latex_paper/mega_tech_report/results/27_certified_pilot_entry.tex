@@ -1,0 +1,25 @@
+%% title: Can the actual pilot reach the certified neighborhood? (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 19:16
+%% experiment: 27_certified_pilot_entry_start_30Dec2026
+%% headline: Four of four stored pilots enter after 22 to 89 updates. None enters by the five used for scoring.
+
+\subsection*{A convergence result for four specified initializations}
+Experiment~26 left a gap between initialization and local convergence. We propagated an interval enclosure from each stored pilot using the fixed rounded inputs, retaining the loading clip of $0.95$ on the first update and $0.96$ thereafter. The map is the guarded, unresidualized, full-panel iteration. The score experiments also study a guard-free, length-residualized estimator fitted on training folds. Their accuracy requires separate evidence.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+JudgeBench panel & Judges & Radius $r$ & Upper $q$ & First entry & Upper entry distance \\ \midrule
+GPT-4o clean & 33 & $2^{-24}$ & 0.677 & 30 & $4.951\times10^{-8}$ \\
+GPT-4o flooded & 32 & $2^{-24}$ & 0.585 & 27 & $4.511\times10^{-8}$ \\
+Claude-3.5 clean & 5 & $2^{-20}$ & 0.886 & 89 & $9.389\times10^{-7}$ \\
+Claude-3.5 flooded & 17 & $2^{-20}$ & 0.815 & 22 & $8.955\times10^{-7}$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+Distances use each panel's own basis. At all earlier steps the lower bound on distance exceeds the radius. At entry the upper bound is strictly smaller. The local certificate now applies to every subsequent iterate, proving convergence from each of the four pilots for this exact real recurrence. Entry time depends on the chosen neighborhood. It gives no lower bound on the number of updates needed for good answers, and no guarantee for other panels or for accumulated floating-point error.
+
+\subsection*{Provenance and replay}
+We froze this follow-up at \texttt{62edf44} after seeing the local boxes. The written digest had 65 hexadecimal digits because of an extra leading zero. The initial check stopped before propagation. The runner uses the same integer in 64 digits and verifies the unchanged input bytes from \texttt{dbf9da5}. All 172 enclosures, including the pilots, succeeded at 2,048 bits without precision retries. See \texttt{a4253b0}. These are deterministic inequalities. There are no sampling confidence intervals or significance tests. Local CPU, no GPU or paid inference, \$0.00.\\
+\nolinkurl{experiments/27_certified_pilot_entry_start_30Dec2026/results.md}

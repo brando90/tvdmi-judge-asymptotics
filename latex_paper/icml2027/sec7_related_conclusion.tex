@@ -7,17 +7,21 @@ Multi-judge ensembles improve evaluation \citep{zheng2023judging,dubois2023alpac
 Classical crowdsourcing methods \citep{condorcet1785,nitzan1982optimal,dawid1979maximum,karger2011iterative,ghosh2011moderates,zhang2014spectral,parisi2014ranking,huber1964robust} assume independent workers, while \citet{jaffe2015estimating} analyze dependent classifiers and \citet{ledoit2004well} shrink covariances (accommodating correlation but not cloned sign flips); our Lean~4 proofs \citep{mathlib2020} build on Davis--Kahan \citep{davis1970rotation}.
 
 \textbf{Limitations.}
-(1)~When an overrepresented family is strongest (\textsc{SHP}, \textsc{RB1}), \texttt{HBP-SRB} trades $\approx 1.1$--$2.0$~pp \texttt{CR-} vs.\ \texttt{Factor-EM} for flood immunity, and soft-thr \texttt{CR-HBP} beats power-$p$ on \textsc{Summarize} ($0.693$ vs.\ $0.677$).
-(2)~Without anchors, proxies ($r^2{<}1$) keep $(1-r^2)c^2v_W$, second moments cannot certify $F{=}0$, $\|b\|_2^2 {<} \|D_0\Sigma_E D_0\|_2$ can flip $\mathrm{sign}(\sum v_{0,j})$ (App.~\ref{app:exp24}), and elites (\texttt{o1-preview}) face convex gaps.
-(3)~$7\text{B}$+ online RLHF and global non-local $L{<}1$ remain future work.
+Downweighting a large family can hurt when it is the strongest family.
+On \textsc{SHP} and \textsc{RB1}, our length-residualized estimator trails \texttt{Factor-EM} by roughly $1.1$--$2.0$ points.
+A weak proxy leaves shared variance $(1-r^2)c^2v_W$.
+A dominant residual block can reverse the pilot orientation (Appendix~\ref{app:exp24}).
+The downstream evidence uses offline reweighting. Online optimization at seven billion parameters remains untested.
 
 \textbf{Conclusion.}
-Separating statistical convergence from semantic validity clarifies judge-ensemble limits: double-centering removes additive shifts, oriented peer contrasts neutralize copying, cross-fitting removes selection bias, real RM and frontier LLMs saturate at $K_{\mathrm{eff}}^{\mathrm{var}} \approx 2.9$--$11.9$ ($3.00$ across $188$), and unified \texttt{HBP-SRB} / \texttt{CR-HBP-SRB} pairs $151$ Lean~4 theorems with 8-benchmark sub-threshold clone immunity where near-duplicate guards collapse.
-
+Shared errors limit the information in a larger panel.
+Residual weighting helps against imperfect copies, but its advantage depends on how strongly the copies agree.
+Even certified convergence of the iteration leaves the quality of its target open.
 \clearpage
 \section*{Impact Statement}
 This work develops mathematical theory, Lean~4 proofs, and unsupervised aggregation algorithms for automated judge ensembles, helping prevent silent evaluation failures from correlated clones, prompt copying, or stylistic confounders.
 A key risk is over-reliance on reference-free ensembles where judges share blind spots ($K_{\mathrm{eff}} \ll K$) or uncalibrated scales hide absolute error; our floor, saturation, and alignment bounds delineate when human anchor calibration remains mandatory.
 
 \section*{AI Disclosure Statement}
-Large language model coding assistants were used to assist with Lean~4 proof engineering, Python experiment scripting, LaTeX formatting, and independent adversarial quality-assurance audits during manuscript preparation. All theoretical statements, formal verification outputs (\texttt{lake build} and \texttt{\#print axioms}), empirical scripts, statistical checks, and final claims were deterministically executed and verified by the authors, who take full responsibility for the content of the paper.
+We used language model assistants to draft and revise text, implement and check proofs, write analysis code and review the manuscript.
+The authors are responsible for the claims and their interpretation.

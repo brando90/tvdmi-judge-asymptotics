@@ -44,7 +44,21 @@ Splitting $m_j(p) = \sum_{j' \in \mathcal{G}_f}|R_{jj'}|^p + \sum_{j' \notin \ma
 Decomposing $v(a_1, m_1) - v(a_2, m_2) = (a_1/d(a_1) - a_2/d(a_2))/m_1 + (a_2/d(a_2))(m_1^{-1} - m_2^{-1})$ with relative masses $m_j = c_j K_f$ ($c_j \ge c_{\mathrm{lo}} > 0$) yields the exact clone-count-invariant perturbation $|\Delta v_j| \le (C_{va}\delta_a + C_{vm}\delta_m)/K_f$ with $C_{va} = (\frac{1}{\tau_0} + \frac{2\alpha}{\tau_0^2})/c_{\mathrm{lo}}$ and $C_{vm} = (\tau_0 c_{\mathrm{lo}}^2)^{-1}$. Summing across $F$ families cancels every factor of $K_f$ in the block residual ($|\sum_k \Sigma_{E,f}(j,k)\Delta v_k| \le \psi_{\max}(C_{va}\delta_a + C_{vm}\delta_m)$), signal ($|\Delta S| \le F(C_{va}\delta_a + C_{vm}\delta_m)$), and noise variance ($|\Delta N^2| \le F(L_{Na}\delta_a + L_{Nm}\delta_m)$). Applying Theorem T10b to the combined perturbation yields $|\Phi_a(a, m)_k - \Phi_a(a', m')_k| \le (C_{aa}/F)\delta_a + (C_{am}/F)\delta_m$. Under the postulated residual-correlation sensitivity hypothesis $|R_k - R'_k| \le L_R \delta_a$ (structured-hypothesis scope, not derived end-to-end from $E = C - za^\top$ or the collinearity guard $g_j$), the within-family power-$p$ relative-mass bound $|\frac{1}{K_f}\sum_{k\in\mathcal{G}_f}(|R_k|^p - |R'_k|^p)| \le p L_R \delta_a$ gives $L_m = pL_R = O(1)$ (clone-count invariant when cross-family residual leakage is zero or $O(1/F)$; the global unthresholded panel bound carries a $K/K_f = O(F)$ factor). Composing yields $L_{\mathrm{coupled}} = (C_{aa} + C_{am}L_m)/F < 1$ whenever $F > C_{aa} + C_{am}L_m$, and under $\|(\delta_a, \delta_m)\|_w = \delta_a + \frac{1}{2L_m}\delta_m$ yields joint contraction factor $q_{\mathrm{joint}} = \max(C_{aa}/F + \frac{1}{2}, 2C_{am}L_m/F) < 1$ for $F > \max(2C_{aa}, 2C_{am}L_m)$. All $12$ theorems are formally verified in \texttt{TvdmiJudge/CoupledContraction.lean}.
 
 \textbf{T12 (Unit-Sphere Projected Damped Contraction and Spectral Eigengap Sign Certificate):}
-(b)~On the unit sphere $\mathbb{S}^{N-1}$ ($\|z\|_2=\|\Phi(z)\|_2=\|z^\star\|_2=1$), general radial projection $u\mapsto u/\|u\|_2$ is not globally $1$-Lipschitz ($\|u/\|u\|_2 - z^\star\|_2$ can expand by $1/\|u\|_2$ near midpoints, verified in \texttt{codex\_midpoint\_sphere\_renorm\_witness}). However, for any $u$ with $\langle u,z^\star\rangle > 0$, \texttt{unit\_sphere\_radial\_projection\_lipschitz} proves $\|u/\|u\|_2 - z^\star\|_2 \le \|u - z^\star\|_2 / \langle u,z^\star\rangle$ (and when $0 < \|u\|_2 \le 1$, $\|u - z^\star\|_2^2 - \|u/\|u\|_2 - z^\star\|_2^2\|u\|_2^2 = (1 - \|u\|_2)(1 + \|u\|_2 - 2\langle u,z^\star\rangle) \ge 0$ by Cauchy--Schwarz also gives $\|u/\|u\|_2 - z^\star\|_2 \le \|u - z^\star\|_2 / \|u\|_2 \le \|u - z^\star\|_2 / \langle u,z^\star\rangle$). For $u = (1-\gamma)z + \gamma\Phi(z)$ with $e := \|z-z^\star\|_2 \le e_{\max} < \sqrt{2}$ and $\|\Phi(z)-z^\star\|_2 \le L e$ ($L<1$), $\|u\|_2 \le 1-\gamma+\gamma = 1$ while $\langle u,z^\star\rangle = 1 - \frac{1-\gamma}{2}\|z-z^\star\|_2^2 - \frac{\gamma}{2}\|\Phi(z)-z^\star\|_2^2 \ge 1 - \frac{1-\gamma+\gamma L^2}{2}e^2 \ge 1 - \frac{e_{\max}^2}{2} > 0$, hence $\|z^{(t)} - z^\star\|_2 \le \frac{1 - \gamma(1-L)}{1 - e_{\max}^2/2}e = \kappa_{\mathbb{S}} e$ (\texttt{sphere\_projected\_damped\_step\_contraction}). Whenever $e_{\max}^2 < 2\gamma(1-L)$, $\kappa_{\mathbb{S}} < 1$, making $\{z\in\mathbb{S}^{N-1} : \|z-z^\star\|_2 \le e_{\max}\}$ forward-invariant with geometric decay $\kappa_{\mathbb{S}}^T e_0$.
+(b)~\textbf{The closed hemisphere.}
+Let $u=(1-\gamma)z+\gamma\Phi(z)$ and $q=1-\gamma+\gamma L^2<1$.
+For the three unit vectors in Theorem~\ref{thm:contraction-rate}, expanding squared distances gives
+\[
+  \langle u,z^\star\rangle
+  =1-\tfrac12\big((1-\gamma)e^2+\gamma\|\Phi(z)-z^\star\|_2^2\big)
+  \ge 1-q e^2/2>0 \qquad (e^2\le 2).
+\]
+Since $\|u\|_2\le1$, normalization can only increase this positive inner product.
+Consequently $2-2\langle u/\|u\|_2,z^\star\rangle\le q e^2$.
+The Lean proof includes the boundary $e^2=2$.
+Iteration requires the same proposal inequality at each visited state.
+The older bound $e_{\rm next}\le\kappa e$ with $\kappa=(1-\gamma+\gamma L)/(1-e_{\max}^2/2)$ follows from the triangle inequality and the radial projection bound for $e\le e_{\max}<\sqrt{2}$.
+Its factor is below one if $e_{\max}^2<2\gamma(1-L)$.
+Neither argument supplies $L$ from data.
 (c)~Let $b_j = a_j/\sqrt{m_j}$ and $d_{0,j} = m_j^{-1/2}$ so $\langle b, d_0\rangle = \sum_j a_j/m_j$ (the T4 sum) and $u^\star = b/\|b\|_2$ is the population rank-1 balanced singular vector. For any empirical unit singular vector $u$ with chordal perturbation $\min_{s\in\{\pm 1\}}\|s u - u^\star\|_2 \le \varepsilon_{\mathrm{DK}}$ (where $\sin\theta \le \delta \Rightarrow \min_s\|su-u^\star\|_2 \le \sqrt{2}\delta$), if the losing sign satisfied $\langle -s^\star u, d_0\rangle \ge 0$, then $\langle b, d_0\rangle = \|b\|_2\langle u^\star, d_0\rangle \le \|b\|_2\langle u^\star - s^\star u, d_0\rangle \le \varepsilon_{\mathrm{DK}}\|b\|_2\|d_0\|_2$, contradicting $\varepsilon_{\mathrm{DK}}\|b\|_2\|d_0\|_2 < \sum_j a_j/m_j$. Hence $\mathrm{sign}(\sum_j v_{0,j})$ selects $s^\star = +1$ and guarantees $a^\top v_0 = \langle b, s^\star u\rangle \ge (1-\varepsilon_{\mathrm{DK}})\|b\|_2 > 0$. All $12$ theorems are formally verified in \texttt{TvdmiJudge/SphereContractionAndSign.lean}.
 
 \textbf{Thm.~\ref{thm:identifiability}(1--4):} (1) For unit-norm centered $w, x$ with $\langle w, x \rangle = r$, $\|c\sqrt{v_W}(w - r x)\|_2^2 = (1-r^2)c^2 v_W$. (2) $\mathrm{ICC(A,1)} = \frac{2\Cov}{v_X+v_Y+(\mu_X-\mu_Y)^2} < \frac{2\Cov}{v_X+v_Y} = \mathrm{ICC(C,1)}$ when $\Cov>0$ and $\mu_X \neq \mu_Y$; the mean of $m$ i.i.d.\ anchor errors of variance $v$ has MSE $v/m$. (3) Let $U, \widehat U \in \R^{K \times r}$ be orthonormal top-$r$ bases of $M, \widehat M$ with $\|\widehat M - M\|_{\mathrm{op}} \le \varepsilon$ and eigengap $g = \lambda_r - \lambda_{r+1} > 0$. Since $\mathrm{tr}(\widehat U^\top M \widehat U) \le \lambda_1 + \dots + \lambda_r - g\,\mathrm{tr}(\widehat U^\top U_\perp U_\perp^\top \widehat U) = \sum_{k=1}^r \lambda_k - g\sum_{k=1}^r \sin^2\theta_k$ while $|\mathrm{tr}(\widehat U^\top (\widehat M - M)\widehat U)| \le r\varepsilon$ and $|\mathrm{tr}(U^\top(\widehat M - M)U)| \le r\varepsilon$, we obtain $g\sum_{k=1}^r \sin^2\theta_k \le 2r\varepsilon$. (4) $r_E - (w_E r_E + (1-w_E)r_c) = (1-w_E)(r_E-r_c) \ge (1-1/F)(r_E-r_c) > 0$.
@@ -129,13 +143,6 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
   \label{fig:rlhf-goodhart}
 \end{figure}
 
-\begin{figure}[ht!]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig5_subthreshold_sybil_jacobian.pdf}
-  \caption{\textbf{Pre-registered 8-benchmark sub-threshold clone sweep ($28{,}133$ items), 12-integer Sybil grid, Lean~4 unit-sphere trust-ball verification, and empirical column-space Jacobians (Exp~25).} \textbf{(A)} Macro 5-fold \texttt{CR-} CV accuracy across \emph{all eight} benchmarks ($28{,}133$ items) as $\rho_{\mathrm{clone}}$ varies over $[0.60, 0.997]$: \texttt{CR-Guard-Only SVD (0.985)} collapses at $\rho_{\mathrm{clone}} \le 0.98$ ($0.329$--$0.341$) and \texttt{CR-Dedup(0.985)+EM} collapses at $\rho_{\mathrm{clone}} \le 0.97$ ($0.340$--$0.347$), whereas \emph{guard-free} \texttt{CR-HBP-SRB (no guard, $p=6$)} holds $0.6935 / 0.6859 / 0.6484$ at $\rho\in\{0.95,0.90,0.85\}$ ($+30.4$--$35.6$~pp, $8/8$ bench wins, $p_{\mathrm{Holm}}=0.047$); at $\rho=0.75$ ($24$ clones vs.\ $K_h\le 12$ honest families), $p=6$ drops to $0.370$ across all $8$ panels while smoother $p=4$ holds $0.559$ (retaining $K_h=20$ honest families on \textsc{Pref-Sets} holds $0.716$). \textbf{(B)} Splitting $24$ adversaries across all $12$ integers $F_a \in \{1..12\}\times 5$ seeds on \textsc{RB2} ($F_h=11$): \texttt{HBP-SRB} transitions at $F_a^\star=10$ on Exp-23's grid (Protocol~B1: $0.708\pm 0.004$ at $F_a=9 \to 0.388\pm 0.118$ at $10 \to 0.048\pm 0.002$ at $11$) and at $F_a^\star=7$ under train-standardized non-reused latents (Protocol~B2: $0.700\pm 0.002$ at $6 \to 0.046\pm 0.002$ at $7$), matching T4's loading-weighted family boundary. \textbf{(C)} Across $16/16$ real panels ($8$ clean $+$ $8$ $\rho=0.90$ flood), Stage-1 pilot distance $e_0 = \|z^{(0)}-z^\star\|_2$ lies strictly inside Theorem~\ref{thm:contraction-rate}'s Lean~4 unit-sphere trust ball $\sqrt{2\gamma(1-\rho(J_{\mathrm{col}}))}$ and contracts monotonically ($e_0 > e_5 > e_{10}$). \textbf{(D)} Numerical column-space $(z \mapsto z')$ Jacobians satisfy $\rho(J_{\mathrm{col}})\in[0.290, 0.744] < 1$ and $\|J_{\mathrm{col}}\|_2\in[0.290, 0.745] < 1$ across $8/8$ real benchmarks.}
-  \label{fig:decisive-sybil-jac}
-\end{figure}
-
 \begin{table}[ht!]
 \centering
 \caption{\textbf{Pre-Registered All-8-Benchmark \texttt{CR-} Sub-Threshold Clone \& \texttt{CR-Block-ICC BLUE} Suite ($28{,}133$ items, Exp~25-A) and Zero-Shot OOD Transfer (Exp~23).} Left: 8-benchmark macro 5-fold \texttt{CR-} CV accuracy (\texttt{Nat.\ Skew} matches Table~\ref{tab:app-cr-parity}'s \textsc{Pythia} tie-break; across $\rho\in\{0.95,0.90,0.85\}$, guard-free \texttt{CR-HBP-SRB ($p=6$)} beats \texttt{CR-Guard-Only SVD} and \texttt{CR-Dedup+EM} by $+30.4$ to $+35.6$~pp with 8-bench cluster 95\% CIs inside $[+15.5, +49.6]$~pp, stratified macro CIs inside $[+28.2, +37.5]$~pp, $p_{\mathrm{Holm}}=0.0469$, and beats \texttt{CR-Pilot Only} on Clean by $+2.09$~pp $[+0.62,+3.52]$ cluster CI; on the 4-suite \textsc{Pref-Sets} subset [$22{,}775$ pairs, Exp~24], \texttt{no-guard $p=6$} achieves $0.7025$ clean and $0.6730/0.6843/0.7162$ at $\rho=0.95/0.85/0.75$). Right: zero-shot OOD Clean / Flood transfer.}
@@ -166,11 +173,74 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
 \label{app:exp24}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{Pre-registration vs.\ retrospective scope:} Studies~25-A (all-8-benchmark sub-threshold clone \& \texttt{CR-Block-ICC BLUE} suite, Table~\ref{tab:app-exp24-decisive}) and 25-B (12-integer Sybil grid $F_a\in\{1..12\}\times 5$ seeds, Fig.~\ref{fig:decisive-sybil-jac}(B))---alongside staged Study~25-C---were prospectively pre-registered prior to execution; Study~25-D ($16$-panel sphere trust-ball verification, Fig.~\ref{fig:decisive-sybil-jac}(C)) is a post-formalization deterministic empirical diagnostic of \texttt{SphereContractionAndSign.lean}, and earlier multi-benchmark analyses (Tables~\ref{tab:diversity-floor}--\ref{tab:app-ablations}) are retrospective evaluations on public datasets.
+\item \textbf{Scope of preregistration.}
+We froze the designs of Studies~25-A and 25-B before running their full grids on previously studied data.
+We used up to $12$ distinct families, fewer when unavailable, and evaluated $11$ attack levels plus clean and skewed panels ($13$ regimes).
+Study~25-C remains unrun.
+Study~25-D (Fig.~\ref{fig:decisive-sybil-jac}C) is a post-formalization diagnostic.
+Experiments~26 and 27 each froze a deterministic procedure before execution, after the earlier evidence was known.
+These are internal dated plans. We make no claim of independent replication or prior external registration.
 \item \textbf{Spectral eigengap sign certificate vs.\ 4-judge residual-block counterexample (Theorem~\ref{thm:sign-recovery} \& \texttt{Sphere.Sign}):} On the valid 4-judge panel $a=(0.2, 0.2, -0.15, -0.15)$ with $R_{ij}=a_i a_j$ except $R_{34}=R_{43}=0.85$ ($\lambda_{\min}=0.15$), $\sum_j a_j/m_j(6) = +0.1822 > 0$ yet $\|b\|_2^2 = 0.113 < 1.311 = \|D_0\Sigma_E D_0\|_2$ (\texttt{c2\_counterexample\_t4\_holds\_yet\_signal\_subdominant} in Lean), causing $\mathrm{sign}(\sum_j v_{0,j})$ to flip ($a^\top v_0 = -0.634$, $a^\top w = -1.443$). Conversely, \texttt{spectral\_sign\_orientation\_certified} proves $a^\top v_0 \ge (1-\varepsilon_{\mathrm{DK}})\|b\|_2 > 0$ whenever $\varepsilon_{\mathrm{DK}}\|b\|_2\|d_0\|_2 < \sum_j a_j/m_j$ (and $15/16$ real panels in Study~25-D satisfy $\|b\|_2^2 / \|D_0\Sigma_E D_0\|_2 \in [1.08, 5.60] > 1$; only \textsc{Summarize} $\rho=0.90$ dips to $0.84$).
 \item \textbf{Withdrawn single-seed \textsc{GPT-2} online GRPO proof-of-concept:} An earlier single-seed (\texttt{seed=42}) \textsc{GPT-2} IMDb sentiment GRPO run was withdrawn after identifying that left-padded \textsc{GPT-2} batches without explicit \texttt{position\_ids} shift next-token distributions by TV distance $0.651$--$0.974$, alongside a shared RNG mismatch. Multi-seed online RLHF at $7\text{B}$+ scale is left to future work.
-\item \textbf{Estimator-vs-Lean theorem coverage:} \texttt{NewTheory}, \texttt{UnsupervisedRBSpec}, \texttt{HierarchicalBlue}, and \texttt{SphereContractionAndSign} prove finite algebraic, TVD, $1/F$, population BLUE, post-standardization unit-sphere contraction ($\kappa_{\mathbb{S}}<1$ on $e_{\max}^2<2\gamma(1-L)$), and Davis--Kahan sign orientation end-to-end; \texttt{ConvergenceRates}, \texttt{PrimitiveContraction}, and \texttt{CoupledContraction} prove local contraction and perturbation bounds from explicit regularity hypotheses (with empirical $L=\rho(J_{\mathrm{col}})$ and $16/16$ trust-ball membership verified on real data).
+\item \textbf{Formal scope.}
+Lean checks algebraic implications, including the conditional hemisphere step above.
+The interval computations below rely on the implementation and the Arb arithmetic library.
 \end{itemize}
+
+\subsection{From a fixed pilot to a certified neighborhood}
+\label{app:certificate}
+% Provenance: 25/results/exp25d_sphere_trustball_and_sign_16panels.csv,
+% 26/results/windows.csv, inputs.json and boxes.csv, 27/results/entry.json and trajectory.csv.
+\textbf{A failed rate prediction.}
+For eight clean panels and their noisy inversions, we measured unit-vector distance to the sign-aligned numerical output at step $120$.
+The undamped Jacobian's spectral radius at that output describes a local linearization.
+It need not bound even the operator norm there, much less changes along a trajectory.
+Substituting this radius for $L$ and $e_0$ for $e_{\max}$ in the older $\kappa$ above predicts $e_{t+5}\le\kappa^5e_t$ for $t=0,5$.
+Of $32$ windows, two exceed the prediction by more than $10^{-8}$.
+Both occur at $t=0$ under flooding, on \textsc{MT-Bench} ($0.0560$ observed versus $0.0469$ predicted) and \textsc{Summarize} ($0.5339$ versus $0.4370$).
+Replacing the radius with the pointwise operator norm still misses both and yields $\kappa\ge1$ on flooded \textsc{HH}.
+Using either proxy in the hemisphere bound fails on four panels.
+These failures concern the substitution and the numerical reference.
+
+\textbf{A check on the whole neighborhood.}
+We use the two \textsc{JudgeBench} panels with public individual votes ($350$ and $270$ pairs) and their fixed noisy copies at target correlation $0.90$.
+These four full-panel diagnostics use the guarded update without length regression.
+The stored binary64 correlation matrix $G$, pilot $b$, center $c$ and coordinate basis $P$ are exact inputs to a real recurrence.
+We check positive leading principal minors of $G$.
+Write $N(w)=w/\sqrt{w^\top G w}$, $x=N(w)$, $h=Gx$ and $a=\mathrm{clip}(h,-0.96,0.96)$.
+The first pilot step alone uses $0.95$.
+The residual Gram matrix is $G-ha^\top-ah^\top+aa^\top$.
+Scale it to unit diagonal to compute the weights $v$ in Algorithm~\ref{alg:hbp-srb}.
+At half damping the resulting map is
+\[
+ D(w)=N\big(x+\mathrm{sign}(b^\top Gv)N(v)\big).
+\]
+For $B=c+P[-r,r]^K$, let $Q$ bound $\|P^{-1}D'(w)P\|_\infty$ throughout $B$ and let $d=\|P^{-1}(D(c)-c)\|_\infty$.
+If $Q<1$ and $d<(1-Q)r$, the mean value inequality bounds every image's distance to $c$ by $d+Qr<r$ in these coordinates.
+Thus $D$ maps $B$ into itself and contracts distances there.
+Completeness gives a unique fixed point in $B$ and convergence after entry.
+
+We choose $c$ by $400$ floating-point updates and $P$ from the center derivative's eigenvectors, splitting complex pairs into real and imaginary parts.
+The choices need not be exact eigenvectors or fixed points.
+Arb at $192$ bits encloses the inverse, branch decisions, denominators, derivative and defect over each box, rejecting ambiguous checks.
+We test $r=2^{-j}$ for $j=12,16,\ldots,44$ and report the largest certified grid radius.
+Separately, $2{,}048$-bit enclosures propagated from each stored pilot exclude every earlier iterate before strict entry.
+The largest defect is below $4.2\times10^{-17}$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Panel & Judges & Radius & Upper bound on $Q$ & First entry \\
+\midrule
+GPT-4o clean & 33 & $2^{-24}$ & 0.677 & 30 \\
+GPT-4o flooded & 32 & $2^{-24}$ & 0.585 & 27 \\
+Claude-3.5 clean & 5 & $2^{-20}$ & 0.886 & 89 \\
+Claude-3.5 flooded & 17 & $2^{-20}$ & 0.815 & 22 \\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves eventual convergence from these four fixed inputs in real arithmetic.
+It does not certify the floating-point execution, the accuracy of the five-step estimator or other panels.
+The box dimensions depend on the basis, so entry times are specific to the chosen enclosures.
 
 \clearpage
 \section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}

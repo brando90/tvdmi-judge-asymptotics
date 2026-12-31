@@ -1,11 +1,11 @@
-%% title: Lean 4.29.0 Machine-Checked Verification Suite (04-06-2026 to 12-29-2026)
+%% title: Lean 4.29.0 Machine-Checked Verification Suite (04-06-2026 to 12-30-2026)
 %% result-date: 04-06-2026
 %% result-time: 01:28
 %% experiment: 00_lean_formalization
-%% headline: 151 machine-checked Lean 4.29.0 theorems across 10 modules, 0 sorry, 0 warnings, standard axioms only.
+%% headline: 153 machine-checked Lean 4.29.0 theorems across 11 modules, 0 sorry, 0 warnings, standard axioms only.
 
 \subsection*{Bottom line}
-All 151 formal statements across ten Lean~4.29.0 modules with Mathlib (\texttt{Basic}, \texttt{NewTheory}, \texttt{SpectralCalibration}, \texttt{MultiFactorContinuous}, \texttt{UnsupervisedRBSpec}, \texttt{HierarchicalBlue}, \texttt{ConvergenceRates}, \texttt{PrimitiveContraction}, \texttt{CoupledContraction}, and \texttt{SphereContractionAndSign}) compile cleanly via \texttt{lake build} (3,296 jobs, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero compiler warnings) depending strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+Lean~4.29.0 checked all 153 theorems across eleven modules. The build completed 3,297 jobs. All declarations depend on at most the three standard axioms listed below.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r l l@{}}
@@ -21,18 +21,19 @@ Lean Module & Theorems & Scope Type & Core Verified Results \\ \midrule
 \texttt{PrimitiveContraction.lean} & 15 & Mixed / struct.\ hyp. & Zero-1st-order BLUE excess var.\ (T10a), $L_{\mathrm{prim}}=C/F<1$ (T10b), Kantorovich (T10c) \\
 \texttt{CoupledContraction.lean} & 12 & Mixed / struct.\ hyp. & Coupled $(a,m_{\mathrm{eff}}(a))$ $O(1/F)$ contraction $L_{\mathrm{coupled}}<1$, $2\times 2$ product (T11) \\
 \texttt{SphereContractionAndSign.lean} & 12 & End-to-end / DK & Sphere-proj.\ $\kappa_{\mathbb{S}}<1$ trust ball, $\frac{1}{2}|\Delta_{\mathrm{lin}}|\le\mathrm{TV}$, DK sign \& C2 witness (T12) \\
+\texttt{Hemisphere.lean} & 2 & Conditional & Normalized squared-distance step on the closed hemisphere and boundary example \\
 \midrule
-\textbf{Total} & \textbf{151} & \textbf{0 \texttt{sorry}, 0 warnings} & \textbf{Standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only} \\
+\textbf{Total} & \textbf{153} & \textbf{0 \texttt{sorry}, 0 warnings} & \textbf{Standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only} \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Structured-hypothesis modules (\texttt{SpectralCalibration}, \texttt{ConvergenceRates}, parts of \texttt{PrimitiveContraction} and \texttt{CoupledContraction}) prove algebraic/contraction steps from explicitly stated regularity hypotheses rather than deriving every finite-sample concentration constant from raw sub-Gaussian measure theory.
+  \item The contraction proofs require explicit regularity assumptions. A separate interval calculation checks four fixed numerical cases in Experiments~26 and 27.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Toolchain: Lean~4.29.0 + Mathlib pinned in \nolinkurl{experiments/00_lean_formalization/lean/lean-toolchain}; verified via \texttt{lake build} (3,296 jobs) and \texttt{\#print axioms}.
-  \item Commits: \texttt{edd4826} (initial) through \texttt{ed625a6} (Module~\#10, 151 theorems).
+  \item Toolchain: Lean~4.29.0 + Mathlib pinned in \nolinkurl{experiments/00_lean_formalization/lean/lean-toolchain}; verified via \texttt{lake build} (3,297 jobs) and \texttt{\#print axioms}.
+  \item Commits \texttt{edd4826} (initial) through \texttt{a4253b0} (eleven modules).
 \end{itemize}

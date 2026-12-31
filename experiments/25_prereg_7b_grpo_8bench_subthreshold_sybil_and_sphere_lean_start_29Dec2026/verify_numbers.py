@@ -175,7 +175,10 @@ def check_csvs_and_jsons(checks: list[tuple[str, bool, str]]) -> None:
     app_tex = (PAPER_DIR / "appendix_proofs_and_results.tex").read_text()
     sec6_tex = (PAPER_DIR / "sec6_experiments.tex").read_text()
     rep_md = (EXP25_DIR / "RESULTS_8bench_subthreshold_sybil_and_sphere_lean.md").read_text()
-    checks.append(("qa:M1_25d_post_formalization_scope", "Study~25-D ($16$-panel sphere trust-ball verification, Fig.~\\ref{fig:decisive-sybil-jac}(C)) is a post-formalization" in app_tex, "25-D scoped accurately"))
+    checks.append(("qa:M1_25d_post_formalization_scope",
+                   "Study~25-D (Fig.~\\ref{fig:decisive-sybil-jac}C) is a post-formalization diagnostic." in app_tex
+                   and "trust-ball membership verified" not in app_tex
+                   and "A failed rate prediction" in app_tex, "25-D scoped accurately"))
     checks.append(("qa:M2_c2_exact_0113_1311", "\\|b\\|_2^2 = 0.113 < 1.311 = \\|D_0\\Sigma_E D_0\\|_2" in app_tex and "0.138" not in app_tex, "0.113 < 1.311 verified"))
     df_syb_sum = pd.read_csv(EXP25_RES / "exp25b_sybil_integer_summary.csv")
     em_b2_12 = float(df_syb_sum[(df_syb_sum["protocol"] == "B2_train_std_nonreused") & (df_syb_sum["method"] == "Factor-EM") & (df_syb_sum["F_a"] == 12)]["mean"].iloc[0])

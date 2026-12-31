@@ -82,17 +82,24 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Reference-free evaluation with large language model (LLM) judge ensembles promises scalable assessment without gold labels, yet lacks a unified theory connecting statistical convergence to semantic validity, judge redundancy, and shared-error floors.
-We study Total Variation Distance--Mutual Information (TVD-MI) critics and link linear peer contrasts to weighted spectral aggregation via an algebraic Gram identity (Stage-1 \texttt{RB-Spec}).
-Under independent critics, random-witness best-of-$K$ converges at $O_p(K^{-1/\beta})$, majority vote decays as $2e^{-2K\gamma_0^2}$, and split-sample cross-fitting eliminates evaluation selection bias with allocation $K^\star(B) \asymp (B/\log B)^{\beta/(\beta+2)}$.
-We then characterize four structural limits and remedies:
-(i)~unconditional prompt--response TVD-MI is blind to injective prompt copying ($\tvd = 1 - \sum_x P_X(x)^2$), whereas double-centering removes additive nuisance shifts and oriented semantic peer contrasts separate oracles, copiers, and inverters;
-(ii)~shared error induces $\mathrm{MSE}(K) = F + (\sigma^2 - F)/K$, capping effective panel size $K_{\mathrm{eff}}(K) \le \sigma^2/F$ in a way pairwise second moments alone cannot rule out;
-(iii)~under hierarchical family dependence with within-family residual correlation $\rho_f$, the population Gauss--Markov Best Linear Unbiased Estimator (BLUE) weights judges by $a_f / [\psi_f(1 + (K_f - 1)\rho_f)]$, strictly dominating oracle independent-residual and hard $1/K_f$ weights; motivated by this benchmark, we introduce unified damped Iterated Power-$p$ (\texttt{HBP-SRB}) and prove conditional $O(1/F)$ contraction, post-standardization unit-sphere contraction ($\kappa_{\mathbb{S}}<1$), and Kantorovich interior-$\rho_f$ variance ratios; and
-(iv)~convex family-balanced weighting incurs a deterministic alignment gap against a low-correlation elite minority.
-Across eight real multi-model benchmarks ($24$ regimes, $28{,}133$ items)---including the aligned non-tie \textsc{RewardBench~2} intersection ($K=174$ RMs, $14$ frontier 2025 generative LLMs, and retrospective $188$-judge error-correlation fusion), \textsc{RewardBench~v1} ($K=52$), \textsc{JudgeBench} ($33$ \textsc{GPT-4o}, $28$-gen-only, $5$ \textsc{Claude-3.5}), four \textsc{Pref-Sets} human benchmarks ($K=58$, $22{,}775$ pairs), and offline KL-reweighted RLHF curves---centered $K_{\mathrm{eff}}^{\mathrm{var}}$ saturates at $2.9$--$11.9$ ($3.00$ across all $188$).
-In length-residualized (\texttt{CR-}) space, \texttt{CR-HBP-SRB} ($0.727$ clean, $0.711$ flood) matches \texttt{CR-SML}/\texttt{CR-EM} within $0.08$~pp clean while gaining $+33.4$--$33.8$~pp on floods, and across a pre-registered eight-benchmark sub-threshold clone suite ($\rho_{\mathrm{clone}}\in\{0.85, 0.90, 0.95\}$: $0.648$--$0.693$, $+30.4$--$35.6$~pp, $p_{\mathrm{Holm}}=0.047$) resists correlated clones where near-duplicate guards and deduplicated EM collapse ($0.336$--$0.347$).
-One hundred fifty-one algebraic, variational, concentration, BLUE, and sphere-projected contraction theorems across ten modules are machine-checked in Lean~4 without placeholders.
+% Motivation: the number of judges can overstate independent evidence.
+A panel of language model judges can agree because its members share errors.
+On RewardBench~2, averaging $174$ reward models reduces centered error variance as much as averaging only $2.88$ independent judges of average variance.
+% Assumption: the common target needs a separate link to quality.
+We ask when adding judges improves reference-free evaluation and when the panel converges to the wrong target.
+% Approach: separate witness coverage, semantic orientation and family dependence.
+We derive scaling laws for Total Variation Distance--Mutual Information (TVD-MI) critics and exhibit a prompt copier that attains the maximal dependence score.
+Under a family covariance model, we derive optimal linear weights and approximate them by discounting judges with correlated residuals.
+% Evidence: disclose the baseline and failure regime together.
+% Provenance: Experiments 20/21 diversity tables, 25/results/exp25a_hypothesis_tests.json and exp25a_8bench_subthreshold_all.csv.
+Across eight benchmarks with $28{,}133$ items, we inject inverted copies of a judge at three target correlations from $0.85$ to $0.95$.
+Our estimator gains $30.4$--$35.6$ percentage points in macro accuracy over two near-duplicate defenses in six planned comparisons (Holm-adjusted $p=0.047$).
+The advantage depends on the attack and comparator.
+At correlation $0.85$, clustering residuals scores $68.6\%$ against our $64.8\%$.
+% Scope: the iteration and semantic validity answer different questions.
+% Provenance: Experiments 26 and 27, results/summary.json and results/entry.json.
+We prove a conditional convergence bound in Lean~4 and certify eventual convergence for four fixed JudgeBench panels using interval arithmetic.
+These guarantees concern numerical stability. Agreement with a gold target requires separate assumptions.
 \end{abstract}
 
 \input{sec1_intro}

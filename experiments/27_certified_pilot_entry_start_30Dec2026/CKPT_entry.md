@@ -1,6 +1,6 @@
 # Entry checkpoint · 12-30-2026
 Created: 12-30-2026 19:13 CST
-Last updated: 12-30-2026 19:16 CST
+Last updated: 12-30-2026 19:27 CST
 
 ## Goal
 Certify entry from the pilot into each local box.
@@ -17,3 +17,4 @@ None.
 ## Log
 12-30-2026 19:13 CST -- Entry procedure specified before interval propagation.
 12-30-2026 19:16 CST -- 62edf44 frozen, input hash checked against dbf9da5 after removing one leading zero, four entries verified.
+12-30-2026 19:27 CST -- Replay byte-identical. Figure 3 on page 8, Appendix C and technical report rebuilt.

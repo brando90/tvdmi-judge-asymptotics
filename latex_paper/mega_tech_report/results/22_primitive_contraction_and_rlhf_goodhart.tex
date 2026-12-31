@@ -5,7 +5,7 @@
 %% headline: 127 Lean thms (T10a/b/c); exact rho(J)<1 on 8/8 real benchmarks; HBP-SRB \#1 on all 4 real gold RB2 RLHF regimes (7,012 gens); 5-seed std <= 0.0012.
 
 \subsection*{Bottom line}
-Experiment~22 added \texttt{PrimitiveContraction.lean} (+15 theorems, 127 total: zero-first-order BLUE excess variance $O(1/F)$, primitive clone-invariant $L_{\mathrm{prim}}=C_{\mathrm{prim}}/F<1$, Kantorovich interior-$\rho_f$ ratio), computed exact $K\times K$ Stage-2 Jacobians ($\rho(J)\in[0.197,0.759]<1$, $\|J\|_2\in[0.210,0.852]<1$ on 8/8 real benchmarks), evaluated real gold-label RLHF KL-Goodhart curves on \textsc{RB2} ($7{,}012$ generations, zero RM proxy: \texttt{HBP-SRB} \#1 across all 4 regimes, $0.701$--$0.797$ vs.\ \texttt{SVD}/\texttt{EM} $0.185$--$0.312$), and confirmed 5-seed CV stability (std $\le 0.0012$).
+Experiment~22 added \nolinkurl{PrimitiveContraction.lean} (+15 theorems, 127 total: zero-first-order BLUE excess variance $O(1/F)$, primitive clone-invariant $L_{\mathrm{prim}}=C_{\mathrm{prim}}/F<1$, Kantorovich interior-$\rho_f$ ratio), computed exact $K\times K$ Stage-2 Jacobians ($\rho(J)\in[0.197,0.759]<1$, $\|J\|_2\in[0.210,0.852]<1$ on 8/8 real benchmarks), evaluated real gold-label RLHF KL-Goodhart curves on \textsc{RB2} ($7{,}012$ generations, zero RM proxy: \texttt{HBP-SRB} \#1 across all 4 regimes, $0.701$--$0.797$ vs.\ \texttt{SVD}/\texttt{EM} $0.185$--$0.312$), and confirmed 5-seed CV stability (std $\le 0.0012$).
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r@{}}
@@ -26,5 +26,5 @@ Exact $K\times K$ Stage-2 Jacobian (8/8 real suites) & $\rho(J)\in[0.197,0.759]$
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Harness: Python CPU (\texttt{run\_exp22\_suite.py}, \$0.00 spend); Lean~4.29.0 \texttt{PrimitiveContraction.lean} (127 total); Commit \texttt{e3c3951}; \texttt{RESULTS\_EXP22\_BESTPAPER\_12-25-2026.md}.
+  \item Harness: Python CPU (\nolinkurl{run_exp22_suite.py}, \$0.00 spend); Lean~4.29.0 \nolinkurl{PrimitiveContraction.lean} (127 total); Commit \texttt{e3c3951}; \nolinkurl{RESULTS_EXP22_BESTPAPER_12-25-2026.md}.
 \end{itemize}

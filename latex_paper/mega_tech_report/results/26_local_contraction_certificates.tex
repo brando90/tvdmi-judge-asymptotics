@@ -1,0 +1,26 @@
+%% title: Testing the five-step convergence rate and bounding the full update (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 19:12
+%% experiment: 26_local_contraction_certificates_start_30Dec2026
+%% headline: The five-step prediction fails on two of sixteen panels. Four local boxes certify a unique fixed point each.
+
+\subsection*{Why a decreasing trajectory was insufficient}
+A late Jacobian measures sensitivity near one iterate. Study~25-D used its spectral radius as the constant $L$ in a bound requiring control throughout the trajectory. We checked the resulting prediction $e_{t+5}\leq k^5 e_t$, where $k=(1+L)/(2-e_0^2)$, on both windows of each of eight clean and eight flooded panels. Distances are to the archived 120-step numerical reference. All trajectories decreased, yet two of the 32 predictions failed, both on the first window of flooded panels.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Panel & Predicted maximum & Observed distance & Excess \\ \midrule
+MT-Bench & 0.046930 & 0.056000 & 0.009070 \\
+OpenAI Summarize & 0.437040 & 0.533891 & 0.096851 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+The operator norm substitution also fails the strict rate or distance check on three panels. A separate Lean theorem gives $e_{\rm next}^2\leq (1-g+gL^2)e^2$ on the closed hemisphere $e^2\leq2$ when the proposal itself shrinks distance to the target by a factor $L<1$ at damping $0<g\leq1$. Neither pointwise proxy supplies that premise. Each fails this squared-distance check on four panels.
+
+\subsection*{What can be certified}
+We reconstructed the two JudgeBench panels and their fixed noisy copies from 38 public files. The four initial distances agree with the archive within $2.2\times10^{-15}$. For the guarded sixth-power update $D$, we use the stored rounded Gram matrices and pilot coefficients as exact inputs. On each box $c+P[-r,r]^K$, Arb interval arithmetic at 192 bits bounds the maximum absolute row sum of $P^{-1}D'P$ by $q<1$. The center defect $\|P^{-1}(D(c)-c)\|_\infty$ is below $(1-q)r$. Together these imply invariance and uniqueness of a fixed point inside the box. All four panels certify on a nine-radius grid. None of the four pilots starts inside. Experiment~27 tests reachability.
+
+\subsection*{Reproduction}
+The deterministic plan was frozen at \texttt{72e4cbf} before computation on previously studied inputs. See \texttt{dbf9da5} for all 36 box attempts and the archived predictions. The Lean theorem and boundary example are in \texttt{Hemisphere.lean}. The interval code is separate from the Lean proof. No sampling tests or new model calls. CPU cost in paid calls was \$0.00.\\
+\nolinkurl{experiments/26_local_contraction_certificates_start_30Dec2026/results.md}
