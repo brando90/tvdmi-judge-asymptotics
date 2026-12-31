@@ -89,7 +89,7 @@ Bench. & Regime ($K$) & CR-Unif & CR-SVD & CR-SML & CR-EM & CR-LW($\hat a$) & CR
   \label{fig:ablations}
 \end{figure}
 
-\begin{table}[ht!]
+\begin{table}[p]
 \centering
 \caption{\textbf{Runtime scaling ($K=174$), unified \texttt{HBP-SRB} ablations, $28$-generative-only \textsc{JudgeBench}, and $4$-suite Best-of-16 RLHF ($28{,}320$ generations, strictly held-out \texttt{UltraRM-13B}).}}
 \label{tab:app-ablations}
@@ -136,14 +136,14 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
 }
 \end{table}
 
-\begin{figure}[ht!]
+\begin{figure}[p]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_rlhf_goodhart_and_primitive_contraction.pdf}
   \caption{\textbf{Numerical fixed-$m$ Jacobian $O(1/F)$ scaling (Theorem T10b) and offline KL-reweighted RLHF curves.} \textbf{(A)} Synthetic fixed-$m$ Stage-2 Jacobian spectral radius $\rho(J)$ decays as $O(1/F)$ ($0.592 \to 0.043$ for $M=1$) and stays $\le 0.295 < 1$ under $50\times$ noisy clones ($\rho=0.6$), though $M=50$ exhibits a finite-$F$ rise ($0.029\to 0.295$) before the asymptotic $O(1/F)$ regime. \textbf{(B)} Offline Boltzmann KL-reweighted curve on reference-labeled \textsc{RB2 PolarityFlood} ($7{,}012$ gens, zero RM proxy): \texttt{HBP-SRB} climbs monotonically to $0.710$ while \texttt{SVD}/\texttt{Factor-EM} plunge to $0.185$--$0.194$. \textbf{(C)} Strictly held-out \textsc{AlpacaEval / Tulu-13B} offline KL-reweighted curve ($12{,}880$ gens, Cost-Clone Flood $K=20$): \texttt{SRB-Spec} ($+0.450\,z$) and \texttt{HBP-SRB} ($+0.413\,z$) stay high while \texttt{SVD}/\texttt{EM} plunge to $-0.180\,z$. Raw $5$-seed \texttt{HBP-SRB} CV (\texttt{42--46}) std is $\le 0.0012$ (\texttt{HC-Bal} up to $0.0028$); on DPO-aligned \textsc{Zephyr-7B} and small-$N$ \textsc{MT-Bench} ($K=5$, Table~\ref{tab:app-ablations}), \texttt{HC-Bal} leads on \textsc{MT-Bench} while misaligned older RMs degrade spectral methods on \textsc{AlpacaEval / Zephyr-7B}, reinforcing Theorem~\ref{thm:diversity-law}'s anchor warning.}
   \label{fig:rlhf-goodhart}
 \end{figure}
 
-\begin{table}[ht!]
+\begin{table}[p]
 \centering
 \caption{\textbf{Pre-Registered All-8-Benchmark \texttt{CR-} Sub-Threshold Clone \& \texttt{CR-Block-ICC BLUE} Suite ($28{,}133$ items, Exp~25-A) and Zero-Shot OOD Transfer (Exp~23).} Left: 8-benchmark macro 5-fold \texttt{CR-} CV accuracy (\texttt{Nat.\ Skew} matches Table~\ref{tab:app-cr-parity}'s \textsc{Pythia} tie-break; across $\rho\in\{0.95,0.90,0.85\}$, guard-free \texttt{CR-HBP-SRB ($p=6$)} beats \texttt{CR-Guard-Only SVD} and \texttt{CR-Dedup+EM} by $+30.4$ to $+35.6$~pp with 8-bench cluster 95\% CIs inside $[+15.5, +49.6]$~pp, stratified macro CIs inside $[+28.2, +37.5]$~pp, $p_{\mathrm{Holm}}=0.0469$, and beats \texttt{CR-Pilot Only} on Clean by $+2.09$~pp $[+0.62,+3.52]$ cluster CI; on the 4-suite \textsc{Pref-Sets} subset [$22{,}775$ pairs, Exp~24], \texttt{no-guard $p=6$} achieves $0.7025$ clean and $0.6730/0.6843/0.7162$ at $\rho=0.95/0.85/0.75$). Right: zero-shot OOD Clean / Flood transfer.}
 \label{tab:app-exp24-decisive}
@@ -169,13 +169,16 @@ AdvFlood ($K=56$) & 0.317/0.314 & 0.229/0.237 & 0.229/0.240 & 0.234/0.283 & 0.70
 }
 \end{table}
 
+\clearpage
 \section{Audit \& Pre-Registration Disclosures: Eigengap Sign Boundary, Withdrawn GPT-2 GRPO, and Sphere Contraction}
 \label{app:exp24}
 
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item \textbf{Scope of preregistration.}
 We froze the designs of Studies~25-A and 25-B before running their full grids on previously studied data.
-We used up to $12$ distinct families, fewer when unavailable, and evaluated $11$ attack levels plus clean and skewed panels ($13$ regimes).
+The plan specified up to $12$ families but overstated the available count on \textsc{JudgeBench} GPT-4o ($8$).
+We used $12$ on the other six large panels, so the $24$ copies made up two thirds of those panels, below the stated $70\%$.
+The grid contained $11$ attack levels plus clean and skewed panels ($13$ regimes).
 Study~25-C remains unrun.
 Study~25-D (Fig.~\ref{fig:decisive-sybil-jac}C) is a post-formalization diagnostic.
 Experiments~26 and 27 each froze a deterministic procedure before execution, after the earlier evidence was known.
@@ -193,7 +196,9 @@ The interval computations below rely on the implementation and the Arb arithmeti
 % 26/results/windows.csv, inputs.json and boxes.csv, 27/results/entry.json and trajectory.csv.
 \textbf{A failed rate prediction.}
 For eight clean panels and their noisy inversions, we measured unit-vector distance to the sign-aligned numerical output at step $120$.
-The undamped Jacobian's spectral radius at that output describes a local linearization.
+All trajectories are nonincreasing over ten steps up to the recorded tolerance $10^{-10}$.
+We estimate the undamped proposal Jacobian in an orthonormal score-space basis by central differences of step $10^{-6}$ at that output.
+Its spectral radius describes a local linearization.
 It need not bound even the operator norm there, much less changes along a trajectory.
 Substituting this radius for $L$ and $e_0$ for $e_{\max}$ in the older $\kappa$ above predicts $e_{t+5}\le\kappa^5e_t$ for $t=0,5$.
 Of $32$ windows, two exceed the prediction by more than $10^{-8}$.
@@ -242,7 +247,6 @@ This proves eventual convergence from these four fixed inputs in real arithmetic
 It does not certify the floating-point execution, the accuracy of the five-step estimator or other panels.
 The box dimensions depend on the basis, so entry times are specific to the chosen enclosures.
 
-\clearpage
 \section{Controlled Verification, \textsc{SummEval}, \textsc{MT-Bench} Heuristic Stress Test, and Rank-$r$ DK}
 \label{app:exp12-15}
 

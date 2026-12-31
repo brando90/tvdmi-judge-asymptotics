@@ -17,3 +17,5 @@ The [runner](run_exp25_qwen7b_grpo.py) sets the neutral penalty 1.0 on every pat
 | Training and evaluation | 3 seeds, 7 policies, 200 held-out prompts | 0 of 21 evaluations and 0 of 4,200 outcomes | Skip | No GPU launch |
 
 On an eligible, preflighted host use the corrected runner once per seed (42, 137, 2026) with the same fresh output directory and the approved policy and auxiliary caches. Run with --aggregate-only only after all three receipts exist. This is a sentiment classifier proxy. It cannot establish human preference or general alignment.
+
+**Inference limit.** The 200-prompt signed-rank tests and prompt bootstrap intervals condition on the three fitted policies per arm. The design does not estimate the distribution of outcomes over fresh training seeds. Report all three seed differences and their spread alongside prompt-level uncertainty. Three positive seeds alone cannot establish significance.

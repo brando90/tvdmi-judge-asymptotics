@@ -89,7 +89,7 @@ independent of total panel size $K - K_f$.
 \leavevmode
 \begin{enumerate}[leftmargin=*,itemsep=0.5pt,topsep=1pt]
 \item \textbf{Conditional $(a, m_{\mathrm{eff}})$ $O(1/F)$ \& unit-sphere projected contraction (T10b, T11, T12b):} Under the 1-factor + block-residual model with $|a_k|\le 1$, $|r_k|\le B_r$, trust-region bounds $S\ge c_S F>0$, $N^2\le c_N F$, and $m_j = c_j K_f$ ($c_j \ge c_{\mathrm{lo}} > 0$), joint perturbations obey $|\Phi_a(a,m)_k - \Phi_a(a',m')_k| \le (C_{aa}/F)\delta_a + (C_{am}/F)\delta_m$. Under postulated $|R_k - R'_k|\le L_R\delta_a$ and local (or $O(1/F)$ cross-family) leakage, $\delta_m \le L_m \delta_a$ ($L_m = pL_R = O(1)$; global unthresholded panels carry $K/K_f$), giving $L_{\mathrm{coupled}} = (C_{aa} + C_{am} L_m)/F < 1$ for $F > C_{aa} + C_{am} L_m$ ($L_{\mathrm{prim}} = C_{aa}/F$ at $L_m=0$), $2\times 2$ product contraction, and noisy convergence. The following geometric step requires a separate bound on the unit proposal $\Phi(z)$.
-For unit target $z^\star$, let $e=\|z-z^\star\|_2\le\sqrt{2}$.
+For unit $z,z^\star$, let $e=\|z-z^\star\|_2\le\sqrt{2}$.
 If $\|\Phi(z)-z^\star\|_2\le Le$ with $0\le L<1$ and $0<\gamma\le1$, normalizing $(1-\gamma)z+\gamma\Phi(z)$ gives
 \[
  e_{\rm next}^2\le(1-\gamma+\gamma L^2)e^2.
@@ -106,7 +106,7 @@ Thus the closed hemisphere is invariant and the errors decrease geometrically if
 \begin{algorithmic}[1]
 \STATE {\bfseries Input:} Centered training scores $C_{\mathrm{tr}} \in \R^{n \times K}$, optional covariates $X_{\mathrm{tr}}$, universal defaults $p=6$, $\tau_0=0.10$, $\alpha=0.75$, $\gamma=0.5$, $T=5$.
 \STATE \emph{(Optional \texttt{CR-HBP-SRB}):} Regress $C_{\mathrm{tr}}$ on $[1, X_{\mathrm{tr}}]$ via OLS and replace $C_{\mathrm{tr}} \leftarrow C_{\mathrm{tr}} - \widehat{C}_{\mathrm{tr}}$ (apply same $\hat\beta$ to $C_{\mathrm{te}}$).
-\STATE Standardize $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute $\widehat{R}_0$ and collinearity guard $g_j = \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\}$.
+\STATE Standardize $\widetilde{C} = (C_{\mathrm{tr}} - \hat\mu) / \hat\sigma$; compute $\widehat{R}_0$ and collinearity guard $g_j = \sum_{j'}\mathbf{1}\{|\widehat{R}_{0,jj'}|>0.985\}$. Set $g_j=1$ in the guard-free variant.
 \STATE \textbf{Stage 1 (Redundancy-balanced pilot):} $m_{0,j} = \max(1, \sum_{j'}|\widehat{R}_{0,jj'}|^p)$, $d_{0,j} = m_{0,j}^{-1/2}$; $v_0 = \mathrm{SVD}_1(\widetilde{C} D_0) \odot d_0$, oriented by $\mathrm{sign}(\sum_j v_{0,j})$; $z^{(0)} = \mathrm{std}(\widetilde{C} v_0)$, $\hat a = \mathrm{clip}(\frac{1}{n}\widetilde{C}^\top z^{(0)}, -0.95, 0.95)$.
 \STATE \textbf{Stage 2 (Iterated Power-$p$ Block-Precision refinement):} For $t = 1,\dots,T$:
 \STATE \quad Residualize $E = \widetilde{C} - z^{(t-1)}\hat a^\top$, form $\widehat{R}_{\mathrm{res}}$, and set $\widehat{m}_{\mathrm{eff},j} = \max\big(1, \sum_{j'}|\widehat{R}_{\mathrm{res},jj'}|^p, g_j\big)$.

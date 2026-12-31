@@ -7,7 +7,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage{hyperref}
+\usepackage[hyperfootnotes=false]{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
 % Toggle between anonymous ICML 2027 submission (main.pdf, no-supp)
@@ -57,7 +57,7 @@
 \begin{document}
 
 \twocolumn[
-\icmltitle{Asymptotic Consistency of Reference-Free Evaluation \\ with TVD-MI Judge Ensembles}
+\icmltitle{Asymptotic Consistency of Reference-Free Evaluation\texorpdfstring{\\}{ }with TVD-MI Judge Ensembles}
 
 \ifsupplementary
 \begin{icmlauthorlist}
@@ -99,7 +99,7 @@ At correlation $0.85$, clustering residuals scores $68.6\%$ against our $64.8\%$
 % Scope: the iteration and semantic validity answer different questions.
 % Provenance: Experiments 26 and 27, results/summary.json and results/entry.json.
 We prove a conditional convergence bound in Lean~4 and certify eventual convergence for four fixed JudgeBench panels using interval arithmetic.
-These guarantees concern numerical stability. Agreement with a gold target requires separate assumptions.
+The certificates apply to fixed inputs in real arithmetic. Agreement with a gold target requires separate assumptions.
 \end{abstract}
 
 \input{sec1_intro}

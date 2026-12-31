@@ -1,0 +1,27 @@
+{
+  "project": "experiments/00_lean_formalization/lean",
+  "file": "TvdmiJudge/Hemisphere.lean",
+  "declarations": [
+    "TvdmiJudge.hemisphere_damped_step",
+    "TvdmiJudge.hemisphere_boundary_witness"
+  ],
+  "toolchain_pin": "leanprover/lean4:v4.29.0",
+  "outcome": "passed",
+  "problems": [],
+  "command": "lake env lean TvdmiJudge/Hemisphere.lean  (copy with #print axioms appended)",
+  "lean_version": "Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)",
+  "exit_code": 0,
+  "output_tail": "<<<PROOFCHECK-REPORT>>>\n'TvdmiJudge.hemisphere_damped_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TvdmiJudge.hemisphere_boundary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "axioms": {
+    "TvdmiJudge.hemisphere_damped_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TvdmiJudge.hemisphere_boundary_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

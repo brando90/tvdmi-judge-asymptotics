@@ -1,6 +1,6 @@
 # Experiment 25 Detailed Report: All-8-Benchmark Sub-Threshold Clone & `CR-Block-ICC BLUE` Evaluation, Exact Integer Sybil Grid, and Lean 4 Sphere-Projected Contraction (`12-29-2026`)
 
-> **Correction · 12-30-2026.** All 16 trajectories decrease. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
+> **Correction · 12-30-2026.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) remains unrun. Its corrected runner has only CPU checks. This supersedes the earlier trust region and runner claims.
 
 - **Repository:** `https://github.com/brando90/tvdmi-judge-asymptotics`
 - **Experiment Folder:** `experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026`
@@ -13,7 +13,7 @@
 Pre-registered Wave-2 evaluation across all **8 real multi-model benchmarks (`N = 28,133` items)** and **Lean 4.29.0 Module #10 (`SphereContractionAndSign.lean`, `+12` theorems $\rightarrow$ `151` total across `10` modules, `0 sorry`)** settles three critical theoretical and empirical questions left open after Experiment 24:
 1. **All-8-benchmark sub-threshold clone resistance (`H25-A1` `6/6` confirmed, $p_{\mathrm{Holm}} = 0.046875 \le 0.05$ across `8` benchmarks; 28,133-item paired Wilcoxon $p \le 8.5\times 10^{-267}$):** Extending Exp 24's 4-suite `Pref-Sets` test to all 8 ecosystems (`RewardBench 2`, `RewardBench v1`, `JudgeBench GPT-4o`, `JudgeBench Claude-3.5`, `MT-Bench Real Human`, `Anthropic HH-RLHF`, `OpenAI Summarize`, `Stanford SHP`) confirms that `0.985` near-duplicate guards (`CR-Guard-Only SVD` and `CR-Dedup(0.985)+EM`) collapse across $\rho_{\mathrm{clone}} \in \{0.95, 0.90, 0.85\}$ (`0.3360–0.3469` macro), whereas **guard-free `CR-HBP-SRB (no guard, p=6)` holds `0.6935 / 0.6859 / 0.6484` (`+30.37` to `+35.57` pp macro gain, `8/8` benchmark wins on all 6 comparisons)**, beats Stage-1 `CR-Pilot Only` on clean panels by **`+2.09` pp macro (`[+0.62, +3.52]` cluster CI; `+1.98` pp pooled `[+1.65, +2.29]`, $p = 2.75\times 10^{-34}`)**, and beats discrete clustering `CR-Block-ICC BLUE` on clean panels by **`+1.31` pp (`0.7273` vs. `0.7143`, $p = 0.0234$)**. At $\rho_{\mathrm{clone}} = 0.75$ ($24$ clones vs. $K_h \le 12$ honest families), all 8 Study 25-A panels degrade under $p=6$ (`0.3699` macro vs. `0.5592` for smoother $p=4$ and `0.7021` for oracle `True-Family BLUE`, whereas retaining all $K_h = 20$ honest `Pref-Sets` families in Exp 24 holds `0.7162`), tightening the cross-benchmark operational boundary.
 2. **Exact 12-integer Sybil transition (`RewardBench 2`, $F_h = 11$, $F_a \in \{1..12\} \times 5$ seeds):** Pinpoints the previously untested `(8, 12]` transition under Exp 23's grid (Protocol B1) to **`F_a* = 10`** (`0.7077 ± 0.0035` at $F_a=9 \rightarrow 0.3881 ± 0.1185$ at $F_a=10 \rightarrow 0.0478 ± 0.0017$ at $F_a=11$), and under train-fold-standardized non-reused adversarial latents (Protocol B2, closing Codex `M9`) to **`F_a* = 7`** (`0.7002 ± 0.0015` at $F_a=6 \rightarrow 0.0461 ± 0.0018$ at $F_a=7$), empirically demonstrating Theorem T4's *loading-strength-weighted* family threshold ($F_h a_h/c_{\mathrm{hi}} > F_a a_a/c_{\mathrm{lo}}$).
-3. **Machine-checked post-standardization unit-sphere contraction (`C4`) & spectral eigengap sign orientation (`C1–C2`), verified on `16/16` real panels:** `SphereContractionAndSign.lean` proves that re-standardization $u \mapsto u/\|u\|_2$ on $\mathbb{S}^{N-1}$ preserves strict geometric contraction $\kappa_{\mathbb{S}} = \frac{1-\gamma(1-L)}{1-e_{\max}^2/2} < 1$ on the forward-invariant trust ball $\|z - z^\star\|_2 \le e_{\max} < \sqrt{2\gamma(1-L)}$, and **`16/16` (`100%`) real panels (`8` Clean + `8` `Flood rho=0.90`)** satisfy $e_0 < \sqrt{2\gamma(1 - \rho(J_{\mathrm{col}}))}$ and contract strictly monotonically across `10` steps.
+3. **Conditional sphere contraction and spectral sign.** Lean checks a geometric implication. The 16 pointwise numerical diagnostics do not supply its uniform hypothesis.
 
 ---
 
@@ -55,11 +55,11 @@ Pre-registered Wave-2 evaluation across all **8 real multi-model benchmarks (`N 
 
 ---
 
-## 3. Study 25-D: 16-Panel Empirical Verification of Lean 4 `SphereContractionAndSign.lean`
+## 3. Study 25-D numerical diagnostics
 
 Across all `16` real panels (`8` Clean + `8` `Flood rho=0.90` in `results/exp25d_sphere_trustball_and_sign_16panels.csv`):
-- **Lean 4 Trust-Ball Membership (`16/16 = 100%`):** Initial Stage-1 pilot error $e_0 = \|z^{(0)} - z^\star\|_2$ satisfies $e_0 < \sqrt{2\gamma(1 - \rho(J_{\mathrm{col}}))}$ on every clean panel ($e_0 \in [0.0856, 0.5525]$ vs. radius $[0.5055, 0.8428]$) and every $\rho=0.90$ flooded panel ($e_0 \in [0.1570, 0.8977]$ vs. radius $[0.2778, 0.9829]$).
-- **Monotone Unit-Sphere Contraction (`16/16 = 100%`):** Post-standardization chordal error $\|z^{(t)} - z^\star\|_2$ decreases strictly monotonically across $t = 0, \dots, 10$ on all `16/16` panels (reaching $e_{10} \in [0.0005, 0.0426]$ on Clean and $[0.0005, 0.1801]$ on `Flood rho=0.90`).
+- **Pointwise proxy (16/16).** Initial distances pass the radius comparison using the late spectral radius. Experiment 26 finds that the corresponding rate fails on two panels.
+- **Recorded monotonicity (16/16).** Distances to the numerical step-120 reference are nonincreasing through ten updates within tolerance 10⁻¹⁰.
 - **Balanced Signal-to-Residual Spectral Ratio:** $\|b\|_2^2 / \|D_0 \Sigma_E D_0\|_2 > 1$ holds on `15/16` panels (`1.08–5.60x`; only `OpenAI Summarize Flood rho=0.90` dips to `0.84x`).
 
 ---
