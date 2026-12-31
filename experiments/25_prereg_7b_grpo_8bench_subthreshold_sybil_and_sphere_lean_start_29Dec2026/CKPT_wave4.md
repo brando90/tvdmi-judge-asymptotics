@@ -2,6 +2,10 @@
 
 **Doc link:** <https://github.com/brando90/tvdmi-judge-asymptotics/blob/main/experiments/25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026/CKPT_wave4.md>
 
+## Training update · 12-31-2026 15:14 CST
+
+At 15:11 CST, mercury2 started supervisor 2925573 and seed workers 2926324, 2926325 and 2926326 from [01798c9](https://github.com/brando90/tvdmi-judge-asymptotics/commit/01798c9). The driver SHA-256 is `31ae86242caa2dec1c602608c379e13a5b049f043de59d62ebc181315a139496`. The recovery wrapper redirects output and records each exit code. Each seed passed calibration and the first ten optimizer steps. Memory was about 9 to 12 GiB per GPU in training. The first attempt stopped before the first optimizer step. No completed seed from that attempt was discarded or combined with this run. The analysis still requires exactly 4,200 distinct seed-policy-prompt rows.
+
 ## Study 25-C recovery · 12-31-2026 15:10 CST
 
 The 15:04 CST run passed calibration for all three seeds. All failed on the first gradient forward pass in sequence scoring with CUDA out of memory before an optimizer update. No complete seed files exist. Original logs and the stopped supervisor remain under out/ and coord-1231/. No hypothesis tests ran.
