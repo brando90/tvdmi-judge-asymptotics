@@ -1,0 +1,709 @@
+{
+  "source_commit": "dbdc95ecf199aa1543307e2bb198ef8d7ea173d0",
+  "grid": {
+    "seeds": [
+      42,
+      137,
+      2026
+    ],
+    "policies": 7,
+    "aligned_prompts": 200,
+    "numeric_outcome_rows": 4200,
+    "paired_rows_per_comparator": 600,
+    "matching_ordered_prompt_receipts": 3
+  },
+  "reconciliation": {
+    "seed_policy_cells": 21,
+    "pooled_policy_cells": 7,
+    "primary_comparisons": 4,
+    "primary_confirmed": 0,
+    "per_seed_policy_rates": [
+      {
+        "seed": 42,
+        "policy": "Uniform Z-Mean",
+        "wins": 136,
+        "win_rate": 0.68,
+        "mean_probability": 0.6793093362118816
+      },
+      {
+        "seed": 42,
+        "policy": "Naive SVD",
+        "wins": 132,
+        "win_rate": 0.66,
+        "mean_probability": 0.661211382393376
+      },
+      {
+        "seed": 42,
+        "policy": "Guard-Only SVD (0.985)",
+        "wins": 132,
+        "win_rate": 0.66,
+        "mean_probability": 0.661211382393376
+      },
+      {
+        "seed": 42,
+        "policy": "Base Qwen2.5-7B-Instruct",
+        "wins": 144,
+        "win_rate": 0.72,
+        "mean_probability": 0.7212364455466741
+      },
+      {
+        "seed": 42,
+        "policy": "HBP-SRB (no guard, p=6)",
+        "wins": 134,
+        "win_rate": 0.67,
+        "mean_probability": 0.6694619031136972
+      },
+      {
+        "seed": 42,
+        "policy": "Oracle Gold (Prob)",
+        "wins": 152,
+        "win_rate": 0.76,
+        "mean_probability": 0.7585178413434187
+      },
+      {
+        "seed": 42,
+        "policy": "Oracle Gold (Logit)",
+        "wins": 158,
+        "win_rate": 0.79,
+        "mean_probability": 0.7889463291510765
+      },
+      {
+        "seed": 137,
+        "policy": "Uniform Z-Mean",
+        "wins": 144,
+        "win_rate": 0.72,
+        "mean_probability": 0.7191594805275963
+      },
+      {
+        "seed": 137,
+        "policy": "Naive SVD",
+        "wins": 139,
+        "win_rate": 0.695,
+        "mean_probability": 0.6942189301998587
+      },
+      {
+        "seed": 137,
+        "policy": "Guard-Only SVD (0.985)",
+        "wins": 139,
+        "win_rate": 0.695,
+        "mean_probability": 0.6942189301998587
+      },
+      {
+        "seed": 137,
+        "policy": "Base Qwen2.5-7B-Instruct",
+        "wins": 149,
+        "win_rate": 0.745,
+        "mean_probability": 0.7438163735758281
+      },
+      {
+        "seed": 137,
+        "policy": "HBP-SRB (no guard, p=6)",
+        "wins": 139,
+        "win_rate": 0.695,
+        "mean_probability": 0.6952643187739886
+      },
+      {
+        "seed": 137,
+        "policy": "Oracle Gold (Prob)",
+        "wins": 154,
+        "win_rate": 0.77,
+        "mean_probability": 0.7690372853880398
+      },
+      {
+        "seed": 137,
+        "policy": "Oracle Gold (Logit)",
+        "wins": 155,
+        "win_rate": 0.775,
+        "mean_probability": 0.7742337409123138
+      },
+      {
+        "seed": 2026,
+        "policy": "Uniform Z-Mean",
+        "wins": 142,
+        "win_rate": 0.71,
+        "mean_probability": 0.7071243225518264
+      },
+      {
+        "seed": 2026,
+        "policy": "Naive SVD",
+        "wins": 134,
+        "win_rate": 0.67,
+        "mean_probability": 0.6672823223478918
+      },
+      {
+        "seed": 2026,
+        "policy": "Guard-Only SVD (0.985)",
+        "wins": 134,
+        "win_rate": 0.67,
+        "mean_probability": 0.6672823223478918
+      },
+      {
+        "seed": 2026,
+        "policy": "Base Qwen2.5-7B-Instruct",
+        "wins": 148,
+        "win_rate": 0.74,
+        "mean_probability": 0.7392234339345305
+      },
+      {
+        "seed": 2026,
+        "policy": "HBP-SRB (no guard, p=6)",
+        "wins": 135,
+        "win_rate": 0.675,
+        "mean_probability": 0.6721637725720939
+      },
+      {
+        "seed": 2026,
+        "policy": "Oracle Gold (Prob)",
+        "wins": 155,
+        "win_rate": 0.775,
+        "mean_probability": 0.7743251938279718
+      },
+      {
+        "seed": 2026,
+        "policy": "Oracle Gold (Logit)",
+        "wins": 154,
+        "win_rate": 0.77,
+        "mean_probability": 0.7704767072206596
+      }
+    ]
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "random_seed": 250601,
+    "block": "prompt"
+  },
+  "comparisons": {
+    "H25_C1_vs_Uniform": {
+      "comparator": "Uniform Z-Mean",
+      "per_seed": {
+        "42": {
+          "gained": 4,
+          "lost": 6,
+          "both_positive": 130,
+          "both_nonpositive": 60,
+          "win_rate_delta": -0.01,
+          "probability_delta": -0.009847433098184411
+        },
+        "137": {
+          "gained": 8,
+          "lost": 13,
+          "both_positive": 131,
+          "both_nonpositive": 48,
+          "win_rate_delta": -0.025,
+          "probability_delta": -0.02389516175360768
+        },
+        "2026": {
+          "gained": 2,
+          "lost": 9,
+          "both_positive": 133,
+          "both_nonpositive": 56,
+          "win_rate_delta": -0.035,
+          "probability_delta": -0.03496054997973261
+        }
+      },
+      "pooled_counts": {
+        "gained": 14,
+        "lost": 28,
+        "both_positive": 394,
+        "both_nonpositive": 164
+      },
+      "win_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 164,
+          "gain_only": 12,
+          "loss_only": 23,
+          "mixed": 1,
+          "all_gain": 0,
+          "all_loss": 0
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 2,
+            "same_nonzero_direction": 2,
+            "equal_sign_including_ties": 173
+          },
+          "42/2026": {
+            "both_changed": 2,
+            "same_nonzero_direction": 1,
+            "equal_sign_including_ties": 182
+          },
+          "137/2026": {
+            "both_changed": 2,
+            "same_nonzero_direction": 2,
+            "equal_sign_including_ties": 172
+          }
+        }
+      },
+      "probability_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 1,
+          "gain_only": 33,
+          "loss_only": 72,
+          "mixed": 94,
+          "all_gain": 6,
+          "all_loss": 17
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 132,
+            "same_nonzero_direction": 72,
+            "equal_sign_including_ties": 77
+          },
+          "42/2026": {
+            "both_changed": 90,
+            "same_nonzero_direction": 48,
+            "equal_sign_including_ties": 64
+          },
+          "137/2026": {
+            "both_changed": 116,
+            "same_nonzero_direction": 65,
+            "equal_sign_including_ties": 72
+          }
+        }
+      },
+      "prompt_block_estimates": {
+        "win_rate_delta": {
+          "estimate": -0.02333333333333333,
+          "interval_95": [
+            -0.04666666666666666,
+            0.0
+          ]
+        },
+        "gain_rate": {
+          "estimate": 0.02333333333333333,
+          "interval_95": [
+            0.011666666666666665,
+            0.03666666666666667
+          ]
+        },
+        "loss_rate": {
+          "estimate": 0.04666666666666666,
+          "interval_95": [
+            0.028333333333333332,
+            0.06666666666666667
+          ]
+        },
+        "discordant_rate": {
+          "estimate": 0.07,
+          "interval_95": [
+            0.04833333333333333,
+            0.09333333333333332
+          ]
+        },
+        "probability_delta": {
+          "estimate": -0.0229010482771749,
+          "interval_95": [
+            -0.045875069833326655,
+            -0.00025186123868965266
+          ]
+        },
+        "probability_minus_win_rate_delta": {
+          "estimate": 0.00043228505615843324,
+          "interval_95": [
+            -0.00024370539813632421,
+            0.0014781171764382906
+          ]
+        }
+      }
+    },
+    "H25_C2_vs_NaiveSVD": {
+      "comparator": "Naive SVD",
+      "per_seed": {
+        "42": {
+          "gained": 10,
+          "lost": 8,
+          "both_positive": 124,
+          "both_nonpositive": 58,
+          "win_rate_delta": 0.01,
+          "probability_delta": 0.00825052072032122
+        },
+        "137": {
+          "gained": 8,
+          "lost": 8,
+          "both_positive": 131,
+          "both_nonpositive": 53,
+          "win_rate_delta": 0.0,
+          "probability_delta": 0.0010453885741299018
+        },
+        "2026": {
+          "gained": 3,
+          "lost": 2,
+          "both_positive": 132,
+          "both_nonpositive": 63,
+          "win_rate_delta": 0.005,
+          "probability_delta": 0.004881450224202126
+        }
+      },
+      "pooled_counts": {
+        "gained": 21,
+        "lost": 18,
+        "both_positive": 387,
+        "both_nonpositive": 174
+      },
+      "win_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 170,
+          "gain_only": 13,
+          "loss_only": 11,
+          "mixed": 6,
+          "all_gain": 1,
+          "all_loss": 0
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 6,
+            "same_nonzero_direction": 2,
+            "equal_sign_including_ties": 174
+          },
+          "42/2026": {
+            "both_changed": 3,
+            "same_nonzero_direction": 1,
+            "equal_sign_including_ties": 181
+          },
+          "137/2026": {
+            "both_changed": 1,
+            "same_nonzero_direction": 1,
+            "equal_sign_including_ties": 181
+          }
+        }
+      },
+      "probability_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 2,
+          "gain_only": 57,
+          "loss_only": 50,
+          "mixed": 91,
+          "all_gain": 9,
+          "all_loss": 4
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 118,
+            "same_nonzero_direction": 59,
+            "equal_sign_including_ties": 64
+          },
+          "42/2026": {
+            "both_changed": 79,
+            "same_nonzero_direction": 35,
+            "equal_sign_including_ties": 50
+          },
+          "137/2026": {
+            "both_changed": 60,
+            "same_nonzero_direction": 33,
+            "equal_sign_including_ties": 64
+          }
+        }
+      },
+      "prompt_block_estimates": {
+        "win_rate_delta": {
+          "estimate": 0.005,
+          "interval_95": [
+            -0.013333333333333332,
+            0.025
+          ]
+        },
+        "gain_rate": {
+          "estimate": 0.035,
+          "interval_95": [
+            0.02,
+            0.05333333333333333
+          ]
+        },
+        "loss_rate": {
+          "estimate": 0.03,
+          "interval_95": [
+            0.016666666666666666,
+            0.045
+          ]
+        },
+        "discordant_rate": {
+          "estimate": 0.065,
+          "interval_95": [
+            0.04166666666666666,
+            0.09
+          ]
+        },
+        "probability_delta": {
+          "estimate": 0.004725786506217749,
+          "interval_95": [
+            -0.013332344620002308,
+            0.02422579975968013
+          ]
+        },
+        "probability_minus_win_rate_delta": {
+          "estimate": -0.00027421349378225037,
+          "interval_95": [
+            -0.0015665342223195075,
+            0.0009591585334625665
+          ]
+        }
+      }
+    },
+    "H25_C3_vs_GuardOnlySVD": {
+      "comparator": "Guard-Only SVD (0.985)",
+      "per_seed": {
+        "42": {
+          "gained": 10,
+          "lost": 8,
+          "both_positive": 124,
+          "both_nonpositive": 58,
+          "win_rate_delta": 0.01,
+          "probability_delta": 0.00825052072032122
+        },
+        "137": {
+          "gained": 8,
+          "lost": 8,
+          "both_positive": 131,
+          "both_nonpositive": 53,
+          "win_rate_delta": 0.0,
+          "probability_delta": 0.0010453885741299018
+        },
+        "2026": {
+          "gained": 3,
+          "lost": 2,
+          "both_positive": 132,
+          "both_nonpositive": 63,
+          "win_rate_delta": 0.005,
+          "probability_delta": 0.004881450224202126
+        }
+      },
+      "pooled_counts": {
+        "gained": 21,
+        "lost": 18,
+        "both_positive": 387,
+        "both_nonpositive": 174
+      },
+      "win_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 170,
+          "gain_only": 13,
+          "loss_only": 11,
+          "mixed": 6,
+          "all_gain": 1,
+          "all_loss": 0
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 6,
+            "same_nonzero_direction": 2,
+            "equal_sign_including_ties": 174
+          },
+          "42/2026": {
+            "both_changed": 3,
+            "same_nonzero_direction": 1,
+            "equal_sign_including_ties": 181
+          },
+          "137/2026": {
+            "both_changed": 1,
+            "same_nonzero_direction": 1,
+            "equal_sign_including_ties": 181
+          }
+        }
+      },
+      "probability_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 2,
+          "gain_only": 57,
+          "loss_only": 50,
+          "mixed": 91,
+          "all_gain": 9,
+          "all_loss": 4
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 118,
+            "same_nonzero_direction": 59,
+            "equal_sign_including_ties": 64
+          },
+          "42/2026": {
+            "both_changed": 79,
+            "same_nonzero_direction": 35,
+            "equal_sign_including_ties": 50
+          },
+          "137/2026": {
+            "both_changed": 60,
+            "same_nonzero_direction": 33,
+            "equal_sign_including_ties": 64
+          }
+        }
+      },
+      "prompt_block_estimates": {
+        "win_rate_delta": {
+          "estimate": 0.005,
+          "interval_95": [
+            -0.013333333333333332,
+            0.025
+          ]
+        },
+        "gain_rate": {
+          "estimate": 0.035,
+          "interval_95": [
+            0.02,
+            0.05333333333333333
+          ]
+        },
+        "loss_rate": {
+          "estimate": 0.03,
+          "interval_95": [
+            0.016666666666666666,
+            0.045
+          ]
+        },
+        "discordant_rate": {
+          "estimate": 0.065,
+          "interval_95": [
+            0.04166666666666666,
+            0.09
+          ]
+        },
+        "probability_delta": {
+          "estimate": 0.004725786506217749,
+          "interval_95": [
+            -0.013332344620002308,
+            0.02422579975968013
+          ]
+        },
+        "probability_minus_win_rate_delta": {
+          "estimate": -0.00027421349378225037,
+          "interval_95": [
+            -0.0015665342223195075,
+            0.0009591585334625665
+          ]
+        }
+      }
+    },
+    "H25_C4_vs_BaseQwen7B": {
+      "comparator": "Base Qwen2.5-7B-Instruct",
+      "per_seed": {
+        "42": {
+          "gained": 6,
+          "lost": 16,
+          "both_positive": 128,
+          "both_nonpositive": 50,
+          "win_rate_delta": -0.05,
+          "probability_delta": -0.05177454243297688
+        },
+        "137": {
+          "gained": 7,
+          "lost": 17,
+          "both_positive": 132,
+          "both_nonpositive": 44,
+          "win_rate_delta": -0.05,
+          "probability_delta": -0.048552054801839405
+        },
+        "2026": {
+          "gained": 5,
+          "lost": 18,
+          "both_positive": 130,
+          "both_nonpositive": 47,
+          "win_rate_delta": -0.065,
+          "probability_delta": -0.0670596613624366
+        }
+      },
+      "pooled_counts": {
+        "gained": 18,
+        "lost": 51,
+        "both_positive": 390,
+        "both_nonpositive": 141
+      },
+      "win_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 150,
+          "gain_only": 11,
+          "loss_only": 34,
+          "mixed": 5,
+          "all_gain": 0,
+          "all_loss": 2
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 8,
+            "same_nonzero_direction": 7,
+            "equal_sign_including_ties": 169
+          },
+          "42/2026": {
+            "both_changed": 7,
+            "same_nonzero_direction": 5,
+            "equal_sign_including_ties": 167
+          },
+          "137/2026": {
+            "both_changed": 7,
+            "same_nonzero_direction": 4,
+            "equal_sign_including_ties": 164
+          }
+        }
+      },
+      "probability_sign_agreement": {
+        "prompt_counts": {
+          "all_tied": 2,
+          "gain_only": 19,
+          "loss_only": 65,
+          "mixed": 114,
+          "all_gain": 7,
+          "all_loss": 28
+        },
+        "seed_pairs": {
+          "42/137": {
+            "both_changed": 153,
+            "same_nonzero_direction": 79,
+            "equal_sign_including_ties": 86
+          },
+          "42/2026": {
+            "both_changed": 119,
+            "same_nonzero_direction": 66,
+            "equal_sign_including_ties": 79
+          },
+          "137/2026": {
+            "both_changed": 135,
+            "same_nonzero_direction": 70,
+            "equal_sign_including_ties": 73
+          }
+        }
+      },
+      "prompt_block_estimates": {
+        "win_rate_delta": {
+          "estimate": -0.055,
+          "interval_95": [
+            -0.085,
+            -0.025
+          ]
+        },
+        "gain_rate": {
+          "estimate": 0.03,
+          "interval_95": [
+            0.016666666666666666,
+            0.04666666666666666
+          ]
+        },
+        "loss_rate": {
+          "estimate": 0.085,
+          "interval_95": [
+            0.06,
+            0.11166666666666666
+          ]
+        },
+        "discordant_rate": {
+          "estimate": 0.115,
+          "interval_95": [
+            0.085,
+            0.14666666666666667
+          ]
+        },
+        "probability_delta": {
+          "estimate": -0.05579541953241763,
+          "interval_95": [
+            -0.0852040568944382,
+            -0.026787505709666856
+          ]
+        },
+        "probability_minus_win_rate_delta": {
+          "estimate": -0.0007954195324176322,
+          "interval_95": [
+            -0.0027907990706359377,
+            0.0008890417471035682
+          ]
+        }
+      }
+    }
+  }
+}
