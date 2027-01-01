@@ -14,6 +14,8 @@
 
 [Statistical disclosure and plan history](docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md) · [Experiment index](experiments/README.md) · [Lean sources](experiments/00_lean_formalization/lean)
 
+[Experiment 30](experiments/30_study25c_paired_prompt_changes_start_01Jan2027) tests whether average sentiment classifier scores hide offsetting prompt-level changes when a policy is trained with downweighted correlated judges.
+
 ## Ranked evidence · 12-30-2026
 
 Ranked by relevance to the current claims. The commit links identify evidence snapshots. Intervals are 95% when reported. Exact calculations and software checks have no sampling p-value. Other rows without intervals or tests are descriptive. Historical cases illustrate the archived grids and carry no confirmatory weight. The same items recur across studies. Do not add their sample sizes.

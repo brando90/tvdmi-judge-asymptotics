@@ -63,6 +63,7 @@ Use 500 Monte Carlo repetitions per configuration unless noted otherwise.
 | 27 | [27_certified_pilot_entry_start_30Dec2026](27_certified_pilot_entry_start_30Dec2026) | Entry from pilot | Four fixed panels | First certified step | Within 200 updates |
 | 28 | [28_label_free_block_icc_hbp_selector_start_30Dec2026](28_label_free_block_icc_hbp_selector_start_30Dec2026) | Label-free switch between clustering and power-six | Eight panels, 28,133 items | Macro accuracy | H28-1, H28-2 and H28-3 fail |
 | 29 | [29_study25c_status_consistency_start_31Dec2026](29_study25c_status_consistency_start_31Dec2026) | Whether Study 25-C notes match the completed record of 21 policy evaluations | Published notes and summary JSON at `54d09d7` | Stale status claims and verdict consistency | Checker passed and 14/14 implementation tests passed |
+| 30 | [30_study25c_paired_prompt_changes_start_01Jan2027](30_study25c_paired_prompt_changes_start_01Jan2027) | Can the average hide offsetting changes under power-six weighting? | 200 shared prompts, three seeds and seven released policies | Paired classifier gains, losses and probability differences | Retrospective diagnostic |
 
 Experiments 01–05 are the core synthetic experiments that directly validate
 the theorems. Experiment 06 simulates judge scores. Experiments 07–11 are
