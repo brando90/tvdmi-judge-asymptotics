@@ -14,7 +14,7 @@
 
 [Statistical disclosure and plan history](docs/ICML2027_PREREGISTRATION_AND_FORM_ANSWERS.md) · [Experiment index](experiments/README.md) · [Lean sources](experiments/00_lean_formalization/lean)
 
-[Experiment 30](experiments/30_study25c_paired_prompt_changes_start_01Jan2027) tests whether average sentiment classifier scores hide offsetting prompt-level changes when a policy is trained with downweighted correlated judges.
+[Experiment 30](experiments/30_study25c_paired_prompt_changes_start_01Jan2027) examines power-six weighting under correlated judges. It asks whether the average rate of positive sentiment classifications hides gains on some prompt–seed pairs and losses on others.
 
 ## Ranked evidence · 12-30-2026
 
