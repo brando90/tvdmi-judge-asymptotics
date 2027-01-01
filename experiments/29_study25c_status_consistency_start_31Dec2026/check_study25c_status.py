@@ -19,13 +19,14 @@ EXP25 = (
     / "experiments"
     / "25_prereg_7b_grpo_8bench_subthreshold_sybil_and_sphere_lean_start_29Dec2026"
 )
-CURRENT_STATUS_FILES = (
-    EXP25 / "README.md",
-    EXP25 / "results.md",
-    EXP25 / "RESULTS_8bench_subthreshold_sybil_and_sphere_lean.md",
-    EXP25 / "ROLLOUT_CHECKS_12-30-2026.md",
-    EXP25 / "CKPT_wave4.md",
-)
+CURRENT_STATUS_FILES = {
+    EXP25 / "README.md": "12-30-2026 capacity snapshot",
+    EXP25 / "results.md": "12-30-2026 capacity snapshot",
+    EXP25 / "RESULTS_8bench_subthreshold_sybil_and_sphere_lean.md":
+        "12-30-2026 capacity snapshot",
+    EXP25 / "ROLLOUT_CHECKS_12-30-2026.md": "12-30-2026 implementation snapshot",
+    EXP25 / "CKPT_wave4.md": "Earlier status at the Wave 4 cutoff · 12-30-2026",
+}
 VERDICT_JSON = EXP25 / "results" / "study25c" / "exp25c_hypothesis_tests.json"
 PUBLISHED_VERDICT_SHA256 = (
     "84e1509591e5717b4af46896775bc3392955f754ab3d2c4de4b1dcbe8e6a2628"
@@ -36,131 +37,110 @@ PRIMARY_KEYS = (
     "H25_C3_vs_GuardOnlySVD",
     "H25_C4_vs_BaseQwen7B",
 )
-STALE_PATTERNS = (
-    re.compile(r"remains unrun", re.I),
-    re.compile(r"Study 25-C still unrun", re.I),
-    re.compile(r"No 25-C outcome exists yet", re.I),
-    re.compile(r"No policy has been trained or evaluated", re.I),
-    re.compile(r"Evidence remains 0/21", re.I),
-    re.compile(r"(?<!As of 12-30-2026: )0 of 21 evaluations and 0 of 4,200 outcomes", re.I),
-)
-DATE_RE = re.compile(r"\b\d{2}-\d{2}-\d{4}\b")
-HISTORICAL_HEADING_RE = re.compile(
-    r"earlier|historical|snapshot|cutoff|capacity", re.I
-)
-HISTORICAL_LINE_RE = re.compile(
-    r"as of|at that cutoff|at this cutoff|snapshot|was unrun|had only|"
-    r"existed at that cutoff|freeze-time",
+ZERO_COUNT = r"\b0\s*(?:/|of\b|out of\b)\s*(?:21|4,?200)(?!\d|,\d)"
+UNRUN_OR_ZERO = re.compile(
+    r"\bunrun\b|\bnot (?:yet )?(?:been )?run\b|\byet to (?:be )?run\b|"
+    r"\bno (?:study )?25-C outcomes?\b|\b25-C (?:has|had) no outcomes?\b|"
+    r"\bno polic(?:y has|y had|ies have|ies had) (?:yet )?been (?:trained|evaluated)\b|"
+    + ZERO_COUNT,
     re.I,
 )
-REQUIRED_SNAPSHOT_MARKERS = (
-    (EXP25 / "README.md", "12-30-2026 capacity snapshot"),
-    (EXP25 / "results.md", "12-30-2026 capacity snapshot"),
-    (EXP25 / "RESULTS_8bench_subthreshold_sybil_and_sphere_lean.md", "12-30-2026 capacity snapshot"),
-    (EXP25 / "ROLLOUT_CHECKS_12-30-2026.md", "12-30-2026 implementation snapshot"),
-    (EXP25 / "CKPT_wave4.md", "Earlier status at the Wave 4 cutoff"),
+PRESENT_UNRUN = re.compile(
+    r"\b(?:is|remains) (?:still )?unrun\b|(?<!was )\bstill unrun\b|"
+    r"\b(?:is|has) not (?:yet )?(?:been )?run\b|\b(?:is|has) yet to (?:be )?run\b|"
+    r"\bno (?:study )?25-C outcomes? exists?\b|\b25-C has no outcomes?\b|"
+    r"\bno polic(?:y has|ies have) (?:yet )?been (?:trained|evaluated)\b|"
+    r"\b(?:remains?|still at) " + ZERO_COUNT,
+    re.I,
 )
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    digest.update(path.read_bytes())
-    return digest.hexdigest()
-
-
-def split_sections(text: str) -> list[tuple[str, str]]:
-    sections: list[tuple[str, str]] = []
-    heading = ""
-    body: list[str] = []
-    for line in text.splitlines():
-        if line.startswith("#"):
-            if heading or body:
-                sections.append((heading, "\n".join(body)))
-            heading = line
-            body = []
-        else:
-            body.append(line)
-    sections.append((heading, "\n".join(body)))
-    return sections
-
-
-def line_is_historical(heading: str, section_text: str, line: str) -> bool:
-    if DATE_RE.search(line) and HISTORICAL_LINE_RE.search(line):
-        return True
-    if DATE_RE.search(line) and line.lstrip().startswith("- "):
-        return True
-    if HISTORICAL_HEADING_RE.search(heading) and DATE_RE.search(heading + "\n" + section_text):
-        return True
-    return False
+DATE_RE = re.compile(r"\b\d{2}-\d{2}-\d{4}\b")
+EARLIER_DATES = {"12-29-2026", "12-30-2026"}
+HISTORICAL_RE = re.compile(r"\b(?:as of|earlier|historical|snapshot|cutoff|freeze-time)\b", re.I)
+STATUS_PREFIX = "**Study 25-C status · 12-31-2026.**"
+EXPECTED_STATUS = (
+    f"{STATUS_PREFIX} Complete at `54d09d7`. "
+    "21/21 policy evaluations and 4,200/4,200 held-out outcomes. "
+    "0/4 primary comparisons were confirmed."
+)
 
 
 def find_stale_claims(path: Path, text: str | None = None) -> list[str]:
     content = path.read_text(encoding="utf-8") if text is None else text
     findings: list[str] = []
-    for heading, section_text in split_sections(content):
-        for line in section_text.splitlines():
-            for pattern in STALE_PATTERNS:
-                if pattern.search(line) and not line_is_historical(heading, section_text, line):
-                    findings.append(f"{path}: {line.strip()}")
-                    break
+    historical_section = False
+    for number, line in enumerate(content.splitlines(), start=1):
+        plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        plain = plain.replace("*", "").replace("`", "").strip()
+        dates = set(DATE_RE.findall(plain))
+        historical_line = bool(dates and dates <= EARLIER_DATES and HISTORICAL_RE.search(plain))
+        if plain.startswith("#"):
+            historical_section = historical_line
+        if not UNRUN_OR_ZERO.search(plain):
+            continue
+        historical = historical_line or (historical_section and not dates)
+        if not historical or PRESENT_UNRUN.search(plain):
+            findings.append(f"{path}:{number}: {line.strip()}")
     return findings
 
 
-def check_registered_verdict(payload: dict) -> list[str]:
+def check_status_note(path: Path, text: str, snapshot_marker: str) -> list[str]:
+    errors = find_stale_claims(path, text)
+    status_lines = [
+        line.strip().removeprefix("> ").removesuffix(" See [results.md](results.md).")
+        for line in text.splitlines()
+        if STATUS_PREFIX in line
+    ]
+    if status_lines != [EXPECTED_STATUS]:
+        errors.append(f"{path}: expected one 12-31-2026 status with the registered verdict")
+    if snapshot_marker not in text:
+        errors.append(f"{path}: missing dated snapshot marker: {snapshot_marker}")
+    return errors
+
+
+def check_registered_verdict(payload: object) -> list[str]:
+    if not isinstance(payload, dict):
+        return ["registered verdict must be a JSON object"]
     errors: list[str] = []
-    if payload.get("n_total_test_generations") != 4200:
-        errors.append("n_total_test_generations is not 4200")
+    total = payload.get("n_total_test_generations")
+    if type(total) is not int or total != 4200:
+        errors.append("n_total_test_generations is not the integer 4200")
     if payload.get("all_4_primary_hypotheses_confirmed") is not False:
         errors.append("all_4_primary_hypotheses_confirmed is not false")
     primary = payload.get("primary_hypotheses_m4_holm")
     if not isinstance(primary, dict):
         errors.append("primary_hypotheses_m4_holm missing")
         return errors
-    confirmed = 0
+    for key in sorted(primary.keys() - set(PRIMARY_KEYS)):
+        errors.append(f"unexpected primary comparison {key}")
     for key in PRIMARY_KEYS:
         row = primary.get(key)
         if not isinstance(row, dict):
             errors.append(f"missing primary comparison {key}")
-            continue
-        if row.get("confirmed") is True:
-            confirmed += 1
         elif row.get("confirmed") is not False:
             errors.append(f"{key} confirmed flag is not boolean false")
-    if confirmed != 0:
-        errors.append(f"{confirmed}/4 primary comparisons confirmed")
     seeds = payload.get("seeds")
     table = payload.get("policy_table")
     if seeds != [42, 137, 2026]:
         errors.append("seeds are not [42, 137, 2026]")
     if not isinstance(table, list) or len(table) != 7:
         errors.append("policy_table does not contain 7 policies")
-    elif isinstance(seeds, list) and len(table) * len(seeds) != 21:
-        errors.append("policy-seed evaluations are not 21")
     return errors
 
 
 def check_live_documents() -> list[str]:
     errors: list[str] = []
-    for path in CURRENT_STATUS_FILES:
-        if not path.is_file():
-            errors.append(f"missing current-status file {path}")
-            continue
-        errors.extend(find_stale_claims(path))
-    for path, marker in REQUIRED_SNAPSHOT_MARKERS:
-        if path.is_file() and marker not in path.read_text(encoding="utf-8"):
-            errors.append(f"{path} is missing dated snapshot marker: {marker}")
-    if not VERDICT_JSON.is_file():
-        errors.append(f"missing published verdict {VERDICT_JSON}")
-        return errors
-    digest = sha256_file(VERDICT_JSON)
-    if digest != PUBLISHED_VERDICT_SHA256:
-        errors.append("published hypothesis JSON hash does not match 54d09d7")
-    payload = json.loads(VERDICT_JSON.read_text(encoding="utf-8"))
-    errors.extend(check_registered_verdict(payload))
-    ledger = (EXP25 / "results.md").read_text(encoding="utf-8")
-    for needle in ("21/21", "4,200", "0/4"):
-        if needle not in ledger:
-            errors.append(f"ledger is missing registered count {needle}")
+    for path, marker in CURRENT_STATUS_FILES.items():
+        try:
+            errors.extend(check_status_note(path, path.read_text(encoding="utf-8"), marker))
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{path}: cannot read current-status note ({error})")
+    try:
+        verdict = VERDICT_JSON.read_bytes()
+        if hashlib.sha256(verdict).hexdigest() != PUBLISHED_VERDICT_SHA256:
+            errors.append("published hypothesis JSON hash does not match 54d09d7")
+        errors.extend(check_registered_verdict(json.loads(verdict)))
+    except (OSError, UnicodeError, ValueError) as error:
+        errors.append(f"{VERDICT_JSON}: cannot read published verdict ({error})")
     return errors
 
 
@@ -169,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fixture-md",
         type=Path,
-        help="Optional Markdown fixture to scan instead of the live documents.",
+        help="Optional Markdown fixture to scan for stale claims.",
     )
     parser.add_argument(
         "--fixture-json",
@@ -178,11 +158,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     errors: list[str] = []
-    if args.fixture_md is not None:
-        errors.extend(find_stale_claims(args.fixture_md))
-    if args.fixture_json is not None:
-        payload = json.loads(args.fixture_json.read_text(encoding="utf-8"))
-        errors.extend(check_registered_verdict(payload))
+    try:
+        if args.fixture_md is not None:
+            errors.extend(find_stale_claims(args.fixture_md))
+        if args.fixture_json is not None:
+            payload = json.loads(args.fixture_json.read_text(encoding="utf-8"))
+            errors.extend(check_registered_verdict(payload))
+    except (OSError, UnicodeError, ValueError) as error:
+        errors.append(f"cannot read fixture ({error})")
     if args.fixture_md is None and args.fixture_json is None:
         errors.extend(check_live_documents())
     if errors:

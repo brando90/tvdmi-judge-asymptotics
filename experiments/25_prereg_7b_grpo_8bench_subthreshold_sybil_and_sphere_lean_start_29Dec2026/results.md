@@ -1,8 +1,8 @@
 # Experiment 25 Live Results Ledger
 
-> **Correction · 12-30-2026 capacity snapshot.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. At the 12-30-2026 Wave 4 cutoff, Wave 4 staged the corrected [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) runner, then aborted the launch when Compel Experiment 10 occupied all ten mercury2 GPUs. No 25-C outcome existed at that cutoff. This supersedes the earlier trust region and runner claims.
+> **Correction · 12-30-2026 capacity snapshot.** All 16 distances to the step-120 output are nonincreasing over ten steps up to tolerance 10⁻¹⁰. The late Jacobian does not certify the claimed rate. [Experiment 26](../26_local_contraction_certificates_start_30Dec2026/results.md) finds two violations and [Experiment 27](../27_certified_pilot_entry_start_30Dec2026/results.md) proves convergence for four fixed problems. By the 12-30-2026 cutoff, Wave 4 had staged the corrected [Study 25-C](ROLLOUT_CHECKS_12-30-2026.md) runner and aborted the launch when Compel Experiment 10 occupied all ten mercury2 GPUs. No 25-C outcome existed at that cutoff. This supersedes the earlier trust region and runner claims.
 >
-> **Study 25-C status · 12-31-2026.** Complete at `54d09d7`: 21/21 policy evaluations and 4,200/4,200 held-out outcomes. 0/4 primary comparisons were confirmed.
+> **Study 25-C status · 12-31-2026.** Complete at `54d09d7`. 21/21 policy evaluations and 4,200/4,200 held-out outcomes. 0/4 primary comparisons were confirmed.
 
 **Status:** Complete. Study 25-C met 0 of four primary comparisons. The online sentiment experiment is separate from the eight-benchmark study.
 **Last updated:** 12-31-2026 15:33 CST
